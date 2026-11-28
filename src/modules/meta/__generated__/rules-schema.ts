@@ -21,91 +21,91 @@ export type RulesSchema = {
 	/**
 	 * Reports SASS variables that are declared but not used.
 	 *
-	 * @see https://morevm.github.io/stylelint-plugin/rules/sass/no-unused-variables.html
+	 * @see https://morevm.github.io/bem-stylelint-plugin/rules/sass/no-unused-variables.html
 	 */
 	'@morev/sass/no-unused-variables': RuleSetting<noUnusedVariables.PrimaryOption, noUnusedVariables.SecondaryOption>;
 
 	/**
 	 * Enforces naming patterns for SASS variables containing BEM selectors.
 	 *
-	 * @see https://morevm.github.io/stylelint-plugin/rules/bem/selector-variable-pattern.html
+	 * @see https://morevm.github.io/bem-stylelint-plugin/rules/bem/selector-variable-pattern.html
 	 */
 	'@morev/bem/selector-variable-pattern': RuleSetting<selectorVariablePattern.PrimaryOption, selectorVariablePattern.SecondaryOption>;
 
 	/**
 	 * Enforces naming patterns for BEM entities.
 	 *
-	 * @see https://morevm.github.io/stylelint-plugin/rules/bem/selector-pattern.html
+	 * @see https://morevm.github.io/bem-stylelint-plugin/rules/bem/selector-pattern.html
 	 */
 	'@morev/bem/selector-pattern': RuleSetting<selectorPattern.PrimaryOption, selectorPattern.SecondaryOption>;
 
 	/**
 	 * Orders CSS and SCSS content while keeping BEM families together.
 	 *
-	 * @see https://morevm.github.io/stylelint-plugin/rules/bem/order.html
+	 * @see https://morevm.github.io/bem-stylelint-plugin/rules/bem/order.html
 	 */
 	'@morev/bem/order': RuleSetting<order.PrimaryOption, order.SecondaryOption>;
 
 	/**
 	 * Disallows selectors that apply styles outside the scope of the current BEM block.
 	 *
-	 * @see https://morevm.github.io/stylelint-plugin/rules/bem/no-side-effects.html
+	 * @see https://morevm.github.io/bem-stylelint-plugin/rules/bem/no-side-effects.html
 	 */
 	'@morev/bem/no-side-effects': RuleSetting<noSideEffects.PrimaryOption, noSideEffects.SecondaryOption>;
 
 	/**
 	 * Requires relational styles for a BEM entity to be declared within that entity.
 	 *
-	 * @see https://morevm.github.io/stylelint-plugin/rules/bem/no-misplaced-relational-styles.html
+	 * @see https://morevm.github.io/bem-stylelint-plugin/rules/bem/no-misplaced-relational-styles.html
 	 */
 	'@morev/bem/no-misplaced-relational-styles': RuleSetting<noMisplacedRelationalStyles.PrimaryOption, noMisplacedRelationalStyles.SecondaryOption>;
 
 	/**
 	 * Prevents BEM entities from having both grouped and separate declarations.
 	 *
-	 * @see https://morevm.github.io/stylelint-plugin/rules/bem/no-grouped-entities.html
+	 * @see https://morevm.github.io/bem-stylelint-plugin/rules/bem/no-grouped-entities.html
 	 */
 	'@morev/bem/no-grouped-entities': RuleSetting<noGroupedEntities.PrimaryOption, noGroupedEntities.SecondaryOption>;
 
 	/**
 	 * Requires BEM entities and their local extensions to be declared within their lexical owners.
 	 *
-	 * @see https://morevm.github.io/stylelint-plugin/rules/bem/no-detached-entities.html
+	 * @see https://morevm.github.io/bem-stylelint-plugin/rules/bem/no-detached-entities.html
 	 */
 	'@morev/bem/no-detached-entities': RuleSetting<noDetachedEntities.PrimaryOption, noDetachedEntities.SecondaryOption>;
 
 	/**
 	 * Disallows splitting BEM entities across multiple chained `&` selectors in SCSS.
 	 *
-	 * @see https://morevm.github.io/stylelint-plugin/rules/bem/no-chained-entities.html
+	 * @see https://morevm.github.io/bem-stylelint-plugin/rules/bem/no-chained-entities.html
 	 */
 	'@morev/bem/no-chained-entities': RuleSetting<noChainedEntities.PrimaryOption, noChainedEntities.SecondaryOption>;
 
 	/**
 	 * Prevents layout-affecting CSS properties within BEM block selectors.
 	 *
-	 * @see https://morevm.github.io/stylelint-plugin/rules/bem/no-block-properties.html
+	 * @see https://morevm.github.io/bem-stylelint-plugin/rules/bem/no-block-properties.html
 	 */
 	'@morev/bem/no-block-properties': RuleSetting<noBlockProperties.PrimaryOption, noBlockProperties.SecondaryOption>;
 
 	/**
 	 * Requires the file name to begin with the name of the BEM block it represents.
 	 *
-	 * @see https://morevm.github.io/stylelint-plugin/rules/bem/match-file-name.html
+	 * @see https://morevm.github.io/bem-stylelint-plugin/rules/bem/match-file-name.html
 	 */
 	'@morev/bem/match-file-name': RuleSetting<matchFileName.PrimaryOption, matchFileName.SecondaryOption>;
 
 	/**
 	 * Requires the component's root selector to define a variable referencing the block name.
 	 *
-	 * @see https://morevm.github.io/stylelint-plugin/rules/bem/block-variable.html
+	 * @see https://morevm.github.io/bem-stylelint-plugin/rules/bem/block-variable.html
 	 */
 	'@morev/bem/block-variable': RuleSetting<blockVariable.PrimaryOption, blockVariable.SecondaryOption>;
 
 	/**
 	 * Disallows placing rules (selectors) inside at-rules.
 	 *
-	 * @see https://morevm.github.io/stylelint-plugin/rules/base/no-selectors-in-at-rules.html
+	 * @see https://morevm.github.io/bem-stylelint-plugin/rules/base/no-selectors-in-at-rules.html
 	 */
 	'@morev/base/no-selectors-in-at-rules': RuleSetting<noSelectorsInAtRules.PrimaryOption, noSelectorsInAtRules.SecondaryOption>;
 };

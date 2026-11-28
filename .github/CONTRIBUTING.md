@@ -1,6 +1,6 @@
 # Contribution Guidelines
 
-[На русском языке → CONTRIBUTING_RU.md](https://github.com/MorevM/stylelint-plugin/blob/master/.github/CONTRIBUTING_RU.md)
+[На русском языке → CONTRIBUTING_RU.md](https://github.com/MorevM/bem-stylelint-plugin/blob/master/.github/CONTRIBUTING_RU.md)
 
 Thank you for considering contributing to this project! 👏
 
@@ -28,8 +28,8 @@ if that's more convenient for you.
 
 - [Guide: Contributing to a project](https://docs.github.com/en/get-started/exploring-projects-on-github/contributing-to-a-project)
 - [Guide: Creating a pull request](https://help.github.com/articles/creating-a-pull-request/)
-- [Create a new issue](https://github.com/MorevM/stylelint-plugin/issues/new/choose)
-- [Open a pull request](https://github.com/MorevM/stylelint-plugin/compare)
+- [Create a new issue](https://github.com/MorevM/bem-stylelint-plugin/issues/new/choose)
+- [Open a pull request](https://github.com/MorevM/bem-stylelint-plugin/compare)
 
 ---
 

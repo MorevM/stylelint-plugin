@@ -1,5 +1,5 @@
+import localPlugin, { createDefineRules } from '@morev/bem-stylelint-plugin';
 import { defineConfig } from '@morev/stylelint-config';
-import localPlugin, { createDefineRules } from '@morev/stylelint-plugin';
 
 const tempFiles = ['temp/**/*.scss', 'temp/**/*.css'];
 const config = defineConfig({

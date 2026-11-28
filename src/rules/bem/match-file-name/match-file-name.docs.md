@@ -58,7 +58,7 @@ All options are optional and come with recommended default values.
 // 📄 .stylelintrc.js
 
 export default {
-  plugins: ['@morev/stylelint-plugin'],
+  plugins: ['@morev/bem-stylelint-plugin'],
   rules: {
     '@morev/bem/match-file-name': true,
   }
@@ -69,7 +69,7 @@ export default {
 // 📄 .stylelintrc.js
 
 export default {
-  plugins: ['@morev/stylelint-plugin'],
+  plugins: ['@morev/bem-stylelint-plugin'],
   rules: {
     '@morev/bem/match-file-name': [true, {
       caseSensitive: true,
@@ -284,7 +284,7 @@ and the BEM block name as arguments.
 
 ```js
 export default {
-  plugins: ['@morev/stylelint-plugin'],
+  plugins: ['@morev/bem-stylelint-plugin'],
   rules: {
     '@morev/bem/match-file-name': [true, {
       messages: {

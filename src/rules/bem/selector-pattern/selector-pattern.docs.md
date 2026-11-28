@@ -32,7 +32,7 @@ All options are optional and have sensible default values.
 // 📄 .stylelintrc.js
 
 export default {
-  plugins: ['@morev/stylelint-plugin'],
+  plugins: ['@morev/bem-stylelint-plugin'],
   rules: {
     '@morev/bem/selector-pattern': true,
   }
@@ -43,7 +43,7 @@ export default {
 // 📄 .stylelintrc.js
 
 export default {
-  plugins: ['@morev/stylelint-plugin'],
+  plugins: ['@morev/bem-stylelint-plugin'],
   rules: {
     '@morev/bem/selector-pattern': [true, {
       patterns: {
@@ -232,7 +232,7 @@ as a pattern supporting wildcards, or a predefined keyword representing a popula
 
 ```js [Example config]
 export default {
-  plugins: ['@morev/stylelint-plugin'],
+  plugins: ['@morev/bem-stylelint-plugin'],
   rules: {
     '@morev/bem/selector-pattern': [true, {
       patterns: {
@@ -300,7 +300,7 @@ import {
 
   SNAKE_CASE_REGEXP,
   SNAKE_CASE_NUMERIC_REGEXP,
-} from '@morev/stylelint-plugin/constants';
+} from '@morev/bem-stylelint-plugin/constants';
 ```
 
 :::
@@ -313,7 +313,7 @@ use string-based format described above if your config is written using such for
 
 ```js [Example config]
 export default {
-  plugins: ['@morev/stylelint-plugin'],
+  plugins: ['@morev/bem-stylelint-plugin'],
   rules: {
     '@morev/bem/selector-pattern': [true, {
       patterns: {
@@ -351,7 +351,7 @@ import {
 
   SNAKE_CASE_REGEXP,
   SNAKE_CASE_NUMERIC_REGEXP,
-} from '@morev/stylelint-plugin/constants';
+} from '@morev/bem-stylelint-plugin/constants';
 ```
 :::
 
@@ -363,7 +363,7 @@ A list of any combination of the above.
 
 ```js [Example config]
 export default {
-  plugins: ['@morev/stylelint-plugin'],
+  plugins: ['@morev/bem-stylelint-plugin'],
   rules: {
     '@morev/bem/selector-pattern': [true, {
       patterns: {
@@ -421,7 +421,7 @@ To enforce this model, set the `modifierValuePattern` to `false`.
 
 ```js
 export default {
-  plugins: ['@morev/stylelint-plugin'],
+  plugins: ['@morev/bem-stylelint-plugin'],
   rules: {
     '@morev/bem/selector-pattern': [true, {
       patterns: {
@@ -460,7 +460,7 @@ and validated against `pattern.modifierName`.
 
 ```js [Example config]
 export default {
-  plugins: ['@morev/stylelint-plugin'],
+  plugins: ['@morev/bem-stylelint-plugin'],
   rules: {
     '@morev/bem/selector-pattern': [true, {
       separators: {
@@ -493,7 +493,7 @@ export default {
 
 ```js [Example config]
 export default {
-  plugins: ['@morev/stylelint-plugin'],
+  plugins: ['@morev/bem-stylelint-plugin'],
   rules: {
     '@morev/bem/selector-pattern': [true, {
       separators: {
@@ -526,7 +526,7 @@ export default {
 
 ```js [Example config]
 export default {
-  plugins: ['@morev/stylelint-plugin'],
+  plugins: ['@morev/bem-stylelint-plugin'],
   rules: {
     '@morev/bem/selector-pattern': [true, {
       separators: {
@@ -572,7 +572,7 @@ In some projects, not all class names are strictly controlled by your codebase o
 
 ```js
 export default {
-  plugins: ['@morev/stylelint-plugin'],
+  plugins: ['@morev/bem-stylelint-plugin'],
   rules: {
     '@morev/bem/selector-pattern': [true, {
       ignoreBlocks: ['legacy-component'] // [!code focus]
@@ -596,7 +596,7 @@ export default {
 
 ```js
 export default {
-  plugins: ['@morev/stylelint-plugin'],
+  plugins: ['@morev/bem-stylelint-plugin'],
   rules: {
     '@morev/bem/selector-pattern': [true, {
       ignoreBlocks: ['swiper-*'] // [!code focus]
@@ -618,7 +618,7 @@ export default {
 
 ```js
 export default {
-  plugins: ['@morev/stylelint-plugin'],
+  plugins: ['@morev/bem-stylelint-plugin'],
   rules: {
     '@morev/bem/selector-pattern': [true, {
       ignoreBlocks: [/.*foo.*/] // [!code focus]
@@ -656,7 +656,7 @@ and the list of expected patterns.
 
 ```js
 export default {
-  plugins: ['@morev/stylelint-plugin'],
+  plugins: ['@morev/bem-stylelint-plugin'],
   rules: {
     '@morev/bem/selector-pattern': [true, {
       messages: {

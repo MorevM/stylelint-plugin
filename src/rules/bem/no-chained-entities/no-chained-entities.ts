@@ -105,7 +105,7 @@ const getViolationsFromGroups = (groups: RepeatingGroup[]): Violation[] => {
 		const { type, part } = deepestEntity;
 
 		// Prevent processing of incomplete input
-		// https://github.com/MorevM/stylelint-plugin/issues/17
+		// https://github.com/MorevM/bem-stylelint-plugin/issues/17
 		if (!deepestEntity.part.sourceRange) continue;
 
 		const [index, endIndex] = part.sourceRange ?? [0, 0];

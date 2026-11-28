@@ -99,7 +99,7 @@ All options are optional and come with recommended default values.
 // 📄 .stylelintrc.js
 
 export default {
-  plugins: ['@morev/stylelint-plugin'],
+  plugins: ['@morev/bem-stylelint-plugin'],
   rules: {
     '@morev/bem/no-detached-entities': true,
   },
@@ -110,7 +110,7 @@ export default {
 // 📄 .stylelintrc.js
 
 export default {
-  plugins: ['@morev/stylelint-plugin'],
+  plugins: ['@morev/bem-stylelint-plugin'],
   rules: {
     '@morev/bem/no-detached-entities': [true, {
       nesting: {
@@ -651,7 +651,7 @@ Parent entries include their declaration line when available.
 
 ```js
 export default {
-  plugins: ['@morev/stylelint-plugin'],
+  plugins: ['@morev/bem-stylelint-plugin'],
   rules: {
     '@morev/bem/no-detached-entities': [true, {
       messages: {

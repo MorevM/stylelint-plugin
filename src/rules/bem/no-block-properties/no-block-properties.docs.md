@@ -54,7 +54,7 @@ All options are optional and have sensible default values.
 // 📄 .stylelintrc.js
 
 export default {
-  plugins: ['@morev/stylelint-plugin'],
+  plugins: ['@morev/bem-stylelint-plugin'],
   rules: {
     '@morev/bem/no-block-properties': true,
   }
@@ -65,7 +65,7 @@ export default {
 // 📄 .stylelintrc.js
 
 export default {
-  plugins: ['@morev/stylelint-plugin'],
+  plugins: ['@morev/bem-stylelint-plugin'],
   rules: {
     '@morev/bem/no-block-properties': [true, {
       presets: ['EXTERNAL_GEOMETRY'],
@@ -407,7 +407,7 @@ In this example:
 // 📄 .stylelintrc.js
 
 export default {
-  plugins: ['@morev/stylelint-plugin'],
+  plugins: ['@morev/bem-stylelint-plugin'],
   rules: {
     '@morev/bem/no-block-properties': [true, {
       customPresets: {
@@ -720,7 +720,7 @@ This is useful for:
 // 📄 .stylelintrc.js
 
 export default {
-  plugins: ['@morev/stylelint-plugin'],
+  plugins: ['@morev/bem-stylelint-plugin'],
   rules: {
     '@morev/bem/no-block-properties': [true, {
       messages: {

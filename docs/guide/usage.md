@@ -31,7 +31,7 @@ for consistency with the BEM-specific rules.
 ## Enabling the rules
 
 - Create the [`.stylelintrc` config file](https://stylelint.io/user-guide/configure/) *(or open the existing one)*;
-- Add `@morev/stylelint-plugin` to the [`plugins`](https://stylelint.io/user-guide/configure/#plugins) array;
+- Add `@morev/bem-stylelint-plugin` to the [`plugins`](https://stylelint.io/user-guide/configure/#plugins) array;
 
 :::: details Show example
 
@@ -41,7 +41,7 @@ for consistency with the BEM-specific rules.
 /** @type {import('stylelint').Config} */
 export default {
   plugins: [
-    '@morev/stylelint-plugin', // [!code ++]
+    '@morev/bem-stylelint-plugin', // [!code ++]
   ],
 }
 ```
@@ -61,7 +61,7 @@ export default {
 /** @type {import('stylelint').Config} */
 export default {
   plugins: [
-    '@morev/stylelint-plugin',
+    '@morev/bem-stylelint-plugin',
   ],
   overrides: [ // [!code ++]
     { // [!code ++]
@@ -80,7 +80,7 @@ export default {
 /** @type {import('stylelint').Config} */
 export default {
   plugins: [
-    '@morev/stylelint-plugin',
+    '@morev/bem-stylelint-plugin',
   ],
   rules: { // [!code ++]
     '@morev/base/no-selectors-in-at-rules': true, // [!code ++]
@@ -103,7 +103,7 @@ export default {
 /** @type {import('stylelint').Config} */
 export default {
   plugins: [
-    '@morev/stylelint-plugin',
+    '@morev/bem-stylelint-plugin',
   ],
   overrides: [ // [!code ++]
     { // [!code ++]
@@ -148,10 +148,6 @@ for plugin rules and their options, and also type checking.
 
 ---
 
-![Example of IDE's autocomplete](/images/define-rules-1.jpg)
-
----
-
 This makes it faster and clearer to understand which options are available for configuration,
 as well as to quickly jump to the documentation if needed.
 
@@ -165,7 +161,7 @@ With this function, you can avoid duplicating this option in each of those rules
 // @ts-check
 
 // 1. Import the factory from the plugin.
-import { createDefineRules } from '@morev/stylelint-plugin';
+import { createDefineRules } from '@morev/bem-stylelint-plugin';
 
 // 2. Create a function, optionally providing global options,
 //    so you don't need to duplicate them across BEM rules that require them.
@@ -183,7 +179,7 @@ const defineRules = createDefineRules({
 /** @type {import('stylelint').Config} */
 export default {
   plugins: [
-    '@morev/stylelint-plugin',
+    '@morev/bem-stylelint-plugin',
   ],
   overrides: [
     // Some plugin rules are applicable to any style files,

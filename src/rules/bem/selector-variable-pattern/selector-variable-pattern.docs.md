@@ -29,7 +29,7 @@ Violations with an exact expected name can be auto-fixed when the variable can b
 // 📄 .stylelintrc.js
 
 export default {
-  plugins: ['@morev/stylelint-plugin'],
+  plugins: ['@morev/bem-stylelint-plugin'],
   rules: {
     '@morev/bem/selector-variable-pattern': true,
   },
@@ -40,7 +40,7 @@ export default {
 // 📄 .stylelintrc.js
 
 export default {
-  plugins: ['@morev/stylelint-plugin'],
+  plugins: ['@morev/bem-stylelint-plugin'],
   rules: {
     '@morev/bem/selector-variable-pattern': [true, {
       resolve: ({ selector, variable, owner }) => {
@@ -230,7 +230,7 @@ Use the callback context to decide which variables to check.
 
 ```js
 export default {
-  plugins: ['@morev/stylelint-plugin'],
+  plugins: ['@morev/bem-stylelint-plugin'],
   rules: {
     '@morev/bem/selector-variable-pattern': [true, {
       resolve: ({ selector }) => {
@@ -268,7 +268,7 @@ export default {
 
 ```js
 export default {
-  plugins: ['@morev/stylelint-plugin'],
+  plugins: ['@morev/bem-stylelint-plugin'],
   rules: {
     '@morev/bem/selector-variable-pattern': [true, {
       resolve: () => /^selector-/,
@@ -296,7 +296,7 @@ export default {
 
 ```js
 export default {
-  plugins: ['@morev/stylelint-plugin'],
+  plugins: ['@morev/bem-stylelint-plugin'],
   rules: {
     '@morev/bem/selector-variable-pattern': [true, {
       resolve: ({ selector }) => {
@@ -439,7 +439,7 @@ and the same context as the resolver. \
 
 ```js
 export default {
-  plugins: ['@morev/stylelint-plugin'],
+  plugins: ['@morev/bem-stylelint-plugin'],
   rules: {
     '@morev/bem/selector-variable-pattern': [true, {
       messages: {

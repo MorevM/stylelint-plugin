@@ -7,9 +7,9 @@ import { lineHints } from './line-hints';
 
 export default defineConfig({
 	srcDir: fileURLToPath(new URL('../..', import.meta.url)),
-	title: '@morev/stylelint-plugin',
+	title: '@morev/bem-stylelint-plugin',
 	description: 'Stylelint rules for BEM and SCSS best practices',
-	base: '/stylelint-plugin/',
+	base: '/bem-stylelint-plugin/',
 	markdown: {
 		config(md) {
 			md.use(annotatedScss);
@@ -60,7 +60,7 @@ export default defineConfig({
 		socialLinks: [
 			{
 				icon: 'github',
-				link: 'https://github.com/morevm/stylelint-plugin',
+				link: 'https://github.com/morevm/bem-stylelint-plugin',
 			},
 		],
 		outline: [2, 3],

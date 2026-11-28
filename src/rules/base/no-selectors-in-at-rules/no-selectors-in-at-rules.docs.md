@@ -131,7 +131,7 @@ The rule has a second optional argument in the form of object.
 // 📄 .stylelintrc.js
 
 export default {
-  plugins: ['@morev/stylelint-plugin'],
+  plugins: ['@morev/bem-stylelint-plugin'],
   rules: {
     '@morev/best-practices/no-selectors-in-at-rules': true,
   }
@@ -142,7 +142,7 @@ export default {
 // 📄 .stylelintrc.js
 
 export default {
-  plugins: ['@morev/stylelint-plugin'],
+  plugins: ['@morev/bem-stylelint-plugin'],
   rules: {
     '@morev/best-practices/no-selectors-in-at-rules': [true, {
       ignore: {
@@ -289,7 +289,7 @@ Message function receives the detected rule and at-rule names as an arguments.
 
 ```js
 export default {
-  plugins: ['@morev/stylelint-plugin'],
+  plugins: ['@morev/bem-stylelint-plugin'],
   rules: {
     '@morev/best-practices/no-selectors-in-at-rules': [true, {
       messages: {

@@ -43,7 +43,7 @@ body:
       value: |
         ```js
         export default {
-          plugins: ['@morev/stylelint-plugin'],
+          plugins: ['@morev/bem-stylelint-plugin'],
           rules: {
             // ...
           },
@@ -74,7 +74,7 @@ body:
       value: |
         - Node.js:
         - Stylelint:
-        - @morev/stylelint-plugin:
+        - @morev/bem-stylelint-plugin:
         - Package manager (pnpm/yarn/npm):
         - OS:
         - Editor/IDE:

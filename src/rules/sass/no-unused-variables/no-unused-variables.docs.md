@@ -34,7 +34,7 @@ All options are optional and have sensible default values.
 // 📄 .stylelintrc.js
 
 export default {
-  plugins: ['@morev/stylelint-plugin'],
+  plugins: ['@morev/bem-stylelint-plugin'],
   rules: {
     '@morev/sass/no-unused-variables': true,
   }
@@ -45,7 +45,7 @@ export default {
 // 📄 .stylelintrc.js
 
 export default {
-  plugins: ['@morev/stylelint-plugin'],
+  plugins: ['@morev/bem-stylelint-plugin'],
   rules: {
     '@morev/sass/no-unused-variables': [true, {
       ignore: ['b'],
@@ -207,7 +207,7 @@ Message function receives the detected unused variable name with leading `$` as 
 
 ```js
 export default {
-  plugins: ['@morev/stylelint-plugin'],
+  plugins: ['@morev/bem-stylelint-plugin'],
   rules: {
     '@morev/sass/no-unused-variables': [true, {
       messages: {

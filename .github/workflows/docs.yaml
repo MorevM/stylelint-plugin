@@ -27,7 +27,7 @@ jobs:
         uses: ./.github/actions/setup
 
       - name: Build docs
-        run: pnpm docs:build
+        run: pnpm docs:build --base /${{ github.event.repository.name }}/
 
       - name: Publish to GH pages
         uses: JamesIves/github-pages-deploy-action@830e6a4f7c81743c52f3fed0ac67428feff9620a # v4.2.5

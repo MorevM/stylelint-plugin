@@ -104,7 +104,7 @@ All options are optional and have sensible default values.
 // 📄 .stylelintrc.js
 
 export default {
-  plugins: ['@morev/stylelint-plugin'],
+  plugins: ['@morev/bem-stylelint-plugin'],
   rules: {
     '@morev/bem/no-chained-entities': true,
   }
@@ -115,7 +115,7 @@ export default {
 // 📄 .stylelintrc.js
 
 export default {
-  plugins: ['@morev/stylelint-plugin'],
+  plugins: ['@morev/bem-stylelint-plugin'],
   rules: {
     '@morev/bem/no-chained-entities': [true, {
       separators: {
@@ -242,7 +242,7 @@ Each message function receives the detected selector and expected (correct) sele
 
 ```js
 export default {
-  plugins: ['@morev/stylelint-plugin'],
+  plugins: ['@morev/bem-stylelint-plugin'],
   rules: {
     '@morev/bem/no-chained-entities': [true, {
       messages: {

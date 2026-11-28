@@ -51,7 +51,7 @@ All options are optional and come with recommended default values.
 // 📄 .stylelintrc.js
 
 export default {
-  plugins: ['@morev/stylelint-plugin'],
+  plugins: ['@morev/bem-stylelint-plugin'],
   rules: {
     '@morev/bem/no-side-effects': true,
   }
@@ -62,7 +62,7 @@ export default {
 // 📄 .stylelintrc.js
 
 export default {
-  plugins: ['@morev/stylelint-plugin'],
+  plugins: ['@morev/bem-stylelint-plugin'],
   rules: {
     '@morev/bem/no-side-effects': [true, {
       ignore: ['.swiper-*', 'span'],
@@ -167,7 +167,7 @@ the `ignore` option gives you control over which selectors to allow based on you
 
 ```js
 export default {
-  plugins: ['@morev/stylelint-plugin'],
+  plugins: ['@morev/bem-stylelint-plugin'],
   rules: {
     '@morev/bem/no-side-effects': [true, {
       ignore: ['.some-component'] // [!code focus]
@@ -193,7 +193,7 @@ export default {
 
 ```js
 export default {
-  plugins: ['@morev/stylelint-plugin'],
+  plugins: ['@morev/bem-stylelint-plugin'],
   rules: {
     '@morev/bem/no-side-effects': [true, {
       ignore: ['.swiper-*'] // [!code focus]
@@ -219,7 +219,7 @@ export default {
 
 ```js
 export default {
-  plugins: ['@morev/stylelint-plugin'],
+  plugins: ['@morev/bem-stylelint-plugin'],
   rules: {
     '@morev/bem/no-side-effects': [true, {
       ignore: [/.*swiper.*/] // [!code focus]
@@ -266,7 +266,7 @@ Message function receives the detected side-effect selector as an argument.
 
 ```js
 export default {
-  plugins: ['@morev/stylelint-plugin'],
+  plugins: ['@morev/bem-stylelint-plugin'],
   rules: {
     '@morev/bem/no-side-effects': [true, {
       messages: {

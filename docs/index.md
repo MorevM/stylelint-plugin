@@ -2,11 +2,11 @@
 layout: home
 
 hero:
-  name: "@morev/stylelint-plugin"
+  name: "@morev/bem-stylelint-plugin"
   tagline: A modern Stylelint plugin with rules for clean, consistent, and scalable CSS, SCSS, and BEM
   image:
     src: /logo.svg
-    alt: '@morev/stylelint-plugin logo'
+    alt: '@morev/bem-stylelint-plugin logo'
   actions:
     - theme: brand
       text: Installation

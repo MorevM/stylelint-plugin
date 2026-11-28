@@ -28,8 +28,8 @@
 
 - [Гайд: Участие в проекте](https://docs.github.com/ru/get-started/exploring-projects-on-github/contributing-to-a-project)
 - [Гайд: Создание PR](https://docs.github.com/ru/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request)
-- [Создать issue](https://github.com/MorevM/stylelint-plugin/issues/new/choose)
-- [Открыть PR](https://github.com/MorevM/stylelint-plugin/compare)
+- [Создать issue](https://github.com/MorevM/bem-stylelint-plugin/issues/new/choose)
+- [Открыть PR](https://github.com/MorevM/bem-stylelint-plugin/compare)
 
 ---
 

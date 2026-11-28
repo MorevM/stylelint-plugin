@@ -2357,7 +2357,7 @@ If the callback throws or returns an invalid result, the rule reports a configur
 before applying any fixes to the stylesheet.
 
 TypeScript configs can import `OrderSorter`, `OrderSortItem`, `OrderSortContext`, and `OrderSortPreset`
-from `@morev/stylelint-plugin`.
+from `@morev/bem-stylelint-plugin`.
 
 ::::
 

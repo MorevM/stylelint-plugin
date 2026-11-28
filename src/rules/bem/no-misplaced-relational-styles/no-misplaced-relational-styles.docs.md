@@ -176,7 +176,7 @@ All options are optional and come with recommended default values.
 // 📄 .stylelintrc.js
 
 export default {
-  plugins: ['@morev/stylelint-plugin'],
+  plugins: ['@morev/bem-stylelint-plugin'],
   rules: {
     '@morev/bem/no-misplaced-relational-styles': true,
   }
@@ -187,7 +187,7 @@ export default {
 // 📄 .stylelintrc.js
 
 export default {
-  plugins: ['@morev/stylelint-plugin'],
+  plugins: ['@morev/bem-stylelint-plugin'],
   rules: {
     '@morev/bem/no-misplaced-relational-styles': [true, {
       separators: {
@@ -278,7 +278,7 @@ For detached top-level selectors, `owner` is `undefined`.
 
 ```js
 export default {
-  plugins: ['@morev/stylelint-plugin'],
+  plugins: ['@morev/bem-stylelint-plugin'],
   rules: {
     '@morev/bem/no-misplaced-relational-styles': [true, {
       messages: {

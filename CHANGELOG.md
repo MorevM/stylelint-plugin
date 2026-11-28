@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — 1.0 migration
+
+* Install `@morev/bem-stylelint-plugin` in place of `@morev/stylelint-plugin`.
+
 ## [0.7.0](https://github.com/MorevM/stylelint-plugin/compare/v0.6.1...v0.7.0) (2026-09-15)
 
 

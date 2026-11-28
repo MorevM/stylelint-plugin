@@ -59,7 +59,7 @@ Almost all rule warnings are auto-fixable, except for multiple references to an 
 // 📄 .stylelintrc.js
 
 export default {
-  plugins: ['@morev/stylelint-plugin'],
+  plugins: ['@morev/bem-stylelint-plugin'],
   rules: {
     '@morev/bem/block-variable': true,
   }
@@ -70,7 +70,7 @@ export default {
 // 📄 .stylelintrc.js
 
 export default {
-  plugins: ['@morev/stylelint-plugin'],
+  plugins: ['@morev/bem-stylelint-plugin'],
   rules: {
     '@morev/bem/block-variable': [true, {
       name: 'b',
@@ -496,7 +496,7 @@ for each case and how you can use them in your custom messages.
 
 ```js
 export default {
-  plugins: ['@morev/stylelint-plugin'],
+  plugins: ['@morev/bem-stylelint-plugin'],
   rules: {
     '@morev/bem/block-variable': [true, {
       messages: {

@@ -181,7 +181,7 @@ All options are optional and come with recommended default values.
 
 ```js [Enabling a rule without options]
 export default {
-  plugins: ['@morev/stylelint-plugin'],
+  plugins: ['@morev/bem-stylelint-plugin'],
   rules: {
     '@morev/bem/no-grouped-entities': true,
   },
@@ -190,7 +190,7 @@ export default {
 
 ```js [Enabling a rule with custom options]
 export default {
-  plugins: ['@morev/stylelint-plugin'],
+  plugins: ['@morev/bem-stylelint-plugin'],
   rules: {
     '@morev/bem/no-grouped-entities': [true, {
       separators: {
@@ -359,7 +359,7 @@ The rule exposes a separate message function for each `strict` value:
 
 ```js
 export default {
-  plugins: ['@morev/stylelint-plugin'],
+  plugins: ['@morev/bem-stylelint-plugin'],
   rules: {
     '@morev/bem/no-grouped-entities': [true, {
       messages: {
