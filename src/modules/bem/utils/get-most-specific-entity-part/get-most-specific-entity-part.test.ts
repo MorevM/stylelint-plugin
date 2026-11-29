@@ -5,14 +5,14 @@ const separators = DEFAULT_SEPARATORS;
 
 describe(getMostSpecificEntityPart, () => {
 	it('Returns `modifierValue` data when present at the block level', () => {
-		const entity = resolveBemEntities({ source: '.block--modifier--value', separators })[0];
+		const entity = resolveBemEntities({ source: '.block--modifier_value', separators })[0];
 		const result = getMostSpecificEntityPart(entity);
 
 		expect(result).toStrictEqual([entity.modifierValue, 'modifierValue']);
 	});
 
 	it('Returns `modifierValue` data when present at the element level', () => {
-		const entity = resolveBemEntities({ source: '.block__element--modifier--value', separators })[0];
+		const entity = resolveBemEntities({ source: '.block__element--modifier_value', separators })[0];
 		const result = getMostSpecificEntityPart(entity);
 
 		expect(result).toStrictEqual([entity.modifierValue, 'modifierValue']);

@@ -7,7 +7,7 @@ export type {
 	OrderSort, OrderSortContainer, OrderSortContext, OrderSorter, OrderSortFamily, OrderSortItem,
 	OrderSortPreset, PropertiesGroup, PropertiesSequence, SelectorListOrder, SelectorListSequence,
 	UnspecifiedOrderOptions,
-} from './rules/bem/order/order.types';
+} from './rules/order/order.types';
 
 export default Object.values(rules)
 	.map((rule) => stylelint.createPlugin(rule.ruleName, rule));

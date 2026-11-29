@@ -26,7 +26,7 @@ jobs:
             docs:
               - 'docs/**'
               - 'src/rules/**/*.docs.md'
-              - 'src/rules/*/*/*.ts'
+              - 'src/rules/*/*.ts'
               - 'src/modules/meta/**'
               - '*.md'
               - '.github/images/**'
@@ -45,7 +45,7 @@ jobs:
 
       - name: Build docs
         if: github.event.action != 'closed' && steps.changes.outputs.docs == 'true'
-        run: pnpm docs:build --base /stylelint-plugin/pr-preview/pr-${{ github.event.number }}/
+        run: pnpm docs:build --base /${{ github.event.repository.name }}/pr-preview/pr-${{ github.event.number }}/
 
       - name: Publish or remove preview
         if: github.event.action == 'closed' || steps.changes.outputs.docs == 'true'
@@ -55,5 +55,5 @@ jobs:
           source-dir: docs/.vitepress/dist
           preview-branch: gh-pages
           umbrella-dir: pr-preview
-          pages-base-url: morevm.github.io/stylelint-plugin
+          pages-base-url: morevm.github.io/${{ github.event.repository.name }}
           qr-code: false

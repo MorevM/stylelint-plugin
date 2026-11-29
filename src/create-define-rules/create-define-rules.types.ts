@@ -133,7 +133,7 @@ type CreateDefineRules = {
 	 *   separators: {
 	 *     element: '__',
 	 *     modifier: '--',
-	 *     modifierValue: '--',
+	 *     modifierValue: '_',
 	 *   },
 	 * });
 	 *

@@ -6,8 +6,8 @@ import {
 	typeScriptCompletionMarker,
 } from '#modules/test-utils';
 import { createDefineRules } from './create-define-rules';
-import type { ProcessedPattern } from '#rules/bem/selector-pattern/selector-pattern.types';
-import type { SelectorVariablePatternContext } from '#rules/bem/selector-variable-pattern/selector-variable-pattern.types';
+import type { ProcessedPattern } from '#rules/selector-pattern/selector-pattern.types';
+import type { SelectorVariablePatternContext } from '#rules/selector-variable-pattern/selector-variable-pattern.types';
 
 const autocompleteTestTimeoutMs = 10_000;
 
@@ -34,15 +34,15 @@ describe(createDefineRules, () => {
 		const defineRules = createDefineRules({});
 
 		const rules = defineRules({
-			'@morev/sass/no-unused-variables': [true, {
+			'@morev/bem/no-unused-variables': [true, {
 				checkRoot: true,
 				ignore: ['b'],
 			}],
 		});
 
-		expectTypeOf<keyof typeof rules>().toEqualTypeOf<'@morev/sass/no-unused-variables'>();
+		expectTypeOf<keyof typeof rules>().toEqualTypeOf<'@morev/bem/no-unused-variables'>();
 		expectTypeOf(rules).not.toHaveProperty('@morev/bem/block-variable');
-		expectTypeOf(rules['@morev/sass/no-unused-variables']).toEqualTypeOf<[
+		expectTypeOf(rules['@morev/bem/no-unused-variables']).toEqualTypeOf<[
 			true,
 			{
 				readonly checkRoot: true;
@@ -55,11 +55,11 @@ describe(createDefineRules, () => {
 		const defineRules = createDefineRules({});
 
 		const rules = defineRules({
-			'@morev/sass/no-unused-variables': [true, { checkRoot: true }],
+			'@morev/bem/no-unused-variables': [true, { checkRoot: true }],
 		} as const);
 
-		expectTypeOf<keyof typeof rules>().toEqualTypeOf<'@morev/sass/no-unused-variables'>();
-		expectTypeOf(rules['@morev/sass/no-unused-variables']).toEqualTypeOf<[
+		expectTypeOf<keyof typeof rules>().toEqualTypeOf<'@morev/bem/no-unused-variables'>();
+		expectTypeOf(rules['@morev/bem/no-unused-variables']).toEqualTypeOf<[
 			true,
 			{ readonly checkRoot: true },
 		]>();
@@ -94,7 +94,12 @@ describe(createDefineRules, () => {
 
 		const rules = defineRules({
 			'@morev/bem/block-variable': [true, { firstChild: true }],
+			'@morev/bem/no-selectors-in-at-rules': true,
+			'@morev/bem/no-unused-variables': true,
 		});
+
+		expect(rules['@morev/bem/no-selectors-in-at-rules']).toStrictEqual([true, {}]);
+		expect(rules['@morev/bem/no-unused-variables']).toStrictEqual([true, {}]);
 
 		expectTypeOf(rules['@morev/bem/block-variable']).toEqualTypeOf<[
 			true,
@@ -405,7 +410,7 @@ describe(createDefineRules, () => {
 			expect(details?.tags).toStrictEqual(expect.arrayContaining([
 				expect.objectContaining({
 					name: 'default',
-					text: expect.arrayContaining([expect.objectContaining({ text: expect.stringContaining("'--'") })]),
+					text: expect.arrayContaining([expect.objectContaining({ text: expect.stringContaining("'_'") })]),
 				}),
 			]));
 		}, autocompleteTestTimeoutMs);
@@ -476,7 +481,7 @@ describe(createDefineRules, () => {
 
 			expect(completions).toStrictEqual(expect.arrayContaining([
 				'"@morev/bem/block-variable"',
-				'"@morev/sass/no-unused-variables"',
+				'"@morev/bem/no-unused-variables"',
 			]));
 			expect(completions).not.toStrictEqual(expect.arrayContaining([
 				'globals',

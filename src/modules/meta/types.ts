@@ -109,17 +109,7 @@ export type RuleMeta = {
 	id: string;
 
 	/**
-	 * Logical scope of the rule.
-	 * Used for grouping and documentation.
-	 *
-	 * @example 'base'
-	 * @example 'bem'
-	 * @example 'sass'
-	 */
-	scope: string;
-
-	/**
-	 * Short name of the rule without namespace or scope.
+	 * Short name of the rule without its namespace.
 	 *
 	 * @example 'no-side-effects'
 	 */
@@ -142,21 +132,21 @@ export type RuleMeta = {
 	/**
 	 * Relative path (from repo root) to the rule's documentation file.
 	 *
-	 * @example 'src/rules/bem/no-side-effects/no-side-effects.docs.md'
+	 * @example 'src/rules/no-side-effects/no-side-effects.docs.md'
 	 */
 	docsPath: string;
 
 	/**
 	 * The path used by VitePress to link to the rule's documentation page.
 	 *
-	 * @example '/rules/bem/no-side-effects.md'
+	 * @example '/rules/no-side-effects.md'
 	 */
 	vitepressPath: string;
 
 	/**
 	 * The link to the rule page used by VitePress.
 	 *
-	 * @example '/rules/bem/no-side-effects.html'
+	 * @example '/rules/no-side-effects.html'
 	 */
 	vitepressLink: string;
 };
@@ -181,7 +171,7 @@ export type PluginGlobals = {
 	/**
 	 * Defines the separators used to parse BEM class names.
 	 *
-	 * @default { element: '__', modifier: '--', modifierValue: '--' }
+	 * @default { element: '__', modifier: '--', modifierValue: '_' }
 	 */
 	separators?: Partial<Separators>;
 	// Note about this: ↑

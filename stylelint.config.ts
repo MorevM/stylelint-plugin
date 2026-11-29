@@ -1,5 +1,5 @@
+import localPlugin, { createDefineRules } from '@morev/bem-stylelint-plugin';
 import { defineConfig } from '@morev/stylelint-config';
-import localPlugin, { createDefineRules } from '@morev/stylelint-plugin';
 
 const tempFiles = ['temp/**/*.scss', 'temp/**/*.css'];
 const config = defineConfig({
@@ -156,7 +156,7 @@ const localRuleOverrides = defineLocalRules({
 		},
 	}],
 	'@morev/bem/no-misplaced-relational-styles': [true, {}],
-	'@morev/sass/no-unused-variables': [true, { ignore: ['b'] }],
+	'@morev/bem/no-unused-variables': [true, { ignore: ['b'] }],
 });
 
 const configuredRuleNames = new Set([
@@ -187,6 +187,9 @@ export default {
 			rules: {
 				...automaticallyEnabledRules,
 				...localRuleOverrides,
+				// The shared preset still enables the previous names for these two local rules.
+				'@morev/base/no-selectors-in-at-rules': null,
+				'@morev/sass/no-unused-variables': null,
 				'order/order': null,
 			},
 		},

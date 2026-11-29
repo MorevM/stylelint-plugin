@@ -1,15 +1,15 @@
 import { fileURLToPath } from 'node:url';
 import Components from 'unplugin-vue-components/vite';
 import { defineConfig } from 'vitepress';
-import { rulesMeta, scopedRulesMeta } from '../../src/modules/meta/index';
+import { rulesMeta } from '../../src/modules/meta/index';
 import { annotatedScss } from './annotated-scss';
 import { lineHints } from './line-hints';
 
 export default defineConfig({
 	srcDir: fileURLToPath(new URL('../..', import.meta.url)),
-	title: '@morev/stylelint-plugin',
-	description: 'Stylelint rules for BEM and SCSS best practices',
-	base: '/stylelint-plugin/',
+	title: '@morev/bem-stylelint-plugin',
+	description: 'Stylelint rules for BEM naming, component boundaries and selector order in CSS and SCSS',
+	base: '/bem-stylelint-plugin/',
 	markdown: {
 		config(md) {
 			md.use(annotatedScss);
@@ -60,7 +60,7 @@ export default defineConfig({
 		socialLinks: [
 			{
 				icon: 'github',
-				link: 'https://github.com/morevm/stylelint-plugin',
+				link: 'https://github.com/morevm/bem-stylelint-plugin',
 			},
 		],
 		outline: [2, 3],
@@ -68,7 +68,7 @@ export default defineConfig({
 			message: 'Released under the MIT License.',
 		},
 		nav: [
-			{ text: 'Rules list', link: '/rules' },
+			{ text: 'Rules list', link: '/rules/' },
 		],
 		sidebar: [
 			{
@@ -86,13 +86,10 @@ export default defineConfig({
 			},
 			{
 				text: 'Rules',
-				link: 'rules.md',
-				items: scopedRulesMeta.map((scopeEntry) => ({
-					text: scopeEntry.label,
-					items: scopeEntry.items.map((ruleEntry) => ({
-						text: ruleEntry.name,
-						link: ruleEntry.vitepressPath,
-					})),
+				link: '/rules/',
+				items: rulesMeta.map((rule) => ({
+					text: rule.name,
+					link: rule.vitepressPath,
 				})),
 			},
 		],

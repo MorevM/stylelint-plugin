@@ -89,7 +89,7 @@ export type BemEntity = {
 	/**
 	 * Full class name of the entity, including all BEM parts.
 	 *
-	 * @example '.the-block__element--modifier-name--modifier-value'
+	 * @example '.the-block__element--modifier-name_modifier-value'
 	 */
 	bemSelector: string;
 

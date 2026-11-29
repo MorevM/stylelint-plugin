@@ -1,6 +1,6 @@
 {
-	"name": "@morev/stylelint-plugin",
-	"description": "Stylelint rules for BEM and SCSS best practices",
+	"name": "@morev/bem-stylelint-plugin",
+	"description": "Stylelint rules for BEM naming, component boundaries and selector order in CSS and SCSS",
 	"type": "module",
 	"private": false,
 	"version": "0.7.0",
@@ -17,13 +17,15 @@
 		"name": "Maxim Morev",
 		"email": "max.seainside@gmail.com"
 	},
-	"homepage": "https://github.com/MorevM/stylelint-plugin#readme",
+	"homepage": "https://morevm.github.io/bem-stylelint-plugin/",
 	"repository": {
 		"type": "git",
-		"url": "https://github.com/MorevM/stylelint-plugin"
+		"url": "https://github.com/MorevM/bem-stylelint-plugin"
 	},
+	"bugs": "https://github.com/MorevM/bem-stylelint-plugin/issues",
 	"keywords": [
 		"bem",
+		"css",
 		"scss",
 		"stylelint",
 		"stylelint-plugin"
@@ -70,7 +72,7 @@
 		"lint:stylelint:fix": "stylelint \"**/*.{css,scss}\" --fix --allow-empty-input",
 		"docs:dev": "vitepress dev docs",
 		"docs:build": "pnpm generate-meta && vitepress build docs",
-		"docs:preview": "vitepress preview docs --base /stylelint-plugin/",
+		"docs:preview": "vitepress preview docs --base /bem-stylelint-plugin/",
 		"build": "pnpm generate-meta && rm -rf dist && tsdown",
 		"release": "release-it",
 		"generate-meta": "tsx src/modules/meta/generate.ts"

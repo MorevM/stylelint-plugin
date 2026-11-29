@@ -136,7 +136,8 @@ jobs:
             const { readFile } = require('node:fs/promises');
             const { join } = require('node:path');
             const result = JSON.parse(await readFile(join(process.env.RUNNER_TEMP, 'package-preview.json'), 'utf8'));
-            const preview = result.packages.find((entry) => entry.name === '@morev/stylelint-plugin');
+            const manifest = JSON.parse(await readFile('package-preview-source/package.json', 'utf8'));
+            const preview = result.packages.find((entry) => entry.name === manifest.name);
             if (!preview || !/^https:\/\/pkg\.pr\.new\/[\w@./%-]+$/.test(preview.url)) {
               throw new Error('The publisher did not return a valid package preview URL.');
             }

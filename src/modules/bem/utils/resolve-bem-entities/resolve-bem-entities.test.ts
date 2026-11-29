@@ -60,7 +60,7 @@ describe(resolveBemEntities, () => {
 		describe('Plain selector', () => {
 			it('Resolves BEM block, element, modifier name / value pairs from a plain selector', () => {
 				const entity = resolveWith(`
-					.block__element--modifier-name--modifier-value {}
+					.block__element--modifier-name_modifier-value {}
 				`)[0];
 
 				expect(entity.block.value).toBe('block');
@@ -71,7 +71,7 @@ describe(resolveBemEntities, () => {
 
 			it('Resolves BEM entities from root-level pseudo and nested pseudos as well', () => {
 				const result = resolveWith(`
-					:is(.block__element--modifier-name--modifier-value:is(.foo)) {}
+					:is(.block__element--modifier-name_modifier-value:is(.foo)) {}
 				`);
 
 				expect(result).toHaveLength(2);
@@ -119,11 +119,11 @@ describe(resolveBemEntities, () => {
 					.block {
 						&__element {
 							&--modifier-name {
-								&--modifier-value {}
+								&_modifier-value {}
 							}
 						}
 					}
-				`, `&--modifier-value`)[0];
+				`, `&_modifier-value`)[0];
 
 				expect(entity.block.value).toBe('block');
 				expect(entity.element?.value).toBe('element');
@@ -310,13 +310,13 @@ describe(resolveBemEntities, () => {
 	describe('Indices', () => {
 		it('Resolves proper indices with plain selector', () => {
 			const result = resolveWith(`
-				.block__element--modifier-name--modifier-value {}
+				.block__element--modifier-name_modifier-value {}
 			`);
 
 			expect(result[0].block.sourceRange).toStrictEqual([1, 6]);
 			expect(result[0].element?.sourceRange).toStrictEqual([8, 15]);
 			expect(result[0].modifierName?.sourceRange).toStrictEqual([17, 30]);
-			expect(result[0].modifierValue?.sourceRange).toStrictEqual([32, 46]);
+			expect(result[0].modifierValue?.sourceRange).toStrictEqual([31, 45]);
 		});
 
 		it('Resolves proper indices with consecutive classes', () => {
@@ -329,26 +329,26 @@ describe(resolveBemEntities, () => {
 
 		it('Resolves proper indices with plain selector in root-level pseudo', () => {
 			const result = resolveWith(`
-				:is(.block__element--modifier-name--modifier-value) {}
+				:is(.block__element--modifier-name_modifier-value) {}
 			`);
 
 			expect(result[0].block.sourceRange).toStrictEqual([5, 10]);
 			expect(result[0].element?.sourceRange).toStrictEqual([12, 19]);
 			expect(result[0].modifierName?.sourceRange).toStrictEqual([21, 34]);
-			expect(result[0].modifierValue?.sourceRange).toStrictEqual([36, 50]);
+			expect(result[0].modifierValue?.sourceRange).toStrictEqual([35, 49]);
 		});
 
 		it('Resolves proper indices using CSS nesting', () => {
 			const result = resolveWith(`
 				.foo {
-					.block__element--modifier-name--modifier-value {}
+					.block__element--modifier-name_modifier-value {}
 				}
-			`, `.block__element--modifier-name--modifier-value`);
+			`, `.block__element--modifier-name_modifier-value`);
 
 			expect(result[0].block.sourceRange).toStrictEqual([1, 6]);
 			expect(result[0].element?.sourceRange).toStrictEqual([8, 15]);
 			expect(result[0].modifierName?.sourceRange).toStrictEqual([17, 30]);
-			expect(result[0].modifierValue?.sourceRange).toStrictEqual([32, 46]);
+			expect(result[0].modifierValue?.sourceRange).toStrictEqual([31, 45]);
 		});
 
 		it('Resolves proper indices using CSS nesting with pseudo', () => {
@@ -483,7 +483,7 @@ describe(resolveBemEntities, () => {
 				.foo {
 					&__item {
 						&--modifier {
-							&--name {
+							&_name {
 								&-surname {
 									&-patronymic {}
 								}
@@ -550,14 +550,14 @@ describe(resolveBemEntities, () => {
 			it(`Resolves a BEM block followed by modifier`, () => {
 				expect(resolveWith(`.the-component--modifier {}`)[0].block.value).toBe('the-component');
 				expect(resolveWith(`.the-component--modifier-foo {}`)[0].block.value).toBe('the-component');
-				expect(resolveWith(`.the-component--modifier-foo--bar {}`)[0].block.value).toBe('the-component');
+				expect(resolveWith(`.the-component--modifier-foo_bar {}`)[0].block.value).toBe('the-component');
 			});
 
 			it(`Resolves a BEM block followed by a separator without value`, () => {
 				expect(resolveWith(`.the-component__ {}`)[0].block.value).toBe('the-component');
 				expect(resolveWith(`.the-component-- {}`)[0].block.value).toBe('the-component');
 				expect(resolveWith(`.the-component__element-- {}`)[0].block.value).toBe('the-component');
-				expect(resolveWith(`.the-component--modifier-foo-- {}`)[0].block.value).toBe('the-component');
+				expect(resolveWith(`.the-component--modifier-foo_ {}`)[0].block.value).toBe('the-component');
 			});
 		});
 
@@ -565,7 +565,7 @@ describe(resolveBemEntities, () => {
 			it(`Does not resolve when no element is present`, () => {
 				expect(resolveWith(`.the-component {}`)[0].element?.value).toBeUndefined();
 				expect(resolveWith(`.the-component--modifier {}`)[0].element?.value).toBeUndefined();
-				expect(resolveWith(`.the-component--modifier--value {}`)[0].element?.value).toBeUndefined();
+				expect(resolveWith(`.the-component--modifier_value {}`)[0].element?.value).toBeUndefined();
 				expect(resolveWith(`.the-component:hover {}`)[0].element?.value).toBeUndefined();
 				expect(resolveWith(`.the-component.is-active {}`)[0].element?.value).toBeUndefined();
 			});
@@ -594,7 +594,7 @@ describe(resolveBemEntities, () => {
 			it(`Resolves a BEM element followed by modifier`, () => {
 				expect(resolveWith(`.the-component__element--modifier {}`)[0].element?.value).toBe('element');
 				expect(resolveWith(`.the-component__element--modifier-foo {}`)[0].element?.value).toBe('element');
-				expect(resolveWith(`.the-component__element--modifier-foo--bar {}`)[0].element?.value).toBe('element');
+				expect(resolveWith(`.the-component__element--modifier-foo_bar {}`)[0].element?.value).toBe('element');
 			});
 
 			it(`Resolves a BEM element followed by a separator without value`, () => {
@@ -627,8 +627,8 @@ describe(resolveBemEntities, () => {
 			});
 
 			it(`Resolves a BEM modifier followed by modifier value`, () => {
-				expect(resolveWith(`.the-component--modifier--value {}`)[0].modifierName?.value).toBe('modifier');
-				expect(resolveWith(`.the-component__element--modifier--value {}`)[0].modifierName?.value).toBe('modifier');
+				expect(resolveWith(`.the-component--modifier_value {}`)[0].modifierName?.value).toBe('modifier');
+				expect(resolveWith(`.the-component__element--modifier_value {}`)[0].modifierName?.value).toBe('modifier');
 			});
 
 			it(`Resolves a BEM modifier followed by utilities or pseudo-classes/pseudo-elements`, () => {
@@ -639,8 +639,8 @@ describe(resolveBemEntities, () => {
 			});
 
 			it(`Resolves a BEM modifier followed by a separator without value`, () => {
-				expect(resolveWith(`.the-component--modifier-- {}`)[0].modifierName?.value).toBe('modifier');
-				expect(resolveWith(`.the-component__element--modifier-- {}`)[0].modifierName?.value).toBe('modifier');
+				expect(resolveWith(`.the-component--modifier_ {}`)[0].modifierName?.value).toBe('modifier');
+				expect(resolveWith(`.the-component__element--modifier_ {}`)[0].modifierName?.value).toBe('modifier');
 			});
 		});
 
@@ -654,23 +654,30 @@ describe(resolveBemEntities, () => {
 				expect(resolveWith(`.the-component--modifier.is-active {}`)[0].modifierValue?.value).toBeUndefined();
 			});
 
+			it('Treats a second double dash as part of the modifier name by default', () => {
+				const [entity] = resolveWith('.card--theme--dark {}');
+
+				expect(entity.modifierName?.value).toBe('theme--dark');
+				expect(entity.modifierValue).toBeUndefined();
+			});
+
 			it(`Resolves a BEM modifier value for block`, () => {
-				expect(resolveWith(`.the-component--modifier--value {}`)[0].modifierValue?.value).toBe('value');
-				expect(resolveWith(`.the-component--modifier--value-foo {}`)[0].modifierValue?.value).toBe('value-foo');
-				expect(resolveWith(`.the-component--modifier--значение {}`)[0].modifierValue?.value).toBe('значение');
+				expect(resolveWith(`.the-component--modifier_value {}`)[0].modifierValue?.value).toBe('value');
+				expect(resolveWith(`.the-component--modifier_value-foo {}`)[0].modifierValue?.value).toBe('value-foo');
+				expect(resolveWith(`.the-component--modifier_значение {}`)[0].modifierValue?.value).toBe('значение');
 			});
 
 			it(`Resolves a BEM modifier value for element`, () => {
-				expect(resolveWith(`.the-component__element--modifier--value {}`)[0].modifierValue?.value).toBe('value');
-				expect(resolveWith(`.the-component__element--modifier--value-foo {}`)[0].modifierValue?.value).toBe('value-foo');
-				expect(resolveWith(`.the-component__element--modifier--значение {}`)[0].modifierValue?.value).toBe('значение');
+				expect(resolveWith(`.the-component__element--modifier_value {}`)[0].modifierValue?.value).toBe('value');
+				expect(resolveWith(`.the-component__element--modifier_value-foo {}`)[0].modifierValue?.value).toBe('value-foo');
+				expect(resolveWith(`.the-component__element--modifier_значение {}`)[0].modifierValue?.value).toBe('значение');
 			});
 
 			it(`Resolves a BEM modifier value followed by utilities or pseudo-classes/pseudo-elements`, () => {
-				expect(resolveWith(`.the-component--modifier--value:hover {}`)[0].modifierValue?.value).toBe('value');
-				expect(resolveWith(`.the-component__element--modifier--value.is-active {}`)[0].modifierValue?.value).toBe('value');
-				expect(resolveWith(`.the-component--modifier--value.is-active.is-disabled {}`)[0].modifierValue?.value).toBe('value');
-				expect(resolveWith(`.the-component--modifier--value#id.is-active.is-disabled {}`)[0].modifierValue?.value).toBe('value');
+				expect(resolveWith(`.the-component--modifier_value:hover {}`)[0].modifierValue?.value).toBe('value');
+				expect(resolveWith(`.the-component__element--modifier_value.is-active {}`)[0].modifierValue?.value).toBe('value');
+				expect(resolveWith(`.the-component--modifier_value.is-active.is-disabled {}`)[0].modifierValue?.value).toBe('value');
+				expect(resolveWith(`.the-component--modifier_value#id.is-active.is-disabled {}`)[0].modifierValue?.value).toBe('value');
 			});
 		});
 
@@ -688,7 +695,7 @@ describe(resolveBemEntities, () => {
 
 			it(`Resolves multiple BEM modifier values`, () => {
 				const resolved = resolveWith(`
-					.the-component--mod--mod-value .foo-component__bar--mod2--mod-value2,
+					.the-component--mod_mod-value .foo-component__bar--mod2_mod-value2,
 					.the-component--mod3 .bar-component {}
 				`);
 

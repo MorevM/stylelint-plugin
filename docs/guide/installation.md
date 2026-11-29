@@ -1,24 +1,24 @@
 # Installation
 
 ::: danger Requirements
-- **Node** version: >=18.12.0
+- **Node** version: >=20
 - **Stylelint** version: >= 16
 :::
 
-Install the package `@morev/stylelint-plugin` alongside `stylelint`:
+Install the package `@morev/bem-stylelint-plugin` alongside `stylelint`:
 
 ::: code-group
 
 ```sh [npm]
-npm add -D @morev/stylelint-plugin stylelint
+npm add -D @morev/bem-stylelint-plugin stylelint
 ```
 
 ```sh [yarn]
-yarn add -D @morev/stylelint-plugin stylelint
+yarn add -D @morev/bem-stylelint-plugin stylelint
 ```
 
 ```sh [pnpm]
-pnpm add -D @morev/stylelint-plugin stylelint
+pnpm add -D @morev/bem-stylelint-plugin stylelint
 ```
 
 :::
