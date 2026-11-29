@@ -14,6 +14,18 @@ testRule({
 	config: true,
 	accept: [
 		{
+			description: 'Treats bare nesting selectors as references to the existing element',
+			code: `
+				.card {
+					&__table {
+						& { display: block; }
+						&,
+						td { color: red; }
+					}
+				}
+			`,
+		},
+		{
 			description: 'Keeps modifiers inside their base entities and allows lone values without modifier-name groups',
 			code: `
 				.block {
@@ -192,6 +204,21 @@ testRule({
 		},
 	],
 	reject: [
+		{
+			description: 'Still reports a detached element after a bare nesting selector',
+			code: `
+				.card {
+					&__table {
+						& { display: block; }
+					}
+				}
+
+				.card__orphan {}
+			`,
+			warnings: [
+				{ line: 7, message: messages.detached('.card__orphan', [{ selector: '.card', line: 1 }], []) },
+			],
+		},
 		{
 			description: 'References the block in the same media region when several declarations exist',
 			code: `

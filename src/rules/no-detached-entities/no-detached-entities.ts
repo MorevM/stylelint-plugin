@@ -89,7 +89,13 @@ export default createRule({
 
 		const reportedViolations = new Set<string>();
 
-		resolveSelectorNodes({ node }, ['lexicalParent']).forEach(({ lexicalParent, replacements, resolved }) => {
+		resolveSelectorNodes({ node }, ['lexicalParent', 'source']).forEach(({ lexicalParent, replacements, resolved, source }) => {
+			// A bare `&` selects the existing entity rather than declaring it again.
+			if (isSass && replacements.some(({ type }) => type === 'nesting')) {
+				const authored = source.filter((part) => part.type !== 'comment');
+				if (authored.length === 1 && authored[0]?.type === 'nesting') return;
+			}
+
 			const target = resolveBemSelectorTarget(resolved, separators);
 			if (target.status !== 'resolved') return;
 
