@@ -1,11 +1,14 @@
+import selectorParser from 'postcss-selector-parser';
 import { resolveBemSelectorTarget } from '#modules/bem';
-import { isNodeWithin, isSelectorOwnerNode } from '#modules/postcss';
+import { getRuleContentMeta, isNodeWithin, isSelectorOwnerNode } from '#modules/postcss';
 import { createRule, extractSeparators, mergeMessages } from '#modules/rule-utils';
-import { getResolvedNodesSourceRange, resolveSelectorNodes } from '#modules/selectors';
+import { getResolvedNodesSourceRange, resolveSelectorNodes, selectorNodesToString } from '#modules/selectors';
 import { schema } from './no-grouped-entities.schema';
 import type { AtRule, Rule } from 'postcss';
-import type { ResolvedNode } from '#modules/selectors';
+import type { MappedSelector } from '#modules/selectors/resolve-selector-nodes/resolve-selector-nodes.types';
 import type { Separators } from '#modules/shared';
+
+const parser = selectorParser();
 
 type SourceRange = {
 	/**
@@ -19,28 +22,24 @@ type SourceRange = {
 	index: number;
 };
 
-type BranchAnalysis = {
-	/**
-	 * Whether at least one resolution path has no unambiguous target.
-	 */
-	isAmbiguous: boolean;
-
-	/**
-	 * Range of the complete authored selector-list branch.
-	 */
-	range: SourceRange;
-
-	/**
-	 * Unique resolved targets and their authored source ranges.
-	 */
-	targets: Map<string, SourceRange>;
-};
-
+/**
+ * Declaration owners and their locations within one selector list.
+ */
 type SelectorListAnalysis = {
 	/**
 	 * First authored range of every distinct BEM target in source order.
 	 */
 	targets: Map<string, SourceRange>;
+
+	/**
+	 * First authored branch for each fully resolved selector.
+	 */
+	selectors: Map<string, SourceRange>;
+
+	/**
+	 * Whether distinct BEM targets in this list are all local variants of one block or element.
+	 */
+	isLocalVariantGroup: boolean;
 
 	/**
 	 * Selector-owning PostCSS node.
@@ -52,22 +51,30 @@ type SelectorListAnalysis = {
  * Resolves one unambiguous BEM target from an authored selector-list branch.
  * The most specific entity from the rightmost compound owns the declarations.
  *
- * @param   resolved     Resolved selector branch.
+ * @param   branch       Authored selector branch and its resolved nodes.
  * @param   separators   BEM separators used in the current config.
  *
- * @returns              Canonical BEM identity and its authored source range, or `null`.
+ * @returns              BEM identity, local variant owner and resolved selector, or `null`.
  */
 const resolveBranchTarget = (
-	resolved: ResolvedNode[],
+	branch: Pick<MappedSelector, 'resolved' | 'source'>,
 	separators: Separators,
 ) => {
+	const { resolved, source } = branch;
 	const target = resolveBemSelectorTarget(resolved, separators);
 	if (target.status !== 'resolved') return null;
 
 	const range = getResolvedNodesSourceRange([target.entityNode]);
 	if (!range) return null;
 
-	return { entity: target.entity.bemSelector, range };
+	const { compound, entity } = target;
+	const hasState = compound.some((part) => part.type === 'pseudo' || part.type === 'attribute');
+	const isLocalVariant = (entity.modifierName || hasState) && !source.some((part) => part.type === 'combinator');
+	const variantBase = isLocalVariant ? `${entity.block.selector}${entity.element?.selector ?? ''}` : null;
+	const selector = selectorNodesToString(resolved);
+	const selectorKey = /\s/u.test(selector) ? parser.processSync(selector, { lossless: false }) : selector;
+
+	return { entity: entity.bemSelector, range, selector: selectorKey, variantBase };
 };
 
 /**
@@ -83,41 +90,48 @@ const analyzeSelectorList = (
 	node: Rule | AtRule,
 	separators: Separators,
 ): SelectorListAnalysis | null => {
-	const branches = new Map<string, BranchAnalysis>();
+	const branches = new Map<number, {
+		/**
+		 * Range of the complete authored selector-list branch.
+		 */
+		range: SourceRange;
 
-	for (const { resolved } of resolveSelectorNodes({ node }, [])) {
-		const branchRange = getResolvedNodesSourceRange(resolved);
-		if (!branchRange) continue;
+		/**
+		 * All target resolutions produced by expanding this branch under its parents.
+		 */
+		paths: Array<ReturnType<typeof resolveBranchTarget>>;
+	}>();
 
-		const branchKey = `${branchRange.index}:${branchRange.endIndex}`;
-		const branch = branches.get(branchKey) ?? {
-			isAmbiguous: false,
-			range: branchRange,
-			targets: new Map<string, SourceRange>(),
-		};
-		branches.set(branchKey, branch);
+	for (const branch of resolveSelectorNodes({ node }, ['source'])) {
+		const range = getResolvedNodesSourceRange(branch.resolved);
+		if (!range) continue;
 
-		const target = resolveBranchTarget(resolved, separators);
-		if (!target) {
-			branch.isAmbiguous = true;
-			continue;
-		}
-
-		branch.targets.set(target.entity, target.range);
+		const authored = branches.get(range.index) ?? { range, paths: [] };
+		authored.paths.push(resolveBranchTarget(branch, separators));
+		branches.set(range.index, authored);
 	}
 
 	const targets = new Map<string, SourceRange>();
-	const unambiguousBranches = [...branches.values()]
-		.filter((branch) => !branch.isAmbiguous && branch.targets.size === 1)
-		.toSorted((a, b) => a.range.index - b.range.index);
+	const selectors = new Map<string, SourceRange>();
+	const variantBases = new Set<string | null>();
 
-	for (const branch of unambiguousBranches) {
-		const [[entity, range]] = branch.targets;
-		if (!targets.has(entity)) targets.set(entity, range);
+	const orderedBranches = [...branches.values()].toSorted((a, b) => a.range.index - b.range.index);
+	for (const { range, paths } of orderedBranches) {
+		if (!paths.every((path) => path !== null)) continue;
+
+		const [first] = paths;
+		if (!paths.every((path) => path.entity === first.entity)) continue;
+		if (!targets.has(first.entity)) targets.set(first.entity, first.range);
+
+		for (const path of paths) {
+			if (!selectors.has(path.selector)) selectors.set(path.selector, range);
+			variantBases.add(path.variantBase);
+		}
 	}
 	if (targets.size === 0) return null;
 
-	return { node, targets };
+	const isLocalVariantGroup = targets.size > 1 && variantBases.size === 1 && !variantBases.has(null);
+	return { node, targets, selectors, isLocalVariantGroup };
 };
 
 export default createRule({
@@ -130,8 +144,8 @@ export default createRule({
 	messages: {
 		grouped: (entity: string, owner: string) =>
 			`Unexpected BEM entity "${entity}" grouped with "${owner}". Declare each entity in a separate rule.`,
-		redeclared: (entity: string, line: number) =>
-			`Unexpected BEM entity "${entity}" grouped here; another declaration occurs at line ${line}. Extract it into its own rule.`,
+		redeclared: (target: string, line: number) =>
+			`Unexpected grouped declaration of "${target}" (also declared on line ${line}). Declare it separately.`,
 	},
 	schema,
 }, (primary, secondary, { report, messages: ruleMessages, root }) => {
@@ -173,31 +187,38 @@ export default createRule({
 
 	// States and pseudo-elements of one entity collapse
 	// to a single target and do not form a group.
-	for (const analysis of analyses) {
+	for (const [groupIndex, analysis] of analyses.entries()) {
 		if (analysis.targets.size < 2) continue;
 
-		for (const [entity, range] of analysis.targets) {
-			// Descendants remain owned by the original group
-			// and do not count as separate declarations.
-			const redeclaration = analyses.find((candidate) => {
-				return !isNodeWithin(candidate.node, analysis.node, { inclusive: true })
-					&& candidate.targets.has(entity);
+		const matchBy = analysis.isLocalVariantGroup ? 'selectors' : 'targets';
+		// Multiple parent selectors can expand the same authored branch.
+		const reported = new Set<number>();
+		analysis[matchBy].forEach((range, key) => {
+			if (reported.has(range.index)) return;
+
+			const redeclaration = analyses.find((candidate, candidateIndex) => {
+				// Between local variant groups, the later group reports the repeated selector.
+				if (analysis.isLocalVariantGroup && candidate.isLocalVariantGroup && candidateIndex > groupIndex) return false;
+
+				// Descendants share the declaration owner of the group.
+				return candidate[matchBy].has(key)
+					&& !isNodeWithin(candidate.node, analysis.node, { inclusive: true });
 			});
-			const redeclarationRange = redeclaration?.targets.get(entity);
+			if (!redeclaration) return;
 
-			if (redeclaration && redeclarationRange) {
-				// Reference the matching target's line
-				// instead of the start of its selector-owning rule.
-				const redeclarationLine = redeclaration.node
-					.positionBy({ index: redeclarationRange.index }).line;
+			const redeclarationRange = redeclaration[matchBy].get(key)!;
+			const redeclarationLine = redeclaration.node.positionBy({ index: redeclarationRange.index }).line;
+			const target = analysis.isLocalVariantGroup
+				? getRuleContentMeta(analysis.node).raw.slice(range.index, range.endIndex)
+				: key;
 
-				report({
-					...range,
-					node: analysis.node,
-					message: messages.redeclared(entity, redeclarationLine),
-					messageArgs: ['redeclared', entity, redeclarationLine],
-				});
-			}
-		}
+			report({
+				...range,
+				node: analysis.node,
+				message: messages.redeclared(target, redeclarationLine),
+				messageArgs: ['redeclared', target, redeclarationLine],
+			});
+			reported.add(range.index);
+		});
 	}
 });

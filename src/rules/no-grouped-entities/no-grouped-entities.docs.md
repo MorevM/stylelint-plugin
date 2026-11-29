@@ -111,8 +111,9 @@ Nested declarations that apply to the entire group remain **valid**:
 Each BEM entity is identified by its block, element, modifier name, and modifier value.
 Default and strict behavior use this identity differently.
 
-**Default behavior** matches entities in a selector group with declarations outside that group's lexical subtree. \
-**Exact selectors do not have to match:** `.block__title` and `.block__title:hover` both target the same declaration owner.
+**Default behavior** checks declarations outside the group's lexical subtree.
+When a group declares different elements, each element is a declaration owner.
+For example, `.block__title:hover` also declares styles for a grouped `.block__title`.
 
 ```scss
 .block {
@@ -125,6 +126,20 @@ Default and strict behavior use this identity differently.
   &__title:hover { // [!code highlight]
     color: crimson;
   }
+}
+```
+
+When a group contains only local states and modifiers of one block or element,
+the rule compares their **fully resolved selectors**.
+Here, the group resolves to `.icon:hover` and `.icon--active`. Only `.icon:hover` appears again,
+so the warning underlines the grouped `&:hover` and points to the separate `&:hover` rule below.
+
+```scss
+.icon {
+  // This `&:hover` is flagged because of later separate declaration
+  &:hover, &--active { color: red; } // [!code error]
+
+  &:hover { opacity: .8; } // [!code highlight]
 }
 ```
 
@@ -200,8 +215,8 @@ export default {
       },
       strict: true,
       messages: {
-        redeclared: (entity, line) =>
-          `Declare ${entity} separately; also declared at line ${line}.`,
+        redeclared: (target, line) =>
+          `Declare ${target} separately (also declared on line ${line}).`,
         grouped: (entity, owner) =>
           `Declare ${entity} separately from ${owner}.`,
       },
@@ -218,7 +233,7 @@ export default {
 export type NoGroupedEntitiesOptions = {
   /**
    * Whether to reject every selector list that targets different BEM entities.
-   * When disabled, grouping is allowed until a grouped entity is declared outside the group's lexical subtree.
+   * Default mode checks local states and modifiers of one block or element by their full selectors.
    *
    * @default false
    */
@@ -257,14 +272,14 @@ export type NoGroupedEntitiesOptions = {
    */
   messages?: {
     /**
-     * Custom message for a grouped BEM entity that is declared outside its selector group.
+     * Custom message for a declaration that occurs both inside and outside a selector group.
      *
-     * @param   entity   Redeclared grouped BEM entity.
+     * @param   target   Authored local variant selector or canonical BEM entity.
      * @param   line     Line of the matching external declaration.
      *
      * @returns          The error message to report.
      */
-    redeclared?: (entity: string, line: number) => string;
+    redeclared?: (target: string, line: number) => string;
 
     /**
      * Custom message for a BEM entity grouped with another declaration owner.
@@ -292,7 +307,8 @@ Controls whether every selector list targeting different BEM entities is reporte
 #### `false`
 
 Default.
-Allows a selector group until one of its entities is targeted by another rule outside that group's lexical subtree.
+Allows a group until another rule outside its lexical subtree repeats a declaration owner.
+For local states and modifiers of one block or element, that owner is the full selector.
 
 ```scss
 .block {
@@ -349,9 +365,9 @@ Use this option when each BEM entity must have an independent rule even if decla
 
 The rule exposes a separate message function for each `strict` value:
 
-- `redeclared(entity, line)` is used when `strict` is disabled
-  and receives the entity targeted by both a selector group and an external owner,
-  along with the line of that external occurrence;
+- `redeclared(target, line)` is used when `strict` is disabled.
+  It receives the authored branch (such as `&:hover`) for a group of local variants,
+  or the canonical BEM entity for other groups, along with the line of the matching declaration.
 - `grouped(entity, owner)` is used when `strict` is enabled
   and receives the later distinct entity and the first entity in the selector list.
 
@@ -363,8 +379,8 @@ export default {
   rules: {
     '@morev/bem/no-grouped-entities': [true, {
       messages: {
-        redeclared: (entity, line) =>
-          `⛔ Declare "${entity}" separately; also declared at line ${line}.`,
+        redeclared: (target, line) =>
+          `⛔ Declare "${target}" separately (also declared on line ${line}).`,
         grouped: (entity, owner) =>
           `⛔ Declare "${entity}" separately from "${owner}".`,
       },
@@ -378,14 +394,14 @@ export default {
 ```ts
 export type MessagesOption = {
   /**
-   * Custom message for a grouped BEM entity that is declared outside its selector group.
+   * Custom message for a declaration that occurs both inside and outside a selector group.
    *
-   * @param   entity   Redeclared grouped BEM entity.
+   * @param   target   Authored local variant selector or canonical BEM entity.
    * @param   line     Line of the matching external declaration.
    *
    * @returns          The error message to report.
    */
-  redeclared?: (entity: string, line: number) => string;
+  redeclared?: (target: string, line: number) => string;
 
   /**
    * Custom message for a BEM entity grouped with another declaration owner.
