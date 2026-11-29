@@ -1,7 +1,8 @@
 import * as v from 'valibot';
 import { vFunction, vSeparatorsSchema } from '#modules/rule-utils';
 
-const vOwner = v.union([v.string(), v.undefined()]);
+const vMisplaced: v.GenericSchema<(target: string, owner: string | undefined, targetLine?: number) => string> =
+	vFunction([v.string(), v.union([v.string(), v.undefined()]), v.optional(v.number())], v.string());
 
 export const schema = {
 	primary: v.literal(true),
@@ -21,15 +22,13 @@ export const schema = {
 				/**
 				 * Custom message for relational styles declared outside their target BEM entity.
 				 *
-				 * @param   target   Target BEM entity.
-				 * @param   owner    BEM entity that currently owns the styles, if any.
+				 * @param   target       Target BEM entity.
+				 * @param   owner        BEM entity that currently owns the styles, if any.
+				 * @param   targetLine   1-based line of the target's explicit declaration in this stylesheet, if any.
 				 *
-				 * @returns          The error message to report.
+				 * @returns              The error message to report.
 				 */
-				misplaced: v.optional(vFunction(
-					[v.string(), vOwner] as [target: v.StringSchema<undefined>, owner: typeof vOwner],
-					v.string(),
-				)),
+				misplaced: v.optional(vMisplaced),
 			})),
 		}),
 	),
