@@ -188,6 +188,13 @@ so these selector lists remain valid in both modes:
 The rule resolves SCSS and native CSS nesting and checks the rightmost direct BEM target of each selector-list branch.
 Selectors without an unambiguous direct target are skipped.
 
+At the stylesheet root or inside a top-level `@media`, each branch can declare its own block.
+Inside a BEM block, both modes count only targets belonging to that block.
+When a parent selector list expands a nested branch several ways, all expansions must declare the same local entity.
+For example, `.widget { .alpha {} }` styles a descendant, so a top-level `.alpha, .beta {}` can remain their only declaration.
+Conversely, `.widget__body { .theme &, .theme &--active {} }` targets two entities of `widget` and is reported in strict mode.
+Use [`no-side-effects`](./no-side-effects) to report styles applied to other blocks.
+
 ## Rule options
 
 All options are optional and come with recommended default values.
@@ -302,7 +309,7 @@ export type NoGroupedEntitiesOptions = {
 
 ### `strict`
 
-Controls whether every selector list targeting different BEM entities is reported.
+Controls whether every selector list declaring different BEM entities is reported.
 
 #### `false`
 
@@ -336,7 +343,7 @@ For local states and modifiers of one block or element, that owner is the full s
 
 #### `true`
 
-Always reports a selector list when its branches target different BEM entities.
+Always reports a selector list when its branches declare different BEM entities.
 It does not require another declaration of either entity.
 
 ```scss
