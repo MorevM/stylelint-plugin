@@ -53,10 +53,6 @@ export default defineConfig({
 	},
 
 	themeConfig: {
-		logo: {
-			dark: '/logo.svg',
-			light: '/logo-light.svg',
-		},
 		socialLinks: [
 			{
 				icon: 'github',
