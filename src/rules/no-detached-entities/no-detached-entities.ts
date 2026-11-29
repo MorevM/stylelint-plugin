@@ -89,9 +89,10 @@ export default createRule({
 
 		const reportedViolations = new Set<string>();
 
-		resolveSelectorNodes({ node }, ['lexicalParent', 'source']).forEach(({ lexicalParent, replacements, resolved, source }) => {
-			// A bare `&` selects the existing entity rather than declaring it again.
-			if (isSass && replacements.some(({ type }) => type === 'nesting')) {
+		const branches = resolveSelectorNodes({ node }, ['lexicalParent', 'source']);
+		branches.forEach(({ lexicalParent, replacements, resolved, source }) => {
+			// A bare `&` refers to the entity at its original declaration.
+			if (replacements.some(({ type }) => type === 'nesting')) {
 				const authored = source.filter((part) => part.type !== 'comment');
 				if (authored.length === 1 && authored[0]?.type === 'nesting') return;
 			}

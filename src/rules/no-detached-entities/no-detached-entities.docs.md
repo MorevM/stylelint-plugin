@@ -62,18 +62,6 @@ are **highly** configurable to match your preferred level of strictness.
 
 :::
 
-A bare `&` in Sass refers to the parent selector, so it does not declare another entity.
-It can stand alone or share styles with another selector:
-
-```scss
-.card {
-  &__table {
-    &,
-    td { display: block; }
-  }
-}
-```
-
 ## Motivation
 
 Finding a BEM entity should be enough to understand how it looks and behaves.
