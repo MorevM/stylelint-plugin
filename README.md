@@ -9,12 +9,12 @@
 
 # @morev/bem-stylelint-plugin
 
-A collection of Stylelint rules for writing clean, maintainable (S)CSS with BEM methodology and SCSS best practices.
+Stylelint rules for BEM component styles in CSS and SCSS.
+Check class names, catch styles that affect another block, and keep elements and modifiers nested under their owners.
 
-✔️ Enforces BEM naming conventions and structure for blocks, elements, and modifiers; \
-✔️ Includes SCSS-specific rules to prevent unused variables; \
-✔️ Promotes clean architecture by blocking side effects and enforcing best practices; \
-✔️ Highly configurable to fit your project's style and separators; \
-✔️ First-class TypeScript support, written in TS.
+For example, `@morev/bem/no-side-effects` reports `.card { .badge { color: red; } }`
+because the card styles another block.
+The default naming convention recognizes `card__title--theme_dark` as the `title` element with theme `dark`.
+Enable these checks for your component files with Stylelint overrides.
 
-For more details on installation, API and more, [go to the documentation website](https://morevm.github.io/bem-stylelint-plugin/).
+Requires Node.js 20+ and Stylelint 16+. [Installation](https://morevm.github.io/bem-stylelint-plugin/guide/installation) · [Rules](https://morevm.github.io/bem-stylelint-plugin/rules/)

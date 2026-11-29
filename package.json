@@ -1,6 +1,6 @@
 {
 	"name": "@morev/bem-stylelint-plugin",
-	"description": "Stylelint rules for BEM and SCSS best practices",
+	"description": "Stylelint rules for BEM naming, component boundaries and selector order in CSS and SCSS",
 	"type": "module",
 	"private": false,
 	"version": "0.7.0",
@@ -25,6 +25,7 @@
 	"bugs": "https://github.com/MorevM/bem-stylelint-plugin/issues",
 	"keywords": [
 		"bem",
+		"css",
 		"scss",
 		"stylelint",
 		"stylelint-plugin"

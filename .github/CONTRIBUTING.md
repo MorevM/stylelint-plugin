@@ -35,8 +35,8 @@ if that's more convenient for you.
 
 ## ⚙️ Development workflow
 
-This project requires **Node.js 22 or higher** and **pnpm v10** for development. \
-End-users can install and run the plugin with **Node.js 18 or higher**.
+Development uses **Node.js 24** and **pnpm 11**, matching CI. \
+End-users can install and run the plugin with **Node.js 20 or higher**.
 
 ---
 

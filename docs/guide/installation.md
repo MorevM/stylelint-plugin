@@ -1,7 +1,7 @@
 # Installation
 
 ::: danger Requirements
-- **Node** version: >=18.12.0
+- **Node** version: >=20
 - **Stylelint** version: >= 16
 :::
 
