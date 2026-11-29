@@ -4,7 +4,7 @@ import tsconfigPaths from 'vite-tsconfig-paths';
 export default defineConfig({
 	plugins: [tsconfigPaths()],
 	test: {
-		exclude: [...configDefaults.exclude, 'dist/**'],
+		exclude: [...configDefaults.exclude, 'dist/**', '.tmp/**'],
 		watch: false,
 		setupFiles: ['./vitest.setup.ts'],
 		globals: true,
