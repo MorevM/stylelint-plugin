@@ -7,7 +7,7 @@ export const schema = {
 		v.object({
 			/**
 			 * Whether to reject every selector list that targets different BEM entities.
-			 * When disabled, grouping is allowed until a grouped entity is declared outside the group's lexical subtree.
+			 * Default mode checks local states and modifiers of one block or element by their full selectors.
 			 *
 			 * @default false
 			 */
@@ -38,15 +38,15 @@ export const schema = {
 				)),
 
 				/**
-				 * Custom message for a grouped BEM entity that is declared outside its selector group.
+				 * Custom message for a declaration that occurs both inside and outside a selector group.
 				 *
-				 * @param   entity   Redeclared grouped BEM entity.
+				 * @param   target   Authored local variant selector or canonical BEM entity.
 				 * @param   line     Line of the matching external declaration.
 				 *
 				 * @returns          The error message to report.
 				 */
 				redeclared: v.optional(vFunction(
-					[v.string(), v.number()] as [entity: v.StringSchema<undefined>, line: v.NumberSchema<undefined>],
+					[v.string(), v.number()] as [target: v.StringSchema<undefined>, line: v.NumberSchema<undefined>],
 					v.string(),
 				)),
 			})),

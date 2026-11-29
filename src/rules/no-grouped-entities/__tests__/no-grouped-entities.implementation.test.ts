@@ -161,6 +161,112 @@ testRule({
 });
 
 testRule({
+	description: 'Grouped states and modifiers of one block or element',
+	config: [true],
+	accept: [
+		{
+			description: 'Allows the base block and a separate state',
+			code: `
+				.icon {
+					color: blue;
+					&:hover, &--active { color: red; }
+					&:focus-visible { outline: auto; }
+				}
+			`,
+		},
+		{
+			description: 'Allows several states and a modifier in one group',
+			code: `
+				.icon {
+					&__label {
+						&:focus-visible, &:hover, &--active {}
+					}
+				}
+			`,
+		},
+	],
+	reject: [
+		{
+			description: 'Underlines only the repeated state and references its separate declaration',
+			code: `
+				.icon {
+					&:hover, &--active { color: red; }
+					&:focus-visible { outline: auto; }
+					&:hover { opacity: .8; }
+				}
+			`,
+			warnings: [
+				{ message: messages.redeclared('&:hover', 4), line: 2, column: 2, endColumn: 9 },
+			],
+		},
+		{
+			description: 'Matches a later state in the group against its fully resolved selector',
+			code: `
+				.icon__label {
+					&:focus-visible,
+					&:hover,
+					&--active {}
+				}
+				.icon__label:hover {}
+			`,
+			warnings: [
+				{ message: messages.redeclared('&:hover', 6), line: 3, column: 2, endColumn: 9 },
+			],
+		},
+		{
+			description: 'Reports only the modifier when it also occurs on its own',
+			code: `
+				.icon {
+					&:hover, &--active {}
+					&--active {}
+				}
+			`,
+			warnings: [
+				{ message: messages.redeclared('&--active', 3), line: 2, column: 11, endColumn: 20 },
+			],
+		},
+		{
+			description: 'References a repeated state on the second line of another selector list',
+			code: `
+				.icon {
+					&:hover, &--active {}
+					&:focus-visible,
+					&:hover {}
+				}
+			`,
+			warnings: [
+				{ message: messages.redeclared('&:hover', 4), line: 2, column: 2, endColumn: 9 },
+			],
+		},
+		{
+			description: 'Reports each repeated variant in the later list when their order is reversed',
+			code: `
+				.icon {
+					&:hover, &--active {}
+					&--active, &:hover {}
+				}
+			`,
+			warnings: [
+				{ message: messages.redeclared('&--active', 2), line: 3, column: 2, endColumn: 11 },
+				{ message: messages.redeclared('&:hover', 2), line: 3, column: 13, endColumn: 20 },
+			],
+		},
+		{
+			description: 'Matches a functional state across differences in selector-list spacing',
+			code: `
+				.icon {
+					&:is(:hover, :focus), &--active {}
+					&:is(:hover,:focus) {}
+				}
+			`,
+			warnings: [
+				{ message: messages.redeclared('&:is(:hover, :focus)', 3), line: 2, column: 2, endColumn: 22 },
+			],
+		},
+	],
+});
+
+testRule({
 	description: 'Strict behavior',
 	config: [true, { strict: true }],
 	accept: [
@@ -242,6 +348,17 @@ testRule({
 		},
 	],
 	reject: [
+		{
+			description: 'Reports a local modifier grouped with a state of its base block',
+			code: `
+				.icon {
+					&:hover, &--active {}
+				}
+			`,
+			warnings: [
+				{ message: messages.grouped('.icon--active', '.icon'), line: 2, column: 11, endColumn: 20 },
+			],
+		},
 		{
 			description: 'Reports different BEM elements grouped in one rule',
 			code: `
