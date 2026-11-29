@@ -4,7 +4,7 @@ import { getRuleContentMeta, isNodeWithin, isSelectorOwnerNode } from '#modules/
 import { createRule, extractSeparators, mergeMessages } from '#modules/rule-utils';
 import { getResolvedNodesSourceRange, resolveSelectorNodes, selectorNodesToString } from '#modules/selectors';
 import { schema } from './no-grouped-entities.schema';
-import type { AtRule, Rule } from 'postcss';
+import type { AtRule, Node, Rule } from 'postcss';
 import type { MappedSelector } from '#modules/selectors/resolve-selector-nodes/resolve-selector-nodes.types';
 import type { Separators } from '#modules/shared';
 
@@ -49,15 +49,17 @@ type SelectorListAnalysis = {
 
 /**
  * Resolves one unambiguous BEM target from an authored selector-list branch.
- * The most specific entity from the rightmost compound owns the declarations.
+ * The most specific entity from the rightmost compound identifies what the branch styles.
  *
  * @param   branch       Authored selector branch and its resolved nodes.
+ * @param   selector     Fully resolved selector text.
  * @param   separators   BEM separators used in the current config.
  *
  * @returns              BEM identity, local variant owner and resolved selector, or `null`.
  */
 const resolveBranchTarget = (
 	branch: Pick<MappedSelector, 'resolved' | 'source'>,
+	selector: string,
 	separators: Separators,
 ) => {
 	const { resolved, source } = branch;
@@ -71,10 +73,34 @@ const resolveBranchTarget = (
 	const hasState = compound.some((part) => part.type === 'pseudo' || part.type === 'attribute');
 	const isLocalVariant = (entity.modifierName || hasState) && !source.some((part) => part.type === 'combinator');
 	const variantBase = isLocalVariant ? `${entity.block.selector}${entity.element?.selector ?? ''}` : null;
-	const selector = selectorNodesToString(resolved);
 	const selectorKey = /\s/u.test(selector) ? parser.processSync(selector, { lossless: false }) : selector;
 
-	return { entity: entity.bemSelector, range, selector: selectorKey, variantBase };
+	return { block: entity.block.value, entity: entity.bemSelector, range, selector: selectorKey, variantBase };
+};
+
+/**
+ * Blocks that own each expanded selector at a given nesting level.
+ * A hoisted selector can occur under several lexical owners.
+ */
+type BlockScopes = Map<Node, Map<string, Set<string>>>;
+
+/**
+ * Finds the enclosing branch through conditional at-rules and bare `@at-root` wrappers.
+ *
+ * @param   scopes     Block scopes collected from the enclosing rules.
+ * @param   node       Rule containing the nested selector.
+ * @param   selector   Resolved lexical parent of this expansion.
+ *
+ * @returns            Blocks established by that branch, when known.
+ */
+const getEnclosingBlocks = (scopes: BlockScopes, node: Rule | AtRule, selector: string) => {
+	let parent: Node | undefined = node.parent;
+	while (parent) {
+		const blocks = scopes.get(parent)?.get(selector);
+		if (blocks) return blocks;
+		parent = parent.parent;
+	}
+	return undefined;
 };
 
 /**
@@ -83,12 +109,14 @@ const resolveBranchTarget = (
  *
  * @param   node         Selector-owning PostCSS node.
  * @param   separators   BEM separators used in the current config.
+ * @param   scopes       Lexical block scopes shared with nested rules.
  *
  * @returns              Selector-list analysis, or `null` when no target can be resolved.
  */
 const analyzeSelectorList = (
 	node: Rule | AtRule,
 	separators: Separators,
+	scopes: BlockScopes,
 ): SelectorListAnalysis | null => {
 	const branches = new Map<number, {
 		/**
@@ -102,12 +130,30 @@ const analyzeSelectorList = (
 		paths: Array<ReturnType<typeof resolveBranchTarget>>;
 	}>();
 
-	for (const branch of resolveSelectorNodes({ node }, ['source'])) {
+	const blockScopes = new Map<string, Set<string>>();
+	scopes.set(node, blockScopes);
+	for (const branch of resolveSelectorNodes({ node }, ['source', 'lexicalParent'])) {
+		const selector = selectorNodesToString(branch.resolved);
+		const path = resolveBranchTarget(branch, selector, separators);
+		const enclosingBlocks = branch.lexicalParent
+			&& getEnclosingBlocks(scopes, node, selectorNodesToString(branch.lexicalParent));
+
+		// Keep the original block in scope even when a nested rule styles a foreign target.
+		const blocks = blockScopes.get(selector) ?? new Set<string>();
+		if (enclosingBlocks?.size) {
+			enclosingBlocks.forEach((block) => blocks.add(block));
+		} else if (path) {
+			blocks.add(path.block);
+		}
+		blockScopes.set(selector, blocks);
+
 		const range = getResolvedNodesSourceRange(branch.resolved);
 		if (!range) continue;
 
 		const authored = branches.get(range.index) ?? { range, paths: [] };
-		authored.paths.push(resolveBranchTarget(branch, separators));
+		// An authored branch must declare the same local target under every parent expansion.
+		const isOwned = !enclosingBlocks || [...enclosingBlocks].every((block) => block === path?.block);
+		authored.paths.push(isOwned ? path : null);
 		branches.set(range.index, authored);
 	}
 
@@ -152,6 +198,7 @@ export default createRule({
 	const messages = mergeMessages(ruleMessages, secondary.messages);
 	const separators = extractSeparators(secondary.separators);
 	const analyses: SelectorListAnalysis[] = [];
+	const scopes: BlockScopes = new Map();
 
 	// Collect all selector-list analyses before reporting.
 	// Default behavior needs the complete registry
@@ -159,7 +206,7 @@ export default createRule({
 	root.walk((node) => {
 		if (!isSelectorOwnerNode(node)) return;
 
-		const analysis = analyzeSelectorList(node, separators);
+		const analysis = analyzeSelectorList(node, separators, scopes);
 		if (analysis) analyses.push(analysis);
 	});
 

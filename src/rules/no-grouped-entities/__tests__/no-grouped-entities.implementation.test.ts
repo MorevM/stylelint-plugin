@@ -4,10 +4,48 @@ const { ruleName, messages } = rule;
 const testRule = createTestRule({ ruleName, customSyntax: 'postcss-scss' });
 const testCssRule = createTestRule({ ruleName });
 
+const swiperSideEffects = `
+	.configurator-media {
+		&__swiper-root {
+			.swiper-slide .configurator-media-item,
+			.swiper-slide .configurator-media-item-multiple { opacity: .5; }
+
+			.swiper-slide-active .configurator-media-item,
+			.swiper-slide-active .configurator-media-item-multiple { opacity: 1; }
+		}
+	}
+`;
+
 testRule({
 	description: 'Default ownership behavior',
 	config: [true],
 	accept: [
+		{
+			description: 'Ignores groups styling other blocks inside a component',
+			code: swiperSideEffects,
+		},
+		{
+			description: 'Ignores nested side effects as evidence against a top-level group',
+			code: `
+				.alpha, .beta {}
+				.widget {
+					.alpha {
+						&:hover {}
+					}
+				}
+			`,
+		},
+		{
+			description: 'Ignores a hoisted declaration that is local to only one parent branch',
+			code: `
+				.alpha__item, .beta__item {}
+				.alpha, .other {
+					@at-root .alpha__item {
+						&:hover {}
+					}
+				}
+			`,
+		},
 		{
 			description: 'Allows a group while it is the only declaration owner',
 			code: `
@@ -59,6 +97,17 @@ testRule({
 		},
 	],
 	reject: [
+		{
+			description: 'References the independent declaration of a grouped block',
+			code: `
+				.alpha, .beta {}
+				.widget { .alpha {} }
+				.alpha {}
+			`,
+			warnings: [
+				{ message: messages.redeclared('.alpha', 3), line: 1, column: 1, endColumn: 7 },
+			],
+		},
 		{
 			description: 'Reports a grouped entity and references its later sibling with functional conditions',
 			code: `
@@ -271,6 +320,10 @@ testRule({
 	config: [true, { strict: true }],
 	accept: [
 		{
+			description: 'Ignores groups styling other blocks inside a component',
+			code: swiperSideEffects,
+		},
+		{
 			description: 'Accepts different states and pseudo-elements of one entity',
 			code: `
 				.block {
@@ -348,6 +401,29 @@ testRule({
 		},
 	],
 	reject: [
+		{
+			description: 'Reports only local targets in a group with an external ancestor and a foreign target',
+			code: `
+				.widget__body {
+					.theme &, .theme &--active, .foreign {}
+				}
+			`,
+			warnings: [
+				{ message: messages.grouped('.widget__body--active', '.widget__body'), line: 2, column: 19, endColumn: 28 },
+			],
+		},
+		{
+			description: 'Checks independent blocks inside a top-level media query',
+			code: `
+				@media (hover: hover) {
+					.alpha__item, .beta__item, .gamma__item {}
+				}
+			`,
+			warnings: [
+				{ message: messages.grouped('.beta__item', '.alpha__item'), line: 2, column: 16, endColumn: 27 },
+				{ message: messages.grouped('.gamma__item', '.alpha__item'), line: 2, column: 29, endColumn: 41 },
+			],
+		},
 		{
 			description: 'Reports a local modifier grouped with a state of its base block',
 			code: `
