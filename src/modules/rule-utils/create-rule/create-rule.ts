@@ -19,7 +19,6 @@ type Options<
 	Messages extends MessagesTemplate,
 > = {
 	name: string;
-	scope: string;
 	messages: Messages;
 	meta: {
 		description: string;
@@ -70,7 +69,7 @@ export const createRule = <
 			return [key, clean];
 		}),
 	);
-	const ruleName = `${NAMESPACE}/${options.scope}/${options.name}`;
+	const ruleName = `${NAMESPACE}/${options.name}`;
 	const messages = ruleMessages(ruleName, stripIndentMessages) as unknown as Messages;
 
 	const rule: Rule = (primary_, secondary_, context) => {
@@ -102,7 +101,7 @@ export const createRule = <
 	rule.messages = messages;
 	rule.meta = {
 		...options.meta,
-		url: `${DOCUMENTATION_URL}/rules/${options.scope}/${options.name}.html`,
+		url: `${DOCUMENTATION_URL}/rules/${options.name}.html`,
 	};
 
 	return rule as Rule & { messages: Messages };

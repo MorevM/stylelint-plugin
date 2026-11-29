@@ -9,7 +9,7 @@ body:
       description: A short, high-level description of the problem in free form.
       placeholder: |
         Briefly describe the issue you're facing.
-        Example: "The `@morev/sass/no-unused-variables` rule reports variables as unused when they are passed into mixins."
+        Example: "The `@morev/bem/no-unused-variables` rule reports variables as unused when they are passed into mixins."
     validations:
       required: true
 
@@ -17,7 +17,7 @@ body:
     attributes:
       label: Target rule
       description: Which rule seems affected?
-      placeholder: '@morev/<scope>/<rule-name>'
+      placeholder: '@morev/bem/<rule-name>'
     validations:
       required: false
 

@@ -7,6 +7,8 @@ on:
       - .github/workflows/docs.yaml
       - docs/**
       - src/rules/**/*.docs.md
+      - src/rules/*/*.ts
+      - src/modules/meta/**
   workflow_dispatch: {}
 
 permissions:

@@ -15,7 +15,7 @@ export const generateRulesSchema = async () => {
 		`import type { RuleSetting } from '#modules/meta';`,
 		...rulesMeta.map((meta) => {
 			const alias = camelCase(meta.name);
-			return `import type * as ${alias} from '#rules/${meta.scope}/${meta.name}/${meta.name}.types'`;
+			return `import type * as ${alias} from '#rules/${meta.name}/${meta.name}.types'`;
 		}),
 	].join('\n');
 
@@ -27,7 +27,7 @@ export const generateRulesSchema = async () => {
 			/**
 			 * ${meta.description}
 			 *
-			 * @see ${DOCUMENTATION_URL}/rules/${meta.scope}/${meta.name}.html
+			 * @see ${DOCUMENTATION_URL}/rules/${meta.name}.html
 			 */
 			'${meta.id}': ${ruleValue};
 		`);

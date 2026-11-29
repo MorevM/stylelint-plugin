@@ -15,7 +15,7 @@ body:
     attributes:
       label: Target rule
       description: Which rule is affected? If unsure, leave blank.
-      placeholder: '@morev/<scope>/<rule-name>'
+      placeholder: '@morev/bem/<rule-name>'
     validations:
       required: false
 

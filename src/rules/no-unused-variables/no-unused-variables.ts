@@ -1,0 +1,168 @@
+import { isComment, isDeclaration, isRule } from '#modules/postcss';
+import { createRule, isSassSyntax, mergeMessages } from '#modules/rule-utils';
+import { getSassVariableReferences, isSassDefinition, isSimpleSassVariableName, normalizeSassMemberName } from '#modules/sass';
+import { toRegExp } from '#modules/shared';
+import { schema } from './no-unused-variables.schema';
+import type { Declaration, Node } from 'postcss';
+import type { Scope } from './no-unused-variables.types';
+
+export default createRule({
+	name: 'no-unused-variables',
+	meta: {
+		description: 'Reports SASS variables that are declared but not used.',
+		deprecated: false,
+		fixable: false,
+	},
+	messages: {
+		unused: (name: string) => `Unexpected unused variable: "${name}"`,
+	},
+	schema,
+}, (primary, secondary, { report, messages: ruleMessages, root, result }) => {
+	// The rule only applicable to SASS files.
+	if (!isSassSyntax(root, result)) return;
+
+	const messages = mergeMessages(ruleMessages, secondary.messages);
+
+	const seenVariables = new Set<Declaration>();
+	const scopesMap = new Map<Node, Scope>();
+
+	// Utility function for the next loop.
+	// Returns an existing scope or creates a new one.
+	const ensureScope = (node: Node) => {
+		const existingScope = scopesMap.get(node);
+		if (existingScope) return existingScope;
+
+		const scope: Scope = { usages: new Set(), variables: new Map() };
+		scopesMap.set(node, scope);
+
+		return scope;
+	};
+
+	// First, we create callable scopes and a scope for every variable we encounter.
+	root.walk((node) => {
+		// Function and mixin parameters aren't represented as declarations,
+		// but their bodies still need scopes for tracking nested reassignments.
+		if (isSassDefinition(node)) {
+			ensureScope(node);
+			return;
+		}
+
+		// Skip nodes that aren't SASS variable declarations.
+		if (!isDeclaration(node) || !isSimpleSassVariableName(node.prop)) return;
+
+		// Top-level variables can be imported by other files,
+		// so they are not checked by default.
+		if (!node.parent || (!secondary.checkRoot && node.parent === root)) return;
+
+		// If multiple variables share the same name,
+		// only the most recent one should be taken into account.
+		ensureScope(node.parent).variables.set(normalizeSassMemberName(node.prop), node);
+		seenVariables.add(node);
+	});
+
+	// Utility function for the next loop.
+	// Returns the closest parent scope, if any.
+	const getParentScopeNode = (node: Node): Node | null => {
+		let parent: Node | undefined = node.parent;
+		while (parent && (secondary.checkRoot || parent !== root)) {
+			if (scopesMap.has(parent)) return parent;
+			parent = parent.parent;
+		}
+		return null;
+	};
+
+	const getParentScopeWithNodes = (node: Node) => {
+		const parentScopes: Array<[Scope, Node]> = [];
+		let parentScopeNode = getParentScopeNode(node);
+		while (parentScopeNode) {
+			const parentScope = scopesMap.get(parentScopeNode);
+			parentScope && parentScopes.push([parentScope, parentScopeNode]);
+
+			parentScopeNode = getParentScopeNode(parentScopeNode);
+		}
+
+		return parentScopes;
+	};
+
+	// Next, we collect all used variables
+	// and register their usage in each corresponding scope.
+	root.walk((node) => {
+		if (isComment(node)) return;
+
+		const references = (() => {
+			if (node.type === 'rule') {
+				// #{$b}__element
+				return getSassVariableReferences(node.selector, 'interpolation');
+			}
+
+			if (node.type === 'decl') {
+				const valueMode = node.prop.startsWith('--') ? 'interpolation' : 'expression';
+
+				// Do not count the variable's own declaration as its usage;
+				// only the value should be checked
+				// for scenarios like `$foo: #{$bar}__baz`.
+				if (seenVariables.has(node)) {
+					return getSassVariableReferences(node.value, valueMode);
+				}
+
+				return [
+					// #{$property}: 100px;
+					...getSassVariableReferences(node.prop, 'interpolation'),
+					// width: $width;
+					...getSassVariableReferences(node.value, valueMode),
+				];
+			}
+
+			if (node.type === 'atrule') {
+				return [
+					// @#{$at-rule-name}
+					...getSassVariableReferences(node.name, 'interpolation'),
+					// @media ($breakpoint-tablet-small)
+					...getSassVariableReferences(node.params, 'expression'),
+				];
+			}
+
+			return [];
+		})();
+
+		// When a variable is used within a nested rule,
+		// it is treated as used for all its parent scopes.
+		const parentScopeNodes = getParentScopeWithNodes(node);
+		parentScopeNodes.forEach(([parentScope]) => {
+			references.forEach((reference) => {
+				if (reference.isModuleQualified) return;
+				parentScope?.usages.add(normalizeSassMemberName(reference.name));
+			});
+		});
+	});
+
+	// Normalize ignore patterns.
+	const normalizedIgnorePatterns = secondary.ignore
+		.map((pattern) => toRegExp(pattern, { allowWildcard: true }));
+
+	// Finally, report all unused variables.
+	scopesMap.forEach((scope) => {
+		scope.variables.forEach((declaration, name) => {
+			if (scope.usages.has(name)) return;
+
+			// If a `Scope` isn't a `Rule`, the declaration might affect the parent variable as a side effect -
+			// essentially the only method of reassignment available in SASS.
+			const parentScopeNodes = getParentScopeWithNodes(declaration);
+			if (parentScopeNodes.some(
+				([parentScope, scopeNode]) => !isRule(scopeNode) && parentScope?.usages.has(name),
+			)) { return; }
+
+			const authoredName = declaration.prop;
+			const isIgnored = normalizedIgnorePatterns
+				.some((pattern) => authoredName.slice(1).search(pattern) !== -1);
+
+			if (isIgnored) return;
+
+			report({
+				message: messages.unused(authoredName),
+				messageArgs: ['unused', authoredName],
+				node: declaration,
+			});
+		});
+	});
+});

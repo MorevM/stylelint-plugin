@@ -26,7 +26,7 @@ jobs:
             docs:
               - 'docs/**'
               - 'src/rules/**/*.docs.md'
-              - 'src/rules/*/*/*.ts'
+              - 'src/rules/*/*.ts'
               - 'src/modules/meta/**'
               - '*.md'
               - '.github/images/**'

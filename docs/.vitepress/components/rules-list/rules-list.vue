@@ -1,19 +1,8 @@
 <template>
 	<div class="rules-list">
 		<table>
-			<template v-for="category in scopedRulesMeta" :key="category.scope">
-				<tr>
-					<td colspan="3" class="rules-list__pseudo-header">
-						<div class="rules-list__scope-label">
-							{{ category.label }}
-						</div>
-						<div
-							class="rules-list__scope-description"
-							v-html="category.description"
-						></div>
-					</td>
-				</tr>
-				<tr v-for="rule in category.items" :key="rule.name">
+			<tbody>
+				<tr v-for="rule in rulesMeta" :key="rule.name">
 					<td class="rules-list__column rules-list__column--name">
 						<a :href="withBase(rule.vitepressLink)">
 							<code>{{ rule.name }}</code>
@@ -24,14 +13,14 @@
 						<span v-if="rule.fixable" title="This rule has an auto-fix">🔧</span>
 					</td>
 				</tr>
-			</template>
+			</tbody>
 		</table>
 	</div>
 </template>
 
 <script setup lang="ts">
 	import { withBase } from 'vitepress';
-	import { scopedRulesMeta } from '#modules/meta';
+	import { rulesMeta } from '#modules/meta';
 
 	defineOptions({ name: 'rules-list' });
 </script>

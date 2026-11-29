@@ -1,7 +1,7 @@
 import { fileURLToPath } from 'node:url';
 import Components from 'unplugin-vue-components/vite';
 import { defineConfig } from 'vitepress';
-import { rulesMeta, scopedRulesMeta } from '../../src/modules/meta/index';
+import { rulesMeta } from '../../src/modules/meta/index';
 import { annotatedScss } from './annotated-scss';
 import { lineHints } from './line-hints';
 
@@ -68,7 +68,7 @@ export default defineConfig({
 			message: 'Released under the MIT License.',
 		},
 		nav: [
-			{ text: 'Rules list', link: '/rules' },
+			{ text: 'Rules list', link: '/rules/' },
 		],
 		sidebar: [
 			{
@@ -86,13 +86,10 @@ export default defineConfig({
 			},
 			{
 				text: 'Rules',
-				link: 'rules.md',
-				items: scopedRulesMeta.map((scopeEntry) => ({
-					text: scopeEntry.label,
-					items: scopeEntry.items.map((ruleEntry) => ({
-						text: ruleEntry.name,
-						link: ruleEntry.vitepressPath,
-					})),
+				link: '/rules/',
+				items: rulesMeta.map((rule) => ({
+					text: rule.name,
+					link: rule.vitepressPath,
 				})),
 			},
 		],
