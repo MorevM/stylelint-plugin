@@ -148,6 +148,46 @@ testRule({
 	],
 	reject: [
 		{
+			description: 'Points to a later empty target declaration',
+			code: `
+				.card {
+					$b: #{&};
+
+					&--has-color {
+						&:hover {
+							#{$b}__label { color: red; }
+						}
+					}
+
+					&__label {}
+				}
+			`,
+			warnings: [{
+				line: 6, column: 4,
+				endLine: 6, endColumn: 16,
+				message: `Expected relational styles to be nested inside ".card__label" (line 10). (${ruleName})`,
+			}],
+		},
+		{
+			description: 'Omits declaration lines for selectors expanded from different parent entities',
+			code: `
+				.card {
+					$b: #{&};
+					&__icon, &__label {
+						&--active {}
+					}
+					&--has-color {
+						&:hover #{$b}__label--active,
+						&:hover #{$b}__icon--active {}
+					}
+				}
+			`,
+			warnings: [
+				{ line: 7, message: messages.misplaced('.card__label--active', '.card--has-color') },
+				{ line: 8, message: messages.misplaced('.card__icon--active', '.card--has-color') },
+			],
+		},
+		{
 			description: 'Checks relational styles of the first base block after an unrelated element',
 			code: `
 				.early__item {}
@@ -169,7 +209,7 @@ testRule({
 			`,
 			warnings: [
 				{
-					message: messages.misplaced('.block__label', '.block__link'),
+					message: `Expected relational styles to be nested inside ".block__label". (${ruleName})`,
 					line: 5, column: 11,
 					endLine: 5, endColumn: 23,
 				},
@@ -376,6 +416,35 @@ testRule({
 					line: 1, column: 30,
 					endLine: 1, endColumn: 43,
 				},
+			],
+		},
+	],
+});
+
+testCssRule({
+	description: 'Custom message with the target declaration line',
+	config: [true, {
+		messages: {
+			misplaced: (target: string, owner: string | undefined, targetLine?: number) =>
+				`Move ${target} from ${owner ?? 'root'} to ${targetLine ?? 'its own rule'}`,
+		},
+	}],
+	reject: [
+		{
+			description: 'Uses the standalone declaration after a selector list shared by both targets',
+			codeFilename: 'card.css',
+			code: `
+				.card__icon,
+				.card__label {}
+				.card--has-color {
+					&:hover .card__label,
+					&:hover .card__icon {}
+				}
+				.card__label {}
+			`,
+			warnings: [
+				{ line: 4, message: `Move .card__label from .card--has-color to 7 (${ruleName})` },
+				{ line: 5, message: `Move .card__icon from .card--has-color to its own rule (${ruleName})` },
 			],
 		},
 	],

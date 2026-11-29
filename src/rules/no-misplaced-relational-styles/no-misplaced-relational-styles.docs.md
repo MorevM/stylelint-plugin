@@ -209,7 +209,7 @@ export default {
 ::: details Show full type of the options
 
 ```ts
-export type NoMisplacedSideEffectsOptions = {
+export type NoMisplacedRelationalStylesOptions = {
   /**
    * Object that defines BEM separators used to distinguish blocks, elements, modifiers, and modifier values. \
    * This allows the rule to work correctly with non-standard BEM naming conventions.
@@ -245,12 +245,13 @@ export type NoMisplacedSideEffectsOptions = {
     /**
      * Custom message for relational styles declared outside their target BEM entity.
      *
-     * @param   target   Target BEM entity.
-     * @param   owner    BEM entity that currently owns the styles, or `undefined` for a detached selector.
+     * @param   target       Target BEM entity.
+     * @param   owner        BEM entity that currently owns the styles, or `undefined` for a detached selector.
+     * @param   targetLine   1-based line of the target's explicit declaration in this stylesheet, if any.
      *
-     * @returns          The error message to report.
+     * @returns              The error message to report.
      */
-    misplaced?: (target: string, owner: string | undefined) => string;
+    misplaced?: (target: string, owner: string | undefined, targetLine?: number) => string;
   };
 }
 ```
@@ -271,8 +272,9 @@ export type NoMisplacedSideEffectsOptions = {
 
 <!-- @include: @/docs/_parts/custom-messages.md#header -->
 
-The message function receives the target BEM entity and the entity that currently owns its styles. \
-For detached top-level selectors, `owner` is `undefined`.
+The message function receives the target BEM entity, its current owner, and the optional declaration line.
+For detached top-level selectors, `owner` is `undefined`. When the stylesheet has no explicit declaration
+for the target, `targetLine` is `undefined`.
 
 #### Example
 
@@ -282,9 +284,10 @@ export default {
   rules: {
     '@morev/bem/no-misplaced-relational-styles': [true, {
       messages: {
-        misplaced: (target, owner) => owner
-          ? `⛔ Move "${target}" from "${owner}" into its own styles.`
-          : `⛔ Move "${target}" into its own styles.`,
+        misplaced: (target, owner, targetLine) => {
+          const location = targetLine === undefined ? '' : ` on line ${targetLine}`;
+          return `Move styles from ${owner ?? 'root'} into ${target}${location}.`;
+        },
       },
     }],
   },
@@ -298,12 +301,13 @@ export type MessagesOption = {
   /**
    * Custom message for relational styles declared outside their target BEM entity.
    *
-   * @param   target   Target BEM entity.
-   * @param   owner    BEM entity that currently owns the styles, or `undefined` for a detached selector.
+   * @param   target       Target BEM entity.
+   * @param   owner        BEM entity that currently owns the styles, or `undefined` for a detached selector.
+   * @param   targetLine   1-based line of the target's explicit declaration in this stylesheet, if any.
    *
-   * @returns          The error message to report.
+   * @returns              The error message to report.
    */
-  misplaced?: (target: string, owner: string | undefined) => string;
+  misplaced?: (target: string, owner: string | undefined, targetLine?: number) => string;
 };
 ```
 

@@ -1,10 +1,11 @@
-import { isEmpty } from '@morev/utils';
+import { isEmpty, isUndefined } from '@morev/utils';
 import { getBemBlock, resolveMostSpecificBemEntities } from '#modules/bem';
 import { isSelectorOwnerNode } from '#modules/postcss';
 import { createRule, extractSeparators, mergeMessages } from '#modules/rule-utils';
 import { getResolvedNodesSourceRange, resolveSelectorNodes, selectorNodesToString, splitSelectorCompounds } from '#modules/selectors';
 import { schema } from './no-misplaced-relational-styles.schema';
 import type parser from 'postcss-selector-parser';
+import type { ResolvedNode } from '#modules/selectors';
 import type { Separators } from '#modules/shared';
 
 /**
@@ -47,6 +48,26 @@ const hasNesting = (nodes: parser.Node[]): boolean => {
 	});
 };
 
+/**
+ * Nested styles apply to every branch of the enclosing selector list.
+ * The rule can host styles for one entity only when every branch resolves to the same bare class.
+ *
+ * @param   branches   Selector branches after parent lists have been expanded.
+ *
+ * @returns            The mapped class node for the first occurrence, if the rule qualifies.
+ */
+const getDeclarationClass = (branches: Array<{ resolved: ResolvedNode[] }>) => {
+	let declarationClass: ResolvedNode<parser.ClassName> | undefined;
+	for (const { resolved } of branches) {
+		const parts = resolved.filter((part) => part.type !== 'comment');
+		const [part] = parts;
+		if (parts.length !== 1 || part.type !== 'class' || part.value.includes('#{')) return;
+		if (declarationClass && declarationClass.value !== part.value) return;
+		declarationClass ??= part;
+	}
+	return declarationClass;
+};
+
 export default createRule({
 	name: 'no-misplaced-relational-styles',
 	meta: {
@@ -55,9 +76,10 @@ export default createRule({
 		fixable: false,
 	},
 	messages: {
-		misplaced: (target: string, owner: string | undefined) => owner
-			? `Expected relational styles targeting "${target}" to be declared within that entity's styles, but found within "${owner}"`
-			: `Expected relational styles targeting "${target}" to be declared within that entity's styles`,
+		misplaced: (target: string, _owner: string | undefined, targetLine?: number) => {
+			const location = isUndefined(targetLine) ? '' : ` (line ${targetLine})`;
+			return `Expected relational styles to be nested inside "${target}"${location}.`;
+		},
 	},
 	schema,
 }, (primary, secondary, { report, messages: ruleMessages, root }) => {
@@ -66,17 +88,27 @@ export default createRule({
 	const bemBlock = getBemBlock(root, separators);
 	if (!bemBlock) return;
 
+	const declarationLines = new Map<string, number>();
+	const pendingReports: Array<() => void> = [];
+
 	root.walk((node) => {
 		// Only constructs that can own selectors participate in the rule.
 		// Keyframe steps such as `from` and `50%` must never be interpreted as selector ownership.
 		if (!isSelectorOwnerNode(node)) return;
 
-		const reportedViolations = new Set<string>();
-
-		// Selector lists and parent selector lists expand into separate resolved branches.
-		// Each misplaced target is checked independently, e.g.
-		// `.block__link { &:hover .block__label, &:focus .block__icon {} }`.
 		const branches = resolveSelectorNodes({ node }, ['source', 'lexicalParent']);
+		const declarationClass = getDeclarationClass(branches);
+		if (declarationClass) {
+			const target = `.${declarationClass.value}`;
+			const range = getResolvedNodesSourceRange([declarationClass]);
+			if (range && !declarationLines.has(target)) {
+				declarationLines.set(target, node.positionBy({ index: range.index }).line);
+			}
+			return;
+		}
+
+		// A selector list can contain several independently misplaced targets.
+		const reportedViolations = new Set<string>();
 		branches.forEach(({ lexicalParent, replacements, resolved, source }) => {
 			const resolvedSelector = selectorNodesToString(resolved);
 			// Unknown interpolation such as `#{$unknown}` cannot provide a reliable BEM target.
@@ -154,12 +186,18 @@ export default createRule({
 			if (reportedViolations.has(violationKey)) return;
 			reportedViolations.add(violationKey);
 
-			report({
-				...sourceRange,
-				node,
-				message: messages.misplaced(target, owner),
-				messageArgs: ['misplaced', target, owner],
+			// The target's declaration may appear after the misplaced styles.
+			pendingReports.push(() => {
+				const targetLine = declarationLines.get(target);
+				report({
+					...sourceRange,
+					node,
+					message: messages.misplaced(target, owner, targetLine),
+					messageArgs: ['misplaced', target, owner, targetLine],
+				});
 			});
 		});
 	});
+
+	pendingReports.forEach((reportViolation) => reportViolation());
 });
