@@ -716,6 +716,15 @@ testCssRule({
 	config: true,
 	accept: [
 		{
+			description: 'Accepts bare nesting selectors alone and in a selector list',
+			code: `
+				.card__table {
+					& { display: block; }
+					&, td { color: red; }
+				}
+			`,
+		},
+		{
 			description: 'Accepts standalone entities with their nested local extensions',
 			code: `
 				.block__title {
@@ -729,6 +738,18 @@ testCssRule({
 		},
 	],
 	reject: [
+		{
+			description: 'Points a detached extension to the original declaration when it contains a bare nesting selector',
+			code: `
+				.card__table {
+					& { display: block; }
+				}
+
+				.card__table:hover {}
+			`,
+			line: 5,
+			message: messages.detached('.card__table:hover', [{ selector: '.card__table', line: 1 }], []),
+		},
 		{
 			description: 'Requires local extensions to remain inside their complete entity',
 			code: `
