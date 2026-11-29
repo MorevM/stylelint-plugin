@@ -10,7 +10,7 @@
 		@focusin="onFocus"
 		@focusout="dismiss"
 	>
-		<slot></slot>
+		<slot />
 		<div
 			v-if="entry && root"
 			:id="captionId"
