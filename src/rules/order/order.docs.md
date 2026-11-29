@@ -147,11 +147,11 @@ It also works with SCSS nesting, including smart resolving of SASS variables:
     .sidebar & {}
     // ❌ Why is :hover between the sidebar and small-card overrides?
     &:hover {}
-    #{$b}--size--small & {}
+    #{$b}--size_small & {}
   }
 
   // ❌ Why is one size above the title and the other below it?
-  &--size--large {}
+  &--size_large {}
 
   // ❌ Why is :hover last here and first in the size modifier?
   &:hover {}
@@ -167,19 +167,19 @@ It also works with SCSS nesting, including smart resolving of SASS variables:
   &:focus-visible {}
 
   // ✅ Both sizes sit together, before the elements.
-  &--size--small {
+  &--size_small {
     &:hover {}
     &:focus-visible {}
 
     .badge {}
   }
 
-  &--size--large {}
+  &--size_large {}
 
   &__title {
     &:hover {}
     // ✅ After hover, look for overrides from the card and then the sidebar.
-    #{$b}--size--small & {}
+    #{$b}--size_small & {}
 
     .sidebar & {}
   }
@@ -326,8 +326,8 @@ With no options, the rule uses the default sequences shown below.
       element: '__',
       // Separate a block or element from its modifier, as in `.card__title--size`.
       modifier: '--',
-      // Separate the modifier from its value, as in `.card__title--size--small`.
-      modifierValue: '--',
+      // Separate the modifier from its value, as in `.card__title--size_small`.
+      modifierValue: '_',
     },
   }],
 }

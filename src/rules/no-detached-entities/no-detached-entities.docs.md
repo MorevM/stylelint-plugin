@@ -182,7 +182,7 @@ type SecondaryOption = {
   /**
    * BEM separators, also configurable through createDefineRules globals.
    *
-   * @default { element: '__', modifier: '--', modifierValue: '--' }
+   * @default { element: '__', modifier: '--', modifierValue: '_' }
    */
   separators?: Partial<Separators>;
 
@@ -219,13 +219,13 @@ type SecondaryOption = {
 Defines the nesting requirements for elements and modifiers in SCSS.
 Each key controls one type of BEM entity, so you can adjust its allowed parents and conditions independently.
 
-| Key                    | Entity example               |
-| ---------------------- | ---------------------------- |
-| `element`              | `.block__title`              |
-| `blockModifier`        | `.block--compact`            |
-| `blockModifierValue`   | `.block--theme--dark`        |
-| `elementModifier`      | `.block__title--large`       |
-| `elementModifierValue` | `.block__title--theme--dark` |
+| Key                    | Entity example              |
+| ---------------------- | --------------------------- |
+| `element`              | `.block__title`             |
+| `blockModifier`        | `.block--compact`           |
+| `blockModifierValue`   | `.block--theme_dark`        |
+| `elementModifier`      | `.block__title--large`      |
+| `elementModifierValue` | `.block__title--theme_dark` |
 
 Local extensions (`:hover`, `::before` and so on) must always be nested inside the entity they extend,
 regardless of the `nesting` configuration.
@@ -308,21 +308,21 @@ Each tab below represents a separate file using this configuration:
 
 ```scss [One value]
 // ✅ No wrapper is needed yet.
-.card__title--theme--dark {}
+.card__title--theme_dark {}
 ```
 
 ```scss [Two values]
 // ❌ Both values now need a shared `.card__title--theme` wrapper.
-.card__title--theme--dark {} // [!code error]
+.card__title--theme_dark {} // [!code error]
 
-.card__title--theme--light {} // [!code error]
+.card__title--theme_light {} // [!code error]
 ```
 
 ```scss [Grouped values]
 // ✅ One wrapper is enough; no extra element or block is required.
 .card__title--theme {
-  &--dark {}
-  &--light {}
+  &_dark {}
+  &_light {}
 }
 ```
 
@@ -390,20 +390,20 @@ nesting: {
 .card {
   &--theme {
     // ✅ Even one value needs its modifier-name group.
-    &--dark {}
+    &_dark {}
   }
 
   // ❌ Move this value inside `&--theme`.
-  &--theme--light {} // [!code error]
+  &--theme_light {} // [!code error]
 
   &__title {
     &--size {
       // ✅ Element modifier values follow the full hierarchy too.
-      &--large {}
+      &_large {}
     }
 
     // ❌ Move this value inside `&--size`.
-    &--size--small {} // [!code error]
+    &--size_small {} // [!code error]
   }
 
   // ❌ Move this modifier inside `&__title`.
@@ -431,24 +431,24 @@ nesting: {
 ```scss
 .card {
   // ✅ A value can stay directly inside the block even when its group exists.
-  &--theme--dark {}
+  &--theme_dark {}
 
   &--theme {
     // ✅ Nesting inside the modifier-name group is also allowed.
-    &--light {}
+    &_light {}
   }
 
   &__title {
     // ✅ The same choice applies to element modifier values.
-    &--size--large {}
+    &--size_large {}
 
     &--size {
-      &--small {}
+      &_small {}
     }
   }
 
   // ❌ Move this value inside `&__title` or its `&--size` group.
-  &__title--size--medium {} // [!code error]
+  &__title--size_medium {} // [!code error]
 }
 ```
 
@@ -532,16 +532,16 @@ A single value needs no wrapper:
 
 ```scss
 // ✅ No parent is declared or needed for grouping.
-.card__title--theme--dark {}
+.card__title--theme_dark {}
 ```
 
 Adding another value requires a shared modifier-name group:
 
 ```scss
 // ❌ Move both values inside a shared `.card__title--theme` group.
-.card__title--theme--dark {} // [!code error]
+.card__title--theme_dark {} // [!code error]
 
-.card__title--theme--light {} // [!code error]
+.card__title--theme_light {} // [!code error]
 ```
 
 That group is enough while no element or block declaration exists:
@@ -549,8 +549,8 @@ That group is enough while no element or block declaration exists:
 ```scss
 // ✅ The values are grouped; no extra element or block wrapper is required.
 .card__title--theme {
-  &--dark {}
-  &--light {}
+  &_dark {}
+  &_light {}
 }
 ```
 
@@ -561,7 +561,7 @@ An existing parent requires nesting even when there is only one child:
 
 // ❌ The element exists. Move this group inside `.card__title`.
 .card__title--theme { // [!code error]
-  &--dark {}
+  &_dark {}
 }
 ```
 
@@ -591,15 +591,15 @@ nesting: {
 
 .card--compact {}
 
-.card--theme--dark {}
+.card--theme_dark {}
 
-.card__title--size--large {
+.card__title--size_large {
   // ✅ States stay inside the complete entity they extend.
   &:hover {}
 }
 
-// ❌ Move this state inside `.card__title--size--large`.
-.card__title--size--large:focus {} // [!code error]
+// ❌ Move this state inside `.card__title--size_large`.
+.card__title--size_large:focus {} // [!code error]
 ```
 
 :::
@@ -741,15 +741,15 @@ Each tab below represents a separate file using the default options:
 ```scss [One value]
 .card {
   // ✅ A single value needs no modifier-name group.
-  &--theme--dark {}
+  &--theme_dark {}
 }
 ```
 
 ```scss [Two values]
 .card {
   // ❌ Move both values inside a shared `&--theme` group.
-  &--theme--dark {} // [!code error]
-  &--theme--light {} // [!code error]
+  &--theme_dark {} // [!code error]
+  &--theme_light {} // [!code error]
 }
 ```
 
@@ -757,8 +757,8 @@ Each tab below represents a separate file using the default options:
 .card {
   &--theme {
     // ✅ The values share their modifier-name group.
-    &--dark {}
-    &--light {}
+    &_dark {}
+    &_light {}
   }
 }
 ```

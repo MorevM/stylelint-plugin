@@ -88,7 +88,7 @@ export default {
       separators: {
         element: '__',
         modifier: '--',
-        modifierValue: '--',
+        modifierValue: '_',
       }
       messages: {
         unexpected: (property, selector, context, presetName) =>
@@ -226,7 +226,7 @@ export type NoBlockPropertiesOptions = {
    * Object that defines BEM separators used to distinguish blocks, elements, modifiers, and modifier values. \
    * This allows the rule to work correctly with non-standard BEM naming conventions.
    *
-   * @default { element: '__', modifier: '--', modifierValue: '--' }
+   * @default { element: '__', modifier: '--', modifierValue: '_' }
    */
   separators?: {
     /**
@@ -246,7 +246,7 @@ export type NoBlockPropertiesOptions = {
     /**
      * String used as the BEM modifier value separator.
      *
-     * @default '--'
+     * @default '_'
      */
     modifierValue?: string;
   }

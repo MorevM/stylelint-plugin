@@ -196,7 +196,7 @@ export default {
       separators: {
         element: '__',
         modifier: '--',
-        modifierValue: '--',
+        modifierValue: '_',
       },
       strict: true,
       messages: {
@@ -246,7 +246,7 @@ export type NoGroupedEntitiesOptions = {
     /**
      * String used as the BEM modifier value separator.
      *
-     * @default '--'
+     * @default '_'
      */
     modifierValue?: string;
   };

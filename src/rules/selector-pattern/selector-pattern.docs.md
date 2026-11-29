@@ -6,12 +6,12 @@ Enforces naming patterns for BEM entities.
 
 **You can define specific patterns for:**
 
-| Entity             | Example                                |
-| ------------------ | -------------------------------------- |
-| BEM block          | .`the-component`__element--theme--dark |
-| BEM element        | .the-component__`element`--theme--dark |
-| BEM modifier name  | .the-component__element--`theme`--dark |
-| BEM modifier value | .the-component__element--theme--`dark` |
+| Entity             | Example                               |
+| ------------------ | ------------------------------------- |
+| BEM block          | .`the-component`__element--theme_dark |
+| BEM element        | .the-component__`element`--theme_dark |
+| BEM modifier name  | .the-component__element--`theme`_dark |
+| BEM modifier value | .the-component__element--theme_`dark` |
 
 ::: info The rule also supports:
 ✅ Predefined keywords for common naming styles (`'KEBAB_CASE'`, `'PASCAL_CASE'`, etc.) \
@@ -56,7 +56,7 @@ export default {
       separators: {
         element: '__',
         modifier: '--',
-        modifierValue: '--',
+        modifierValue: '_',
       },
       messages: {
         block: (name, fullSelector, patterns) => {
@@ -143,7 +143,7 @@ type BemPatternOptions = {
     /**
      * String used as the BEM modifier value separator.
      *
-     * @default '--'
+     * @default '_'
      */
     modifierValue?: string;
   }
@@ -400,7 +400,7 @@ that is, modifier *names* encode their full meaning without a separate value par
 
 ```scss
 // Instead of
-.block--theme--dark {}
+.block--theme_dark {}
 
 // ...they write:
 .block--theme-dark {}
@@ -443,7 +443,7 @@ and validated against `pattern.modifierName`.
 .block--theme-dark {}
 
 // ❌ Invalid: separate modifier name + value
-.block--theme--dark {}
+.block--theme_dark {}
 ```
 
 ---
@@ -466,7 +466,7 @@ export default {
       separators: {
         element: '__',
         modifier: '--',
-        modifierValue: '--',
+        modifierValue: '_',
       },
     },
   },
@@ -477,10 +477,10 @@ export default {
 .block {}
 .block__element {}
 .block__element--modifier-name {}
-.block__element--modifier-name--value {}
+.block__element--modifier-name_value {}
 
 .block--modifier {}
-.block--modifier-name--value {}
+.block--modifier-name_value {}
 ```
 
 :::
@@ -512,8 +512,8 @@ export default {
 .block__element_modifier-name {}
 .block__element_modifier-name_value {}
 
-.block--modifier-name {}
-.block--modifier-name_value {}
+.block_modifier-name {}
+.block_modifier-name_value {}
 ```
 
 :::

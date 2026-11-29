@@ -195,9 +195,9 @@ describe(parseSelectors, () => {
 	});
 
 	it('Does not alter non-interpolated selectors', () => {
-		const selector = '&--type--mod';
+		const selector = '&--type_compact';
 		const nodes = parseSelectors(selector)[0];
 
-		expect(nodes.toString()).toBe('&--type--mod');
+		expect(nodes.toString()).toBe('&--type_compact');
 	});
 });

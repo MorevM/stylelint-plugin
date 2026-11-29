@@ -171,7 +171,7 @@ export type PluginGlobals = {
 	/**
 	 * Defines the separators used to parse BEM class names.
 	 *
-	 * @default { element: '__', modifier: '--', modifierValue: '--' }
+	 * @default { element: '__', modifier: '--', modifierValue: '_' }
 	 */
 	separators?: Partial<Separators>;
 	// Note about this: ↑

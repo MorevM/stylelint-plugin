@@ -98,23 +98,23 @@ testRule({
 	}, {
 		description: 'Collects modifier values and their states under the same modifier name',
 		code: `
-			.button--size--small:hover {} // 📌 Size and its small value appear first.
-			.button--theme--dark {}
-			.button--size--large {}
-			.button--size--small {}
+			.button--size_small:hover {} // 📌 Size and its small value appear first.
+			.button--theme_dark {}
+			.button--size_large {}
+			.button--size_small {}
 			.button {}
 		`,
 		fixed: `
 			.button {}
-			.button--size--small {}
-			.button--size--small:hover {} // 📌 Size and its small value appear first.
-			.button--size--large {}
-			.button--theme--dark {}
+			.button--size_small {}
+			.button--size_small:hover {} // 📌 Size and its small value appear first.
+			.button--size_large {}
+			.button--theme_dark {}
 		`,
 		warnings: [
-			{ message: messages.expectedBefore('.button', '.button--size--small:hover') },
-			{ message: messages.expectedBefore('.button--size--small', '.button--size--small:hover') },
-			{ message: messages.expectedBefore('.button--size--large', '.button--theme--dark') },
+			{ message: messages.expectedBefore('.button', '.button--size_small:hover') },
+			{ message: messages.expectedBefore('.button--size_small', '.button--size_small:hover') },
+			{ message: messages.expectedBefore('.button--size_large', '.button--theme_dark') },
 		],
 	}, {
 		description: 'Collects element states without requiring block or element base rules',

@@ -46,17 +46,17 @@ describe(resolveBemChain, () => {
 			.block {
 				&__element {
 					&--modifier-name {
-						&--modifier-value {}
+						&_modifier-value {}
 					}
 				}
 			}
-		`, '&--modifier-value');
+		`, '&_modifier-value');
 
 		const result = resolveBemChain(rule, separators);
 
 		expect(simplifyChains(result)).toStrictEqual([
 			[
-				{ type: 'modifierValue', selector: '.block__element--modifier-name--modifier-value' },
+				{ type: 'modifierValue', selector: '.block__element--modifier-name_modifier-value' },
 				{ type: 'modifierName', selector: '.block__element--modifier-name' },
 				{ type: 'element', selector: '.block__element' },
 				{ type: 'block', selector: '.block' },
@@ -72,7 +72,7 @@ describe(resolveBemChain, () => {
 						&-foo {
 							&--modifier-name {
 								&-foo {
-									&--modifier-value {
+									&_modifier-value {
 										&-bar {}
 									}
 								}
@@ -87,8 +87,8 @@ describe(resolveBemChain, () => {
 
 		expect(simplifyChains(result)).toStrictEqual([
 			[
-				{ type: 'modifierValue', selector: '.block-foo__element-foo--modifier-name-foo--modifier-value-bar' },
-				{ type: 'modifierValue', selector: '.block-foo__element-foo--modifier-name-foo--modifier-value' },
+				{ type: 'modifierValue', selector: '.block-foo__element-foo--modifier-name-foo_modifier-value-bar' },
+				{ type: 'modifierValue', selector: '.block-foo__element-foo--modifier-name-foo_modifier-value' },
 				{ type: 'modifierName', selector: '.block-foo__element-foo--modifier-name-foo' },
 				{ type: 'modifierName', selector: '.block-foo__element-foo--modifier-name' },
 				{ type: 'element', selector: '.block-foo__element-foo' },
@@ -104,23 +104,23 @@ describe(resolveBemChain, () => {
 			.block {
 				&__element {
 					&--name {
-						&--value, &--foo {}
+						&_value, &_foo {}
 					}
 				}
 			}
-		`, '&--value, &--foo');
+		`, '&_value, &_foo');
 
 		const result = resolveBemChain(rule, separators);
 
 		expect(simplifyChains(result)).toStrictEqual([
 			[
-				{ type: 'modifierValue', selector: '.block__element--name--value' },
+				{ type: 'modifierValue', selector: '.block__element--name_value' },
 				{ type: 'modifierName', selector: '.block__element--name' },
 				{ type: 'element', selector: '.block__element' },
 				{ type: 'block', selector: '.block' },
 			],
 			[
-				{ type: 'modifierValue', selector: '.block__element--name--foo' },
+				{ type: 'modifierValue', selector: '.block__element--name_foo' },
 				{ type: 'modifierName', selector: '.block__element--name' },
 				{ type: 'element', selector: '.block__element' },
 				{ type: 'block', selector: '.block' },
@@ -133,35 +133,35 @@ describe(resolveBemChain, () => {
 			.block {
 				&__element, &__foo {
 					&--name {
-						&--value, &--foo {}
+						&_value, &_foo {}
 					}
 				}
 			}
-		`, '&--value, &--foo');
+		`, '&_value, &_foo');
 
 		const result = resolveBemChain(rule, separators);
 
 		expect(simplifyChains(result)).toStrictEqual([
 			[
-				{ type: 'modifierValue', selector: '.block__element--name--value' },
+				{ type: 'modifierValue', selector: '.block__element--name_value' },
 				{ type: 'modifierName', selector: '.block__element--name' },
 				{ type: 'element', selector: '.block__element' },
 				{ type: 'block', selector: '.block' },
 			],
 			[
-				{ type: 'modifierValue', selector: '.block__foo--name--value' },
+				{ type: 'modifierValue', selector: '.block__foo--name_value' },
 				{ type: 'modifierName', selector: '.block__foo--name' },
 				{ type: 'element', selector: '.block__foo' },
 				{ type: 'block', selector: '.block' },
 			],
 			[
-				{ type: 'modifierValue', selector: '.block__element--name--foo' },
+				{ type: 'modifierValue', selector: '.block__element--name_foo' },
 				{ type: 'modifierName', selector: '.block__element--name' },
 				{ type: 'element', selector: '.block__element' },
 				{ type: 'block', selector: '.block' },
 			],
 			[
-				{ type: 'modifierValue', selector: '.block__foo--name--foo' },
+				{ type: 'modifierValue', selector: '.block__foo--name_foo' },
 				{ type: 'modifierName', selector: '.block__foo--name' },
 				{ type: 'element', selector: '.block__foo' },
 				{ type: 'block', selector: '.block' },
@@ -169,7 +169,7 @@ describe(resolveBemChain, () => {
 		]);
 	});
 
-	it('Resolves BEM chain with compound selector using different entities', () => {
+	it('Resolves different entities when modifier names and values share a separator', () => {
 		const rule = getRuleBySelector(`
 			.block {
 				&__element, &__foo--name {
@@ -178,7 +178,7 @@ describe(resolveBemChain, () => {
 			}
 		`, '&--value');
 
-		const result = resolveBemChain(rule, separators);
+		const result = resolveBemChain(rule, { ...separators, modifierValue: '--' });
 
 		expect(simplifyChains(result)).toStrictEqual([
 			[

@@ -69,7 +69,7 @@ export default {
       separators: {
         element: '__',
         modifier: '--',
-        modifierValue: '--',
+        modifierValue: '_',
       },
       messages: {
         rejected: (selector) =>
@@ -117,7 +117,7 @@ export type NoSideEffectsOptions = {
     /**
      * String used as the BEM modifier value separator.
      *
-     * @default '--'
+     * @default '_'
      */
     modifierValue?: string;
   }

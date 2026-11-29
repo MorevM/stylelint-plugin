@@ -39,7 +39,7 @@ const separatorEntries = {
 	/**
 	 * Separator between modifier name and modifier value.
 	 *
-	 * @default '--'
+	 * @default '_'
 	 */
 	modifierValue: v.optional(v.string(), DEFAULT_SEPARATORS.modifierValue),
 };

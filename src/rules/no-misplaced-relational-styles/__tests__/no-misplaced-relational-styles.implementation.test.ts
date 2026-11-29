@@ -72,7 +72,7 @@ testRule({
 		{
 			description: 'Treats a modifier value as part of the owner',
 			code: `
-				.block__item--theme--dark {
+				.block__item--theme_dark {
 					.block:hover & {}
 				}
 			`,

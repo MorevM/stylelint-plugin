@@ -30,15 +30,15 @@ testRule({
 						&[data-attribute] {}
 
 						&--element-modifier {}
-						&--theme--light {}
-						&--theme-variant--dark {}
+						&--theme_light {}
+						&--theme-variant_dark {}
 					}
 
 					&--block-modifier {
-						&--modifier-value {}
+						&_modifier-value {}
 					}
 
-					&--block-modifier--modifier-value {}
+					&--block-modifier_modifier-value {}
 				}
 			`,
 		},
@@ -360,7 +360,7 @@ testRule({
 							&-e {
 								&--mod {
 									&-m {
-										&--value {
+										&_value {
 											&-v {}
 										}
 									}
@@ -374,7 +374,7 @@ testRule({
 				{ message: `Block &-b .foo-b (@morev/bem/no-chained-entities)` },
 				{ message: `Element &-e &__el-e (@morev/bem/no-chained-entities)` },
 				{ message: `Modifier name &-m &--mod-m (@morev/bem/no-chained-entities)` },
-				{ message: `Modifier value &-v &--value-v (@morev/bem/no-chained-entities)` },
+				{ message: `Modifier value &-v &_value-v (@morev/bem/no-chained-entities)` },
 			],
 		},
 	],

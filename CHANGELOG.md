@@ -3,6 +3,7 @@
 ## Unreleased — 1.0 migration
 
 * Install `@morev/bem-stylelint-plugin` in place of `@morev/stylelint-plugin`. Rename `@morev/base/no-selectors-in-at-rules` and `@morev/sass/no-unused-variables` to `@morev/bem/no-selectors-in-at-rules` and `@morev/bem/no-unused-variables`.
+* Use `card--theme_dark` for a modifier with a value. The default now reads `card--theme--dark` as one modifier name. To preserve the previous convention, pass `{ separators: { modifierValue: '--' } }` to `createDefineRules`.
 
 ## [0.7.0](https://github.com/MorevM/stylelint-plugin/compare/v0.6.1...v0.7.0) (2026-09-15)
 

@@ -10,7 +10,7 @@ export const schema = {
 			/**
 			 * BEM separators used to distinguish blocks, elements, modifiers, and modifier values.
 			 *
-			 * @default { element: '__', modifier: '--', modifierValue: '--' }
+			 * @default { element: '__', modifier: '--', modifierValue: '_' }
 			 */
 			separators: vSeparatorsSchema,
 

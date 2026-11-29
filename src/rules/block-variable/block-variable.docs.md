@@ -80,7 +80,7 @@ export default {
       separators: {
         element: '__',
         modifier: '--',
-        modifierValue: '--',
+        modifierValue: '_',
       },
       messages: {
         missingVariable: (validName) =>
@@ -148,7 +148,7 @@ type BlockVariableOptions = {
     /**
      * String used as the BEM modifier value separator.
      *
-     * @default '--'
+     * @default '_'
      */
     modifierValue?: string;
   }

@@ -133,7 +133,7 @@ const defineRules = createDefineRules({
   separators: {
     element: '__',
     modifier: '--',
-    modifierValue: '--',
+    modifierValue: '_',
   },
 });
 

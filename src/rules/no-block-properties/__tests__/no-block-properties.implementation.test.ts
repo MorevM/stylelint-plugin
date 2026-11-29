@@ -12,7 +12,7 @@ testRule({
 			code: `
 				.the-component { color: red; }
 				.the-component--modifier { color: red; }
-				.the-component--modifier--value { color: red; }
+				.the-component--modifier_value { color: red; }
 			`,
 		},
 		{

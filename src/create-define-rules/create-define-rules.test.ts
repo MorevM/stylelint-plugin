@@ -410,7 +410,7 @@ describe(createDefineRules, () => {
 			expect(details?.tags).toStrictEqual(expect.arrayContaining([
 				expect.objectContaining({
 					name: 'default',
-					text: expect.arrayContaining([expect.objectContaining({ text: expect.stringContaining("'--'") })]),
+					text: expect.arrayContaining([expect.objectContaining({ text: expect.stringContaining("'_'") })]),
 				}),
 			]));
 		}, autocompleteTestTimeoutMs);

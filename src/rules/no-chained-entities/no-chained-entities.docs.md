@@ -121,7 +121,7 @@ export default {
       separators: {
         element: '__',
         modifier: '--',
-        modifierValue: '--',
+        modifierValue: '_',
       },
       messages: {
         element: (actual, expected) => {
@@ -193,7 +193,7 @@ export type NoChainedEntitiesSecondaryOption = {
    * Object that defines BEM separators used to distinguish blocks, elements, modifiers, and modifier values. \
    * This allows the rule to work correctly with non-standard BEM naming conventions.
    *
-   * @default { element: '__', modifier: '--', modifierValue: '--' }
+   * @default { element: '__', modifier: '--', modifierValue: '_' }
    */
   separators?: {
     /**
@@ -213,7 +213,7 @@ export type NoChainedEntitiesSecondaryOption = {
     /**
      * Separator between modifier name and modifier value.
      *
-     * @default '--'
+     * @default '_'
      */
     modifierValue?: string;
   };

@@ -104,7 +104,7 @@ testRule({
 			code: `
 				.block {
 					$item: #{&}__item--active;
-					$item-any-name: #{&}__item--size--large;
+					$item-any-name: #{&}__item--size_large;
 				}
 			`,
 		},
@@ -139,10 +139,10 @@ testRule({
 			code: `
 				.block__item { $b: #{&}; $self: &; $wrong: '.block__icon'; }
 				.block--active { $wrong: '.block__item'; }
-				.block--size--large { $wrong: '.block__item'; }
+				.block--size_large { $wrong: '.block__item'; }
 				@media (width > 1px) {
 					.block__item--active { $b: #{&}; }
-					.block__item--size--large { $b: &; }
+					.block__item--size_large { $b: &; }
 				}
 			`,
 		},
@@ -347,7 +347,7 @@ testRule({
 					$item: #{&}__item;
 					$external-whatever: '.foreign__item';
 					$item-mod-active: #{&}__item--active;
-					$item-mod-size-large: #{&}__item--size--large;
+					$item-mod-size-large: #{&}__item--size_large;
 				}
 			`,
 		},

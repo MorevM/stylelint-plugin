@@ -698,7 +698,7 @@ export type SecondaryOption = {
 	/**
 	 * BEM separators used to identify selector families and contextual conditions.
 	 *
-	 * @default { element: '__', modifier: '--', modifierValue: '--' }
+	 * @default { element: '__', modifier: '--', modifierValue: '_' }
 	 */
 	separators?: Partial<Separators>;
 };

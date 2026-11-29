@@ -19,9 +19,9 @@ testRule({
 				.the-component {
 					&__element {
 						&--modifier {}
-						&--theme--light {}
+						&--theme_light {}
 						&--theme {
-							&--dark {
+							&_dark {
 								&-darker {}
 							}
 						}
@@ -35,7 +35,7 @@ testRule({
 					}
 
 					&-inner {
-						&__element, .foo-component__el--mod--value {}
+						&__element, .foo-component__el--mod_value {}
 
 						@media (width >= 768px) {
 							&--modifier {}
@@ -179,16 +179,16 @@ testRule({
 				.the-component {
 					&__foo {
 						&--mod-name {
-							&--modValue {}
+							&_modValue {}
 						}
 					}
 				}
 			`,
 			warnings: [
 				{
-					message: messages.modifierValue('modValue', '.the-component__foo--mod-name--modValue', KEBAB_CASE_NUMERIC_PATTERN),
-					line: 4, column: 7,
-					endLine: 4, endColumn: 15,
+					message: messages.modifierValue('modValue', '.the-component__foo--mod-name_modValue', KEBAB_CASE_NUMERIC_PATTERN),
+					line: 4, column: 6,
+					endLine: 4, endColumn: 14,
 				},
 			],
 		},
@@ -198,8 +198,8 @@ testRule({
 				.the-component {
 					&__foo, &__fooBar {
 						&--mod-name, &--MODNAME {
-							&--mod-value,
-							&--ModValue {}
+							&_mod-value,
+							&_ModValue {}
 						}
 					}
 				}
@@ -221,24 +221,24 @@ testRule({
 					endLine: 3, endColumn: 26,
 				},
 				{
-					message: messages.modifierValue('ModValue', '.the-component__foo--mod-name--ModValue', KEBAB_CASE_NUMERIC_PATTERN),
-					line: 5, column: 7,
-					endLine: 5, endColumn: 15,
+					message: messages.modifierValue('ModValue', '.the-component__foo--mod-name_ModValue', KEBAB_CASE_NUMERIC_PATTERN),
+					line: 5, column: 6,
+					endLine: 5, endColumn: 14,
 				},
 				{
-					message: messages.modifierValue('ModValue', '.the-component__fooBar--mod-name--ModValue', KEBAB_CASE_NUMERIC_PATTERN),
-					line: 5, column: 7,
-					endLine: 5, endColumn: 15,
+					message: messages.modifierValue('ModValue', '.the-component__fooBar--mod-name_ModValue', KEBAB_CASE_NUMERIC_PATTERN),
+					line: 5, column: 6,
+					endLine: 5, endColumn: 14,
 				},
 				{
-					message: messages.modifierValue('ModValue', '.the-component__foo--MODNAME--ModValue', KEBAB_CASE_NUMERIC_PATTERN),
-					line: 5, column: 7,
-					endLine: 5, endColumn: 15,
+					message: messages.modifierValue('ModValue', '.the-component__foo--MODNAME_ModValue', KEBAB_CASE_NUMERIC_PATTERN),
+					line: 5, column: 6,
+					endLine: 5, endColumn: 14,
 				},
 				{
-					message: messages.modifierValue('ModValue', '.the-component__fooBar--MODNAME--ModValue', KEBAB_CASE_NUMERIC_PATTERN),
-					line: 5, column: 7,
-					endLine: 5, endColumn: 15,
+					message: messages.modifierValue('ModValue', '.the-component__fooBar--MODNAME_ModValue', KEBAB_CASE_NUMERIC_PATTERN),
+					line: 5, column: 6,
+					endLine: 5, endColumn: 14,
 				},
 			],
 		},
@@ -414,12 +414,12 @@ testRule({
 	],
 	reject: [
 		{
-			code: '.foo-test--theme--dark {}',
+			code: '.foo-test--theme_dark {}',
 			warnings: [
 				{
-					message: messages.modifierValue('dark', '.foo-test--theme--dark', false),
-					line: 1, column: 19,
-					endLine: 1, endColumn: 23,
+					message: messages.modifierValue('dark', '.foo-test--theme_dark', false),
+					line: 1, column: 18,
+					endLine: 1, endColumn: 22,
 				},
 			],
 		},
@@ -427,15 +427,15 @@ testRule({
 			code: `
 				.foo-test {
 					&__element {
-						&--is--active {}
+						&--is_active {}
 					}
 				}
 			`,
 			warnings: [
 				{
-					message: messages.modifierValue('active', '.foo-test__element--is--active', false),
-					line: 3, column: 10,
-					endLine: 3, endColumn: 16,
+					message: messages.modifierValue('active', '.foo-test__element--is_active', false),
+					line: 3, column: 9,
+					endLine: 3, endColumn: 15,
 				},
 			],
 		},
@@ -503,7 +503,7 @@ testRule({
 				.FOOBAR {
 					&__ELEMENT {
 						&--MODIFIER {
-							&--VALUE {
+							&_VALUE {
 								&:hover {}
 							}
 						}
@@ -514,7 +514,7 @@ testRule({
 				{ message: `Block FOOBAR .FOOBAR (@morev/bem/selector-pattern)` },
 				{ message: `Element ELEMENT .FOOBAR__ELEMENT (@morev/bem/selector-pattern)` },
 				{ message: `Modifier name MODIFIER .FOOBAR__ELEMENT--MODIFIER (@morev/bem/selector-pattern)` },
-				{ message: `Modifier value VALUE .FOOBAR__ELEMENT--MODIFIER--VALUE (@morev/bem/selector-pattern)` },
+				{ message: `Modifier value VALUE .FOOBAR__ELEMENT--MODIFIER_VALUE (@morev/bem/selector-pattern)` },
 			],
 		},
 	],

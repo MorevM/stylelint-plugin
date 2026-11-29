@@ -50,7 +50,7 @@ const nestingSchema = v.strictObject({
 	blockModifier: v.optional(createNestingPolicySchema(['block']), () => ['block']),
 
 	/**
-	 * Owners of block modifier values, such as `.block--theme--dark`.
+	 * Owners of block modifier values, such as `.block--theme_dark`.
 	 *
 	 * @default [{ parent: 'blockModifier', when: ['exists', 'shared'] }, 'block']
 	 */
@@ -67,7 +67,7 @@ const nestingSchema = v.strictObject({
 	elementModifier: v.optional(createNestingPolicySchema(['block', 'element']), () => ['element']),
 
 	/**
-	 * Owners of element modifier values, such as `.block__title--theme--dark`.
+	 * Owners of element modifier values, such as `.block__title--theme_dark`.
 	 *
 	 * @default [{ parent: 'elementModifier', when: ['exists', 'shared'] }, 'element']
 	 */
@@ -104,7 +104,7 @@ export const schema = {
 			/**
 			 * BEM separators used to distinguish blocks, elements, modifiers, and modifier values.
 			 *
-			 * @default { element: '__', modifier: '--', modifierValue: '--' }
+			 * @default { element: '__', modifier: '--', modifierValue: '_' }
 			 */
 			separators: vSeparatorsSchema,
 

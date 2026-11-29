@@ -77,7 +77,7 @@ export default {
       separators: {
         element: '__',
         modifier: '--',
-        modifierValue: '--',
+        modifierValue: '_',
       },
       messages: {
         match: (entity, blockName) =>
@@ -139,7 +139,7 @@ export type MatchFileNameOptions = {
     /**
      * String used as the BEM modifier value separator.
      *
-     * @default '--'
+     * @default '_'
      */
     modifierValue?: string;
   }

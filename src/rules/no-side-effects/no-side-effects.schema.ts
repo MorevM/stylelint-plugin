@@ -17,7 +17,7 @@ export const schema = {
 			 * BEM separators used to distinguish blocks, elements, modifiers, and modifier values.
 			 * This allows the rule to work correctly with non-standard BEM naming conventions.
 			 *
-			 * @default { element: '__', modifier: '--', modifierValue: '--' }
+			 * @default { element: '__', modifier: '--', modifierValue: '_' }
 			 */
 			separators: vSeparatorsSchema,
 

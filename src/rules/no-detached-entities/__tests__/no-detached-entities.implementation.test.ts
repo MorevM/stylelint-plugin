@@ -18,10 +18,10 @@ testRule({
 			code: `
 				.block {
 					&--active {}
-					&--size--large {}
+					&--size_large {}
 					&--theme {
-						&--dark {}
-						&--light {}
+						&_dark {}
+						&_light {}
 					}
 					&__title {
 						&:hover,
@@ -32,12 +32,12 @@ testRule({
 						&[aria-current='true'],
 						&.is-active {}
 						&.block__title--active {}
-						&.block__title--size--large {}
+						&.block__title--size_large {}
 						&--theme {
-							&--dark {
+							&_dark {
 								&:hover {}
 							}
-							&--light {}
+							&_light {}
 						}
 					}
 				}
@@ -69,24 +69,24 @@ testRule({
 			description: 'Keeps lone modifier values independent across root and separate media regions',
 			code: `
 				.card {
-					&--theme--system {}
+					&--theme_system {}
 				}
 
 				@media (width <= 85px) {
 					.card {
-						&--theme--dark {}
+						&--theme_dark {}
 					}
 				}
 
 				@media (width > 85px) {
 					.card {
-						&--theme--light {}
+						&--theme_light {}
 					}
 				}
 
 				@media (width <= 85px) {
 					.card {
-						&--theme--contrast {}
+						&--theme_contrast {}
 					}
 				}
 			`,
@@ -95,7 +95,7 @@ testRule({
 			description: 'Does not impose a conditional modifier group on outer or sibling declarations',
 			code: `
 				.card {
-					&--theme--dark {}
+					&--theme_dark {}
 				}
 
 				@media (width <= 85px) {
@@ -106,7 +106,7 @@ testRule({
 
 				@media (width > 85px) {
 					.card {
-						&--theme--light {}
+						&--theme_light {}
 					}
 				}
 			`,
@@ -119,15 +119,15 @@ testRule({
 				}
 
 				.light .card {
-					&--theme--light {}
+					&--theme_light {}
 				}
 
 				.dark > .card {
-					&--theme--contrast {}
+					&--theme_contrast {}
 				}
 
 				.card {
-					&--theme--system {}
+					&--theme_system {}
 				}
 			`,
 		},
@@ -136,15 +136,15 @@ testRule({
 			code: `
 				.card {
 					@media (width <= 85px) {
-						&--theme--dark {}
+						&--theme_dark {}
 						@at-root (without: media) {
-							&--theme--light {}
+							&--theme_light {}
 						}
 						@supports (display: grid) {
-							&--size--small {}
+							&--size_small {}
 							@at-root (with: supports) {
 								.card {
-									&--size--large {}
+									&--size_large {}
 								}
 							}
 						}
@@ -241,18 +241,18 @@ testRule({
 
 				@media (width <= 85px) {
 					.theme .layout .card {
-						&--size--large {}
-						&--theme--dark {}
-						&--theme--light {}
+						&--size_large {}
+						&--theme_dark {}
+						&--theme_light {}
 					}
 				}
 			`,
 			warnings: [
-				{ message: messages.detached('.card--size--large', [{ selector: '.card--size', line: 1 }], []) },
-				{ message: messages.detached('.card--theme--dark', [{ selector: '.card--theme' }], [
+				{ message: messages.detached('.card--size_large', [{ selector: '.card--size', line: 1 }], []) },
+				{ message: messages.detached('.card--theme_dark', [{ selector: '.card--theme' }], [
 					{ selector: '.card', line: 4 }, { selector: '.card--theme' },
 				]) },
-				{ message: messages.detached('.card--theme--light', [{ selector: '.card--theme' }], [
+				{ message: messages.detached('.card--theme_light', [{ selector: '.card--theme' }], [
 					{ selector: '.card', line: 4 }, { selector: '.card--theme' },
 				]) },
 			],
@@ -273,18 +273,18 @@ testRule({
 			description: 'Counts existing and shared modifier groups under inherited context',
 			code: `
 				.layout .block {
-					&--size--large {}
+					&--size_large {}
 					&--size {}
-					&--theme--dark {}
-					&--theme--light {}
+					&--theme_dark {}
+					&--theme_light {}
 				}
 			`,
 			warnings: [
-				{ message: messages.detached('.block--size--large', [{ selector: '.block--size', line: 3 }], []) },
-				{ message: messages.detached('.block--theme--dark', [{ selector: '.block--theme' }], [
+				{ message: messages.detached('.block--size_large', [{ selector: '.block--size', line: 3 }], []) },
+				{ message: messages.detached('.block--theme_dark', [{ selector: '.block--theme' }], [
 					{ selector: '.block', line: 1 }, { selector: '.block--theme' },
 				]) },
-				{ message: messages.detached('.block--theme--light', [{ selector: '.block--theme' }], [
+				{ message: messages.detached('.block--theme_light', [{ selector: '.block--theme' }], [
 					{ selector: '.block', line: 1 }, { selector: '.block--theme' },
 				]) },
 			],
@@ -338,13 +338,13 @@ testRule({
 				.block {
 					&__title {}
 					&__title--active {}
-					&__title--theme--dark {}
+					&__title--theme_dark {}
 					&__title--active:hover {}
 				}
 			`,
 			warnings: [
 				{ message: messages.detached('.block__title--active', [{ selector: '.block__title', line: 4 }], []) },
-				{ message: messages.detached('.block__title--theme--dark', [{ selector: '.block__title', line: 4 }], []) },
+				{ message: messages.detached('.block__title--theme_dark', [{ selector: '.block__title', line: 4 }], []) },
 				{ message: messages.detached(
 					'.block__title--active:hover', [{ selector: '.block__title--active', line: 5 }], [],
 				) },
@@ -354,18 +354,18 @@ testRule({
 			description: 'Requires existing modifier-name groups even when declared after their values',
 			code: `
 				.block {
-					&--theme--dark {}
+					&--theme_dark {}
 					&--theme {}
 					&__title {
-						&--theme--dark {}
+						&--theme_dark {}
 						&--theme {}
 					}
 				}
 			`,
 			warnings: [
-				{ message: messages.detached('.block--theme--dark', [{ selector: '.block--theme', line: 3 }], []) },
+				{ message: messages.detached('.block--theme_dark', [{ selector: '.block--theme', line: 3 }], []) },
 				{ message: messages.detached(
-					'.block__title--theme--dark', [{ selector: '.block__title--theme', line: 6 }], [],
+					'.block__title--theme_dark', [{ selector: '.block__title--theme', line: 6 }], [],
 				) },
 			],
 		},
@@ -373,25 +373,25 @@ testRule({
 			description: 'Requires a shared modifier-name group for distinct values of block and element modifiers',
 			code: `
 				.block {
-					&--theme--dark {}
-					&--theme--light {}
+					&--theme_dark {}
+					&--theme_light {}
 					&__title {
-						&--theme--dark {}
-						&--theme--light {}
+						&--theme_dark {}
+						&--theme_light {}
 					}
 				}
 			`,
 			warnings: [
-				{ message: messages.detached('.block--theme--dark', [{ selector: '.block--theme' }], [
+				{ message: messages.detached('.block--theme_dark', [{ selector: '.block--theme' }], [
 					{ selector: '.block', line: 1 }, { selector: '.block--theme' },
 				]) },
-				{ message: messages.detached('.block--theme--light', [{ selector: '.block--theme' }], [
+				{ message: messages.detached('.block--theme_light', [{ selector: '.block--theme' }], [
 					{ selector: '.block', line: 1 }, { selector: '.block--theme' },
 				]) },
-				{ message: messages.detached('.block__title--theme--dark', [{ selector: '.block__title--theme' }], [
+				{ message: messages.detached('.block__title--theme_dark', [{ selector: '.block__title--theme' }], [
 					{ selector: '.block__title', line: 4 }, { selector: '.block__title--theme' },
 				]) },
-				{ message: messages.detached('.block__title--theme--light', [{ selector: '.block__title--theme' }], [
+				{ message: messages.detached('.block__title--theme_light', [{ selector: '.block__title--theme' }], [
 					{ selector: '.block__title', line: 4 }, { selector: '.block__title--theme' },
 				]) },
 			],
@@ -405,7 +405,7 @@ testRule({
 
 				.block {
 					&__other {
-						@at-root .block__title--theme--dark {}
+						@at-root .block__title--theme_dark {}
 					}
 				}
 			`,
@@ -413,7 +413,7 @@ testRule({
 				{ message: messages.detached('.block__title', [{ selector: '.block', line: 5 }], []) },
 				{
 					message: messages.detached(
-						'.block__title--theme--dark',
+						'.block__title--theme_dark',
 						[{ selector: '.block__title', line: 2 }],
 						[],
 					),
@@ -529,20 +529,20 @@ testRule({
 		code: `
 			.layout .block {
 				&--theme {
-					&--dark {}
+					&_dark {}
 				}
 				&__title {
 					&--theme {
-						&--dark {}
+						&_dark {}
 					}
 				}
 			}
 		`,
 		warnings: [
-			{ message: messages.detached('.block--theme--dark', [{ selector: '.block', line: 1 }], []),
-				line: 3, column: 3, endLine: 3, endColumn: 10 },
-			{ message: messages.detached('.block__title--theme--dark', [{ selector: '.block__title', line: 5 }], []),
-				line: 7, column: 4, endLine: 7, endColumn: 11 },
+			{ message: messages.detached('.block--theme_dark', [{ selector: '.block', line: 1 }], []),
+				line: 3, column: 3, endLine: 3, endColumn: 9 },
+			{ message: messages.detached('.block__title--theme_dark', [{ selector: '.block__title', line: 5 }], []),
+				line: 7, column: 4, endLine: 7, endColumn: 10 },
 		],
 	}],
 });
@@ -556,9 +556,9 @@ testRule({
 			code: `
 				.block {
 					&__title {
-						&--theme--light {}
+						&--theme_light {}
 						&--theme {
-							&--dark {
+							&_dark {
 								&:hover {}
 							}
 						}
@@ -573,21 +573,21 @@ testRule({
 			code: `
 				.block {}
 
-				.block__title--theme--dark {}
+				.block__title--theme_dark {}
 
-				.block__label--theme--dark:hover {}
+				.block__label--theme_dark:hover {}
 			`,
 			warnings: [
 				{
-					message: 'Expected nesting for ".block__title--theme--dark": '
-						+ '".block" (declared at line 1) > ".block__title" > ".block__title--theme--dark".'
+					message: 'Expected nesting for ".block__title--theme_dark": '
+						+ '".block" (declared at line 1) > ".block__title" > ".block__title--theme_dark".'
 						+ ' (@morev/bem/no-detached-entities)',
 				},
 				{
-					message: messages.detached('.block__label--theme--dark:hover', [{ selector: '.block__label--theme--dark' }], [
+					message: messages.detached('.block__label--theme_dark:hover', [{ selector: '.block__label--theme_dark' }], [
 						{ selector: '.block', line: 1 },
 						{ selector: '.block__label' },
-						{ selector: '.block__label--theme--dark' },
+						{ selector: '.block__label--theme_dark' },
 					]),
 				},
 			],
@@ -615,21 +615,21 @@ testRule({
 			code: `
 				.block--theme {}
 
-				.block--theme--dark {}
+				.block--theme_dark {}
 
-				.block--theme--light:hover {}
+				.block--theme_light:hover {}
 			`,
 			warnings: [
 				{ message: messages.detached('.block--theme', [{ selector: '.block' }], []) },
 				{
 					message: messages.detached(
-						'.block--theme--dark', [{ selector: '.block' }, { selector: '.block--theme', line: 1 }], [],
+						'.block--theme_dark', [{ selector: '.block' }, { selector: '.block--theme', line: 1 }], [],
 					),
 				},
 				{
-					message: messages.detached('.block--theme--light:hover', [{ selector: '.block--theme--light' }], [
+					message: messages.detached('.block--theme_light:hover', [{ selector: '.block--theme_light' }], [
 						{ selector: '.block--theme', line: 1 },
-						{ selector: '.block--theme--light' },
+						{ selector: '.block--theme_light' },
 					]),
 				},
 			],
@@ -640,7 +640,7 @@ testRule({
 				.block {
 					$b: #{&};
 
-					&__title--theme--dark {}
+					&__title--theme_dark {}
 
 					@at-root #{$b}__title,
 						#{$b}__label {}
@@ -654,7 +654,7 @@ testRule({
 			`,
 			warnings: [
 				{
-					message: messages.detached('.block__title--theme--dark', [
+					message: messages.detached('.block__title--theme_dark', [
 						{ selector: '.block__title', line: 6 }, { selector: '.block__title--theme', line: 10 },
 					], []),
 				},
@@ -697,7 +697,7 @@ testCssRule({
 
 				.block__title--active {}
 
-				.block__title--theme--dark {}
+				.block__title--theme_dark {}
 			`,
 		},
 	],
@@ -950,11 +950,11 @@ testRule({
 		code: `
 			.block {
 				&--theme {
-					&--dark {}
+					&_dark {}
 				}
 				&__title {
 					&--theme {
-						&--light {}
+						&_light {}
 					}
 				}
 			}
@@ -963,17 +963,17 @@ testRule({
 	reject: [{
 		description: 'Includes mandatory modifier-name groups in the creation path',
 		code: `
-			.block--theme--dark {}
+			.block--theme_dark {}
 
-			.block__title--theme--dark:hover {}
+			.block__title--theme_dark:hover {}
 		`,
 		warnings: [
-			{ message: messages.detached('.block--theme--dark', [{ selector: '.block--theme' }], [
+			{ message: messages.detached('.block--theme_dark', [{ selector: '.block--theme' }], [
 				{ selector: '.block' }, { selector: '.block--theme' },
 			]) },
-			{ message: messages.detached('.block__title--theme--dark:hover', [{ selector: '.block__title--theme--dark' }], [
+			{ message: messages.detached('.block__title--theme_dark:hover', [{ selector: '.block__title--theme_dark' }], [
 				{ selector: '.block' }, { selector: '.block__title' },
-				{ selector: '.block__title--theme' }, { selector: '.block__title--theme--dark' },
+				{ selector: '.block__title--theme' }, { selector: '.block__title--theme_dark' },
 			]) },
 		],
 	}],
@@ -995,14 +995,14 @@ testRule({
 
 			.block--active {}
 
-			.block--theme--dark {}
+			.block--theme_dark {}
 
 			.block__title--active {
 				&:hover {}
 			}
 
 			main {
-				@at-root .block__title--theme--dark {}
+				@at-root .block__title--theme_dark {}
 			}
 		`,
 	}],
@@ -1074,7 +1074,7 @@ testRule({
 				.block {
 					&__title--active {}
 					&__title--theme {
-						&--dark {}
+						&_dark {}
 					}
 					&__title {}
 				}
@@ -1082,7 +1082,7 @@ testRule({
 			warnings: [
 				{ message: messages.detached('.block__title--active', [{ selector: '.block__title', line: 6 }], []) },
 				{ message: messages.detached('.block__title--theme', [{ selector: '.block__title', line: 6 }], []) },
-				{ message: messages.detached('.block__title--theme--dark', [{ selector: '.block__title', line: 6 }], []) },
+				{ message: messages.detached('.block__title--theme_dark', [{ selector: '.block__title', line: 6 }], []) },
 			],
 		},
 		{
@@ -1136,29 +1136,29 @@ testRule({
 		{
 			description: 'Excludes duplicates, local extensions, other blocks, and relational overrides from shared evidence',
 			code: `
-				.block__title--theme--dark {
+				.block__title--theme_dark {
 					&:hover {}
 				}
 
-				.block__title--theme--dark {}
+				.block__title--theme_dark {}
 
 				.other__title {}
 
 				.layout .block__label {}
 
 				.layout .contextual {
-					&--theme--dark {}
+					&--theme_dark {}
 				}
 
-				.layout .contextual--theme--light:hover {}
+				.layout .contextual--theme_light:hover {}
 			`,
 		},
 		{
 			description: 'Treats a declared modifier group as one branch under its absent element',
 			code: `
 				.block__title--theme {
-					&--dark {}
-					&--light {}
+					&_dark {}
+					&_light {}
 				}
 			`,
 		},
@@ -1199,30 +1199,30 @@ testRule({
 		{
 			description: 'Groups distinct modifier values without proposing a redundant element or block',
 			code: `
-				.block__title--theme--dark {}
+				.block__title--theme_dark {}
 
-				.block__title--theme--light {}
+				.block__title--theme_light {}
 			`,
 			warnings: [
-				{ message: messages.detached('.block__title--theme--dark', [{ selector: '.block__title--theme' }], []) },
-				{ message: messages.detached('.block__title--theme--light', [{ selector: '.block__title--theme' }], []) },
+				{ message: messages.detached('.block__title--theme_dark', [{ selector: '.block__title--theme' }], []) },
+				{ message: messages.detached('.block__title--theme_light', [{ selector: '.block__title--theme' }], []) },
 			],
 		},
 		{
 			description: 'Includes the element when distinct modifier groups remain after grouping values',
 			code: `
-				.block__title--size--large {}
+				.block__title--size_large {}
 
-				.block__title--size--small {}
+				.block__title--size_small {}
 
-				.block__title--theme--dark {}
+				.block__title--theme_dark {}
 
-				.block__title--theme--light {}
+				.block__title--theme_light {}
 			`,
-			warnings: ['size--large', 'size--small', 'theme--dark', 'theme--light'].map((modifier) => ({
+			warnings: ['size_large', 'size_small', 'theme_dark', 'theme_light'].map((modifier) => ({
 				message: messages.detached(
-					`.block__title--${modifier}`, [{ selector: `.block__title--${modifier.split('--')[0]}` }], [
-						{ selector: '.block__title' }, { selector: `.block__title--${modifier.split('--')[0]}` },
+					`.block__title--${modifier}`, [{ selector: `.block__title--${modifier.split('_')[0]}` }], [
+						{ selector: '.block__title' }, { selector: `.block__title--${modifier.split('_')[0]}` },
 					],
 				),
 			})),

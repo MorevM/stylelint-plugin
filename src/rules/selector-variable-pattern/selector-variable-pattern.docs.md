@@ -58,7 +58,7 @@ export default {
       separators: {
         element: '__',
         modifier: '--',
-        modifierValue: '--',
+        modifierValue: '_',
       },
     }],
   },
@@ -100,7 +100,7 @@ type SelectorVariablePatternOptions = {
     /**
      * String used as the BEM modifier value separator.
      *
-     * @default '--'
+     * @default '_'
      */
     modifierValue?: string;
   };
@@ -253,10 +253,10 @@ export default {
 .the-tabs {
   $tab: #{&}__tab; // ✅ Element name
   $tab-active: #{&}__tab--active; // ✅ Element and modifier name
-  $tab-size-large: #{&}__tab--size--large; // ✅ Element, modifier name, and modifier value
+  $tab-size-large: #{&}__tab--size_large; // ✅ Element, modifier name, and modifier value
 
   $active: #{&}__tab--active; // ❌ Expected `$tab-active`
-  $tab-large: #{&}__tab--size--large; // ❌ Expected `$tab-size-large`
+  $tab-large: #{&}__tab--size_large; // ❌ Expected `$tab-size-large`
 
   $block: #{&}; // ✅ No element name, so the resolver returns `undefined`
 }
@@ -334,7 +334,7 @@ Missing optional entity parts are represented by `null`.
 
 ```scss
 .the-component {
-  $item: '#{&}__item--size--large:hover';
+  $item: '#{&}__item--size_large:hover';
 }
 ```
 
@@ -342,8 +342,8 @@ For `$item`, the relevant fields are:
 
 ```js
 {
-  value: '.the-component__item--size--large:hover',
-  bemSelector: '.the-component__item--size--large',
+  value: '.the-component__item--size_large:hover',
+  bemSelector: '.the-component__item--size_large',
   block: 'the-component',
   element: 'item',
   modifierName: 'size',

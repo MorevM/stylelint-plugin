@@ -19,7 +19,7 @@ export type Separators = {
 	/**
 	 * Separator between modifier name and modifier value.
 	 *
-	 * @default '--'
+	 * @default '_'
 	 */
 	modifierValue: string;
 };

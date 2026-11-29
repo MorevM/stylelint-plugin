@@ -57,7 +57,7 @@ const defineRules = <
  *   separators: {
  *     element: '__',
  *     modifier: '--',
- *     modifierValue: '--',
+ *     modifierValue: '_',
  *   },
  * });
  *

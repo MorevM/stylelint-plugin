@@ -141,7 +141,7 @@ describe(getBemBlock, () => {
 		});
 
 		it('Uses a block modifier value as a fallback entity', () => {
-			const root = parse(`.block--size--large { color: red; }`);
+			const root = parse(`.block--size_large { color: red; }`);
 			const result = getBemBlock(root, DEFAULT_SEPARATORS);
 
 			expect(result).toMatchObject({ blockName: 'block', selector: '.block', isBaseDeclaration: false });

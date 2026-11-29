@@ -298,8 +298,8 @@ testRule({
 				.block {
 					&__item,
 					&__item--active,
-					&__item--theme--dark,
-					&__item--theme--light {}
+					&__item--theme_dark,
+					&__item--theme_light {}
 				}
 			`,
 			warnings: [
@@ -309,14 +309,14 @@ testRule({
 					endLine: 3, endColumn: 17,
 				},
 				{
-					message: messages.grouped('.block__item--theme--dark', '.block__item'),
+					message: messages.grouped('.block__item--theme_dark', '.block__item'),
 					line: 4, column: 2,
-					endLine: 4, endColumn: 22,
+					endLine: 4, endColumn: 21,
 				},
 				{
-					message: messages.grouped('.block__item--theme--light', '.block__item'),
+					message: messages.grouped('.block__item--theme_light', '.block__item'),
 					line: 5, column: 2,
-					endLine: 5, endColumn: 23,
+					endLine: 5, endColumn: 22,
 				},
 			],
 		},
