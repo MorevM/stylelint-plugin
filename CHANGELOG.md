@@ -1,9 +1,120 @@
 # Changelog
 
-## Unreleased — 1.0 migration
+## [1.0.0](https://github.com/MorevM/bem-stylelint-plugin/compare/v0.7.0...v1.0.0) (2026-11-29)
 
-* Install `@morev/bem-stylelint-plugin` in place of `@morev/stylelint-plugin`. Rename `@morev/base/no-selectors-in-at-rules` and `@morev/sass/no-unused-variables` to `@morev/bem/no-selectors-in-at-rules` and `@morev/bem/no-unused-variables`.
-* Use `card--theme_dark` for a modifier with a value. The default now reads `card--theme--dark` as one modifier name. To preserve the previous convention, pass `{ separators: { modifierValue: '--' } }` to `createDefineRules`.
+### New rules
+
+- **[`@morev/bem/order`][order]** keeps each block's elements, modifiers and states together in flat CSS and nested SCSS. \
+  It can also autofix the order of declarations, Sass variables, at-rules and selector lists, and the spacing between groups.
+- **[`@morev/bem/no-detached-entities`][detached]** replaces [`no-detached-entity-extensions`][0.x-extensions]. \
+  In SCSS, elements belong inside
+  their block and modifiers inside the entity they modify. \
+  Native CSS allows standalone elements and modifiers,
+  with states such as `&:hover` nested inside.
+
+### Breaking changes and migration from 0.x
+
+#### 1. Replace the package and rename three rules
+
+```sh
+pnpm remove @morev/stylelint-plugin
+pnpm add -D @morev/bem-stylelint-plugin@^1.0.0
+```
+
+Replace the package name in `plugins` and imports, including `/constants`. Update these IDs in shared configs,
+`rules`, `overrides` and `stylelint-disable` comments.
+
+| 0.x                                                          | 1.0                                               |
+| ------------------------------------------------------------ | ------------------------------------------------- |
+| [`@morev/base/no-selectors-in-at-rules`][0.x-at-rules]       | [`@morev/bem/no-selectors-in-at-rules`][at-rules] |
+| [`@morev/sass/no-unused-variables`][0.x-unused]              | [`@morev/bem/no-unused-variables`][unused]        |
+| [`@morev/bem/no-detached-entity-extensions`][0.x-extensions] | [`@morev/bem/no-detached-entities`][detached]     |
+
+#### 2. Choose a modifier-value separator
+
+Only the default separator between a modifier and its value changed.
+
+```diff
+ const defineRules = createDefineRules({
+   separators: {
+     element: '__',
+     modifier: '--',
+-    modifierValue: '--', // 0.x
++    modifierValue: '_',  // 1.0
+   },
+ });
+```
+
+For the `title` element of `card`, with modifier `theme` set to `dark`, update the selector and its class in templates.
+
+```diff
+-.card__title--theme--dark {}
++.card__title--theme_dark {}
+```
+
+To keep your 0.x class names, set `separators.modifierValue` to `'--'` in [`createDefineRules`][define-rules] or in each rule that
+accepts it. With the 1.0 default, `theme--dark` is read as a single modifier name.
+
+#### 3. Migrate SCSS nesting checks
+
+[`no-detached-entities`][detached] adds [SCSS nesting checks][nesting].
+To keep checking only extensions such as `&:hover`, start with
+the config below. Delete an entry to enable its 1.0 default.
+
+```jsonc
+{
+  "@morev/bem/no-detached-entities": [true, {
+    "nesting": {
+      "element": [],
+      "blockModifier": [],
+      "blockModifierValue": [],   // Use ["block"] to keep &--theme_dark directly under .card.
+      "elementModifier": [],
+      "elementModifierValue": []  // Use ["element"] to keep &--theme_dark directly under &__title.
+    }
+  }]
+}
+```
+
+- Remove `disallowNestedModifierValues` and `messages.nestedModifierValue` from [`no-chained-entities`][chained].
+  If the option was `true`, use the two alternatives in the comments above.
+- Update custom `messages.detached(extension, owner)` callbacks to [`messages.detached(selector, owners, path)`][detached-messages].
+  `owners` lists allowed parents. `path` lists missing nesting steps. Both use `{ selector, line? }` entries.
+
+### Fixes and improvements to existing rules
+
+- **[`block-variable`][block-variable]** requires the variable only in base block declarations and detects hardcoded block names in
+  at-rule selectors. [#104](https://github.com/MorevM/bem-stylelint-plugin/pull/104),
+  [#95](https://github.com/MorevM/bem-stylelint-plugin/pull/95)
+- **[`block-variable`][block-variable]** preserves formatting when inserting or moving the variable and updates references on safe renames.
+  [#122](https://github.com/MorevM/bem-stylelint-plugin/pull/122)
+- **[`selector-variable-pattern`][variable-pattern]** limits default checks to base blocks. Custom naming functions can inspect
+  `owner.element` and `owner.modifierName`. [#105](https://github.com/MorevM/bem-stylelint-plugin/pull/105)
+- **[`no-side-effects`][side-effects]** distinguishes blocks with a common prefix, such as `.card` and `.card-list`.
+  [#106](https://github.com/MorevM/bem-stylelint-plugin/pull/106)
+- **[`no-grouped-entities`][grouped]** compares grouped variants by their full selectors and ignores nested styles targeting other blocks.
+  [#130](https://github.com/MorevM/bem-stylelint-plugin/pull/130), [#131](https://github.com/MorevM/bem-stylelint-plugin/pull/131)
+- **[`no-misplaced-relational-styles`][relational]** includes the target's declaration line when available,
+  also exposed as [`messages.misplaced(target, owner, targetLine)`][misplaced-messages]. [#129](https://github.com/MorevM/bem-stylelint-plugin/pull/129)
+- **Selector resolution** preserves Sass hoisting for interpolated `@at-root` selectors and speeds up nested selector resolution.
+  [#96](https://github.com/MorevM/bem-stylelint-plugin/pull/96), [#120](https://github.com/MorevM/bem-stylelint-plugin/pull/120)
+
+[0.x-at-rules]: https://github.com/MorevM/bem-stylelint-plugin/blob/v0.7.0/src/rules/base/no-selectors-in-at-rules/no-selectors-in-at-rules.docs.md
+[0.x-extensions]: https://github.com/MorevM/bem-stylelint-plugin/blob/v0.7.0/src/rules/bem/no-detached-entity-extensions/no-detached-entity-extensions.docs.md
+[0.x-unused]: https://github.com/MorevM/bem-stylelint-plugin/blob/v0.7.0/src/rules/sass/no-unused-variables/no-unused-variables.docs.md
+[at-rules]: https://morevm.github.io/bem-stylelint-plugin/rules/no-selectors-in-at-rules
+[block-variable]: https://morevm.github.io/bem-stylelint-plugin/rules/block-variable
+[chained]: https://morevm.github.io/bem-stylelint-plugin/rules/no-chained-entities
+[define-rules]: https://morevm.github.io/bem-stylelint-plugin/guide/usage#typed-version-of-the-configuration
+[detached-messages]: https://morevm.github.io/bem-stylelint-plugin/rules/no-detached-entities#messages
+[detached]: https://morevm.github.io/bem-stylelint-plugin/rules/no-detached-entities
+[grouped]: https://morevm.github.io/bem-stylelint-plugin/rules/no-grouped-entities
+[misplaced-messages]: https://morevm.github.io/bem-stylelint-plugin/rules/no-misplaced-relational-styles#messages
+[nesting]: https://morevm.github.io/bem-stylelint-plugin/rules/no-detached-entities#nesting
+[order]: https://morevm.github.io/bem-stylelint-plugin/rules/order
+[relational]: https://morevm.github.io/bem-stylelint-plugin/rules/no-misplaced-relational-styles
+[side-effects]: https://morevm.github.io/bem-stylelint-plugin/rules/no-side-effects
+[unused]: https://morevm.github.io/bem-stylelint-plugin/rules/no-unused-variables
+[variable-pattern]: https://morevm.github.io/bem-stylelint-plugin/rules/selector-variable-pattern
 
 ## [0.7.0](https://github.com/MorevM/stylelint-plugin/compare/v0.6.1...v0.7.0) (2026-09-15)
 
