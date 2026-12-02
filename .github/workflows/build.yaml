@@ -89,5 +89,47 @@ jobs:
       - name: Setup environment
         uses: ./.github/actions/setup
 
-      - name: Build
-        run: pnpm build
+      - name: Pack the plugin built by the prepare script
+        run: pnpm pack --ignore-scripts --out "$RUNNER_TEMP/plugin.tgz"
+
+      - name: Upload the packed plugin
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: packed-plugin
+          path: ${{ runner.temp }}/plugin.tgz
+          if-no-files-found: error
+
+  consumer:
+    name: Stylelint ${{ matrix.stylelint }} on Node.js ${{ matrix.node }}
+    needs: build
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - node: '20.0.0'
+            stylelint: '16.7.0'
+          - node: '22'
+            stylelint: '17'
+          - node: '24'
+            stylelint: '18'
+    steps:
+      - name: Checkout the repository
+        uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
+
+      - name: Setup Node
+        uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
+        with:
+          node-version: ${{ matrix.node }}
+
+      - name: Download the packed plugin
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: packed-plugin
+          path: ${{ runner.temp }}
+
+      - name: Test the packed plugin
+        env:
+          PACKAGE_TARBALL: ${{ runner.temp }}/plugin.tgz
+          STYLELINT_VERSION: ${{ matrix.stylelint }}
+        run: npm run test:package

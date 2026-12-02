@@ -1,11 +1,6 @@
 # Installation
 
-::: danger Requirements
-- **Node** version: >=20
-- **Stylelint** version: >= 16
-:::
-
-Install the package `@morev/bem-stylelint-plugin` alongside `stylelint`:
+Install the plugin alongside Stylelint.
 
 ::: code-group
 
@@ -23,9 +18,17 @@ pnpm add -D @morev/bem-stylelint-plugin stylelint
 
 :::
 
+The minimum supported combination is **Stylelint 16.7.0 with Node.js 20.0.0**.
+The table combines the Node.js requirements declared by the plugin and each Stylelint major.
+
+| Stylelint           | Node.js requirement               |
+| ------------------- | --------------------------------- |
+| `stylelint@^16.7.0` | `>=20`                            |
+| `stylelint@17`      | `>=20.19.0`                       |
+| `stylelint@18`      | `^22.22.2`, `^24.15.0`, or `>=26` |
+
 ::: info
-As specified [in the documentation](https://stylelint.io/developer-guide/plugins/#peer-dependencies),
-Stylelint must not be shipped together with a plugin. \
-For more details, you can check the [related issue](https://github.com/stylelint/stylelint/issues/2812)
-and [PR](https://github.com/stylelint/stylelint/pull/2850) where this recommendation was discussed.
+Stylelint is a peer dependency, so the plugin uses the version installed in your project. \
+[Plugin guide](https://stylelint.io/developer-guide/plugins/#peer-dependencies) ·
+[Issue #2812](https://github.com/stylelint/stylelint/issues/2812) · [PR #2850](https://github.com/stylelint/stylelint/pull/2850)
 :::
