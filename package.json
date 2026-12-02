@@ -61,6 +61,7 @@
 	"scripts": {
 		"prepare": "pnpm build && lefthook install",
 		"test": "vitest",
+		"test:package": "sh scripts/test-package.sh",
 		"typecheck": "tsc --noEmit",
 		"spellcheck": "cspell --no-progress --show-suggestions --unique",
 		"test:dev": "vitest --watch --reporter=dot",

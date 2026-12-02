@@ -1,0 +1,8 @@
+{
+	"compilerOptions": {
+		"module": "NodeNext",
+		"strict": true,
+		"types": ["node"],
+	},
+	"include": ["*.mts", "*.cts"],
+}

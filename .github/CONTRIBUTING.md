@@ -57,6 +57,11 @@ pnpm install
 - **`pnpm test`** \
   Runs the full test suite with [vitest](https://vitest.dev/).
 
+- **`pnpm test:package`** \
+  Builds and packs the plugin, then installs it in a temporary project with the locally installed Stylelint version.
+  Checks diagnostics, autofix, ESM and CommonJS exports, and TypeScript inference.
+  Set `STYLELINT_VERSION` to test another release or `PACKAGE_TARBALL` to use an existing archive.
+
 - **`pnpm test:dev`** \
   Starts Vitest in watch mode with a minimal reporter. \
   You can limit the scope to matching files, e.g. `pnpm test:dev no-unused-variables.impl`
