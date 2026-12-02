@@ -17,4 +17,4 @@ because the card styles another block.
 The default naming convention recognizes `card__title--theme_dark` as the `title` element with theme `dark`.
 Enable these checks for your component files with Stylelint overrides.
 
-Requires Node.js 20+ and Stylelint 16+. [Installation](https://morevm.github.io/bem-stylelint-plugin/guide/installation) · [Rules](https://morevm.github.io/bem-stylelint-plugin/rules/)
+Requires Stylelint 16.7.0+ on a compatible Node.js version (minimum 20.0.0). [Installation](https://morevm.github.io/bem-stylelint-plugin/guide/installation) · [Rules](https://morevm.github.io/bem-stylelint-plugin/rules/)

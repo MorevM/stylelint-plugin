@@ -78,7 +78,7 @@
 		"generate-meta": "tsx src/modules/meta/generate.ts"
 	},
 	"peerDependencies": {
-		"stylelint": ">=16"
+		"stylelint": ">=16.7.0"
 	},
 	"dependencies": {
 		"@morev/utils": "^3.15.0",
