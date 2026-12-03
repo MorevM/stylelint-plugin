@@ -340,6 +340,8 @@ Missing optional entity parts are represented by `null`.
 
 For `$item`, the relevant fields are:
 
+<!-- eslint-skip -->
+
 ```js
 {
   value: '.the-component__item--size_large:hover',
@@ -390,6 +392,8 @@ from the outermost rule to the owner, while `depth` is the variable declaration'
 nesting level and equals `path.length`. At-rule wrappers do not affect either field.
 
 For a variable declared inside `.the-component { &__wrapper {} }`, the owner context contains:
+
+<!-- eslint-skip -->
 
 ```js
 {

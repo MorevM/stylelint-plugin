@@ -171,7 +171,7 @@ export default {
   rules: {
     '@morev/bem/no-side-effects': [true, {
       ignore: ['.some-component'] // [!code focus]
-    },
+    }],
   },
 }
 ```
@@ -197,7 +197,7 @@ export default {
   rules: {
     '@morev/bem/no-side-effects': [true, {
       ignore: ['.swiper-*'] // [!code focus]
-    },
+    }],
   },
 }
 ```
@@ -223,7 +223,7 @@ export default {
   rules: {
     '@morev/bem/no-side-effects': [true, {
       ignore: [/.*swiper.*/] // [!code focus]
-    },
+    }],
   },
 }
 ```
@@ -272,7 +272,6 @@ export default {
       messages: {
         rejected: (selector) =>
           `⛔ Do not use side-effects like "${selector}".`,
-        },
       },
     }],
   },

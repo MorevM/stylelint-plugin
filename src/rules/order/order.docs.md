@@ -207,6 +207,8 @@ For example, you can place a specific breakpoint before all other media queries.
 
 To customize the rule, pass an options object after `true`.
 
+<!-- eslint-skip -->
+
 ```ts
 {
   '@morev/bem/order': [true, {
@@ -220,6 +222,8 @@ To customize the rule, pass an options object after `true`.
 With no options, the rule uses the default sequences shown below.
 
 ::: details Full default configuration
+
+<!-- eslint-skip -->
 
 ```ts
 {
@@ -447,6 +451,8 @@ In `order`, you can reference [built-in categories] and [named groups] or write 
 #### How ordering works
 
 **Configuration**
+
+<!-- eslint-skip -->
 
 ```js
 {
@@ -754,6 +760,8 @@ or group breakpoint mixins with media queries.
 
 ::: code-group
 
+<!-- eslint-skip -->
+
 ```js [Validation states]
 {
   // Explicit matchers take priority even when
@@ -769,6 +777,8 @@ or group breakpoint mixins with media queries.
   },
 }
 ```
+
+<!-- eslint-skip -->
 
 ```js [Breakpoints]
 {
@@ -797,6 +807,8 @@ See [`groups`][groups-option] for more ways to define and reuse a group.
 If you need an exception in just one place, put the matcher directly in `order`
 or `root.order`. You can give a selector, an at-rule, or a few CSS properties
 their own position in the list.
+
+<!-- eslint-skip -->
 
 ```js
 {
@@ -831,6 +843,8 @@ Use `properties` matcher when a few declarations should appear together.
 
 ::: code-group
 
+<!-- eslint-skip -->
+
 ```js [Plain property names]
 {
   order: [
@@ -845,6 +859,8 @@ Use `properties` matcher when a few declarations should appear together.
   ],
 }
 ```
+
+<!-- eslint-skip -->
 
 ```js [Regular expression with sorting]
 {
@@ -873,6 +889,8 @@ For more ways to sort, see
 Use `type: 'at-rule'` when a directive needs its own place in `order`.
 
 ::: code-group
+
+<!-- eslint-skip -->
 
 ```js line-hints [Reduced motion after breakpoints]
 {
@@ -909,6 +927,8 @@ Use `type: 'at-rule'` when a directive needs its own place in `order`.
   ],
 }
 ```
+
+<!-- eslint-skip -->
 
 ```js line-hints [Theme overrides after declarations]
 {
@@ -950,6 +970,8 @@ Use `type: 'rule'` to give style rules their own place in `order`.
 Use `relativeSelector` to give a state the same position across blocks, elements,
 and modifiers. The rule **resolves nesting, then replaces the BEM entity's class
 with `&`.**
+
+<!-- eslint-skip -->
 
 ```js
 {
@@ -999,6 +1021,8 @@ with `&`.**
 Use `selector` when the spelling in the file matters. \
 The rule **matches the
 selector exactly as written**, before resolving nesting.
+
+<!-- eslint-skip -->
 
 ```js
 {
@@ -1097,6 +1121,8 @@ The rule must satisfy every constraint in the matcher.
 
 ::: code-group
 
+<!-- eslint-skip -->
+
 ```js{5-9} line-hints [Configuration]
 {
   order: [
@@ -1125,6 +1151,8 @@ The rule must satisfy every constraint in the matcher.
 
 - `equals` matches exactly the listed local branches in any order. Use it on its own.
 
+  <!-- eslint-skip -->
+
   ```js
   selectorSet: { equals: [':hover', ':focus'] }, // &:focus, &:hover
   ```
@@ -1132,11 +1160,15 @@ The rule must satisfy every constraint in the matcher.
 - `includes` requires every listed local branch and allows others. \
   Use `size` or range bounds to limit the total.
 
+  <!-- eslint-skip -->
+
   ```js
   selectorSet: { includes: [':hover'] }, // &:hover, &:active
   ```
 
 - `size` matches an exact number of **distinct** branches.
+
+  <!-- eslint-skip -->
 
   ```js
   selectorSet: { size: 1 }, // h1, h1
@@ -1145,6 +1177,8 @@ The rule must satisfy every constraint in the matcher.
 
 - `minSize` and `maxSize` set inclusive lower and upper bounds on the number of **distinct** branches.
   Use either bound or both.
+
+  <!-- eslint-skip -->
 
   ```js
   selectorSet: { minSize: 3, maxSize: 4 }, // h1, h2, h3
@@ -1165,6 +1199,8 @@ use [`selectorList`][selector-list].
 Use `sort` on a rule matcher to order matching siblings. \
 Here the matcher
 sorts the heading rules by name, from `h1` to `h6`.
+
+<!-- eslint-skip -->
 
 ```js{6}
 {
@@ -1221,6 +1257,8 @@ See [Sorting][sorting] for presets and custom sorters.
 
 Unlisted items come last by default (you can change it with [`unspecified` setting][unspecified-option]). \
 To give them a different position, place `'*'` where you want them. Explicit matchers on either side take precedence.
+
+<!-- eslint-skip -->
 
 ```js{8,14}
 {
@@ -1324,6 +1362,8 @@ If none matches, the item follows [`unspecified`][unspecified-option].
 Nest entries one level deep in `order` to give them the same priority. \
 For a toolbar in a narrow sidebar on a wide screen, both queries below match.
 
+<!-- eslint-skip -->
+
 ```js
 {
   '@morev/bem/order': [true, {
@@ -1397,6 +1437,8 @@ When we change it or explain our conventions to someone else, it can be hard to 
 
 ::: details Media query order without groups
 
+<!-- eslint-skip -->
+
 ```ts{5-8,13,15}
 {
   order: [
@@ -1422,6 +1464,8 @@ When we change it or explain our conventions to someone else, it can be hard to 
 To address this, we can define groups with their own internal order and configure
 [sorting] within each group and [blank lines][blank-lines] around it. \
 Use the `group:` prefix to reference a group in `order` or `root.order`.
+
+<!-- eslint-skip -->
 
 ```ts{5,6,9,13,21}
 {
@@ -1463,6 +1507,8 @@ Use the `group:` prefix to reference a group in `order` or `root.order`.
 Use `categories` to customize the order of items in a [built-in category][built-in categories]. \
 You can also choose where [unmatched items][unspecified-option] go
 and whether to leave [blank lines][blank-lines] before, after, or between items.
+
+<!-- eslint-skip -->
 
 ```ts{4,9,18,27} line-hints [Configuration]
 {
@@ -1554,6 +1600,8 @@ and [blank lines][blank-lines] for details.
 - For ordinary properties, use their [comparison names][canonical comparison names]{target="_self"}. \
   Keep the case and prefix of custom properties and Sass variables.
 
+  <!-- eslint-skip -->
+
   ```js
   'declarations': ['appearance', '*'],    // -webkit-appearance: none;
   'custom-properties': ['--Accent', '*'], // --Accent: blue;
@@ -1561,6 +1609,8 @@ and [blank lines][blank-lines] for details.
   ```
 
 - For functions and mixins, use the declared name.
+
+  <!-- eslint-skip -->
 
   ```js
   'sass:mixins': ['stack', '*'],          // @mixin stack($gap) {}
@@ -1571,12 +1621,16 @@ and [blank lines][blank-lines] for details.
 - In `css:media` and `css:container`, a string matches the full normalized query, including any container name.
   Use a regular expression to match just part of it.
 
+  <!-- eslint-skip -->
+
   ```js
   'css:media': ['(--phone)', '*'],       // @media ( --phone ) {}
   'css:container': [/^sidebar\s/u, '*'], // @container sidebar (width > 40em) {}
   ```
 
 - In `qualifiers`, use the extra class, attribute, type, or ID.
+
+  <!-- eslint-skip -->
 
   ```js
   qualifiers: [
@@ -1587,6 +1641,8 @@ and [blank lines][blank-lines] for details.
   ```
 
 - To give a comma-separated rule its own place, use a [selector set][selector-sets].
+
+  <!-- eslint-skip -->
 
   ```js
   'pseudo-classes': [
@@ -1603,6 +1659,8 @@ and [blank lines][blank-lines] for details.
 Controls where items go when they match no entry in the configured order.
 
 Suppose we want `display` to come before `z-index`.
+
+<!-- eslint-skip -->
 
 ```js [Configuration]
 {
@@ -1706,6 +1764,8 @@ can order them by name.
 
 ::: code-group
 
+<!-- eslint-skip -->
+
 ```js{7,10} [Configuration]
 {
   categories: {
@@ -1769,6 +1829,8 @@ stylesheet order for their contents. Once you enter a selector, its children fol
 
 ::: code-group
 
+<!-- eslint-skip -->
+
 ```js [Configuration]
 {
   root: {
@@ -1803,6 +1865,8 @@ so you can read them in that same order.
 
 ::: code-group
 
+<!-- eslint-skip -->
+
 ```js [Configuration]
 {
   root: {
@@ -1832,6 +1896,8 @@ so you can read them in that same order.
 A printed page can also match the width query. Putting `@media print` last gives the invoice its print layout.
 
 ::: code-group
+
+<!-- eslint-skip -->
 
 ```js [Configuration]
 {
@@ -1876,6 +1942,8 @@ The default for the option itself is `false`.
 
 ::: code-group
 
+<!-- eslint-skip -->
+
 ```ts{2} [Configuration]
 {
   selectorList: { order: 'inherit' },
@@ -1913,6 +1981,8 @@ share a style, this puts `h1` before `h2` in the selector list.
 
 ::: code-group
 
+<!-- eslint-skip -->
+
 ```ts{2} [Configuration]
 {
   selectorList: { sort: { by: 'name' } },
@@ -1936,6 +2006,8 @@ h1, h2 {
 You can also give the list priorities of its own.
 
 ::: code-group
+
+<!-- eslint-skip -->
 
 ```ts{3,4} [Configuration]
 {
@@ -1990,6 +2062,8 @@ accept either a [preset][sorting-presets] or a [custom sorter][custom-sorting].
 
 ::: code-group
 
+<!-- eslint-skip -->
+
 ```js{9} line-hints [Configuration]
 {
   order: ['declarations', 'css:media'], // Media queries follow declarations.
@@ -2029,6 +2103,8 @@ accept either a [preset][sorting-presets] or a [custom sorter][custom-sorting].
 
 ::: details Sort breakpoint mixins and media queries together
 
+<!-- eslint-skip -->
+
 ```js line-hints
 {
   order: ['declarations', 'group:media-queries'],
@@ -2065,6 +2141,8 @@ accept either a [preset][sorting-presets] or a [custom sorter][custom-sorting].
 Use `name` to alphabetize BEM elements or `dimension` to put smaller breakpoints first.
 
 ::: code-group
+
+<!-- eslint-skip -->
 
 ```js line-hints [Configuration]
 {
@@ -2161,6 +2239,8 @@ Each of these queries is **unresolved**.
 
 With an explicit `units` list, unlisted units are also unresolved unless you give them a place with `'*'`.
 
+<!-- eslint-skip -->
+
 ```js line-hints
 {
   by: 'dimension',
@@ -2184,6 +2264,8 @@ in an order that stays the same on a second pass.
 
 :::: details Keep each BEM element with its hyphenated extensions
 
+
+<!-- eslint-skip -->
 
 ```js line-hints
 {
@@ -2240,6 +2322,8 @@ in an order that stays the same on a second pass.
 
 :::: details Put shorter element names first and break ties alphabetically
 
+<!-- eslint-skip -->
+
 ```js
 {
   categories: {
@@ -2280,6 +2364,8 @@ elements of the current owner and priority, so each block keeps its own elements
 :::: details Sort z-index tokens by their numeric values
 
 In this token file, each `--z-*` property holds a unitless integer.
+
+<!-- eslint-skip -->
 
 ```js
 {
@@ -2372,6 +2458,8 @@ Set it on a rule, at-rule, or property matcher, on a category or named group, or
 
 :::: details Separate print styles from screen styles
 
+<!-- eslint-skip -->
+
 ```js
 {
   order: [
@@ -2414,6 +2502,8 @@ Set it on a rule, at-rule, or property matcher, on a category or named group, or
 ::::
 
 :::: details Add a gap once the palette has at least two tokens
+
+<!-- eslint-skip -->
 
 ```js line-hints
 {
@@ -2461,6 +2551,8 @@ A missing neighbor never matches, even with `maxItems: 0`.
 :::: details Conditional blank line configuration
 
 This configuration has no practical use as written. Its only purpose is to show the available options in code.
+
+<!-- eslint-skip -->
 
 ```js line-hints
 {
@@ -2520,6 +2612,8 @@ This configuration has no practical use as written. Its only purpose is to show 
 
 The second group's `before` wins over the first group's `after`.
 
+<!-- eslint-skip -->
+
 ```js line-hints
 {
   categories: {
@@ -2548,6 +2642,8 @@ The rule looks for the fewest items to move, then the fewest consecutive runs.
 Each warning highlights the first item in a run and names the item it needs to cross.
 
 In this example, all five declarations change position and Stylelint reports just one warning.
+
+<!-- eslint-skip -->
 
 ```js
 {
@@ -2593,6 +2689,8 @@ Expected declarations "color", "opacity" to come after "inset".
 
 Use `label` to name a matcher, group, or category in a warning. By default the rule uses
 the source text. If two items would have the same name, it can add a value or source location.
+
+<!-- eslint-skip -->
 
 ```js{5,9} line-hints
 {
