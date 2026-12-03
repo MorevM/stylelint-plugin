@@ -106,39 +106,59 @@ export default {
 
 ## Typed version of the configuration
 
-Use `createDefineRules` in either configuration file for rule name and option autocompletion.
+The helpers below accept the same BEM rule entries you would write directly in Stylelint's `rules` object.
+They give your editor type information for each rule, so you can see which arguments a callback receives
+and catch misspelled rule names or values of the wrong type before running Stylelint.
+
+### defineRules
+
+Import `defineRules` for rule name and option autocompletion. \
+BEM rules that parse class names can use the default separators or specify their own.
+
+```ts
+import { defineRules } from '@morev/bem-stylelint-plugin';
+
+export default {
+  plugins: ['@morev/bem-stylelint-plugin'],
+  rules: defineRules({
+    // Uses the default Two Dashes convention, as in .card--size_large.
+    '@morev/bem/selector-pattern': true,
+
+    // Uses the explicit modifier separator below, as in .card_size_large.
+    '@morev/bem/no-side-effects': [true, {
+      separators: { modifier: '_' },
+    }],
+  }),
+};
+```
 
 ---
 
 ![Example of IDE's autocomplete](/images/define-rules-2.jpg)
 
----
-
 This makes it faster and clearer to understand which options are available for configuration,
 as well as to quickly jump to the documentation if needed.
 
-In addition, many BEM rules accept a `separators` object, which, obviously, will be the same across all rules.
-With this function, you can avoid duplicating this option in each of those rules.
+---
 
-### Example configuration with comments
+### createDefineRules
 
-```ts
+If your project uses a convention other than Two Dashes, repeating `separators` for each BEM rule can get tedious. \
+Pass `separators` to `createDefineRules` once to share the convention across those rules.
+
+```ts{7-11}
 // 1. Import the factory from the plugin.
 import { createDefineRules } from '@morev/bem-stylelint-plugin';
 import type { Config } from 'stylelint';
 
-// 2. Create a function, optionally providing global options,
-//    so you don't need to duplicate them across BEM rules that require them.
+// 2. Set the naming convention once for all BEM rules below.
 const defineRules = createDefineRules({
   separators: {
     element: '__',
-    modifier: '--',
+    modifier: '_',
     modifierValue: '_',
   },
 });
-
-// 3. Use this function to define rules and get
-//    IDE autocompletion and property hints built-in.
 
 export default {
   plugins: [
