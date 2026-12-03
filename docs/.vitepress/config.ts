@@ -7,6 +7,7 @@ import { lineHints } from './line-hints';
 
 export default defineConfig({
 	srcDir: fileURLToPath(new URL('../..', import.meta.url)),
+	srcExclude: ['temp/**'],
 	title: '@morev/bem-stylelint-plugin',
 	description: 'Stylelint rules for BEM naming, component boundaries and selector order in CSS and SCSS',
 	base: '/bem-stylelint-plugin/',
@@ -53,6 +54,7 @@ export default defineConfig({
 	},
 
 	themeConfig: {
+		search: { provider: 'local' },
 		socialLinks: [
 			{
 				icon: 'github',
