@@ -1,1 +1,1 @@
-export { createDefineRules } from './create-define-rules';
+export { createDefineRules, defineRules } from './create-define-rules';

@@ -26,7 +26,7 @@ const rulesWithSeparators = [
 
 type RuleWithSeparators = (typeof rulesWithSeparators)[number];
 
-const defineRules = <
+const normalizeRules = <
 	const Globals extends PluginGlobals = EmptyInput,
 	const Rules extends DefineRulesInput = EmptyInput,
 >(schema: PluginConfig<Globals, Rules>): DefineRulesResult<Rules, Globals> => {
@@ -87,10 +87,15 @@ const createDefineRules = (<const Globals extends PluginGlobals = EmptyInput>(gl
 	return (<const Rules extends DefineRulesInput = EmptyInput>(
 		rules?: ExactRulesInput<Rules, Globals>,
 	): DefineRulesResult<Rules, Globals> => {
-		return defineRules<Globals, Rules>({ globals, rules });
+		return normalizeRules<Globals, Rules>({ globals, rules });
 	}) as DefineRulesFunction<Globals>;
 }) as CreateDefineRules;
 
-export { createDefineRules };
+/**
+ * Defines type-safe Stylelint rules with optional per-rule BEM separators.
+ */
+const defineRules = createDefineRules();
+
+export { createDefineRules, defineRules };
 
 export type { RuleWithSeparators };
