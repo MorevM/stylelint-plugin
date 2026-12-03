@@ -1,4 +1,4 @@
-<img src="./.github/images/banner.svg" alt="Promotional image of @morev/bem-stylelint-plugin package" width="830" height="465" />
+[<img src="./.github/images/banner.svg" alt="@morev/bem-stylelint-plugin documentation" width="830" height="465" />][documentation]
 
 [![License: MIT](https://img.shields.io/github/license/morevm/bem-stylelint-plugin?color=%2340bb12)](https://opensource.org/licenses/MIT)
 ![Stability](https://img.shields.io/github/actions/workflow/status/morevm/bem-stylelint-plugin/build.yaml?branch=master&color=%2340bb12)
@@ -18,11 +18,13 @@ Stylelint rules for BEM component styles in CSS and SCSS.
 - Group selectors by BEM entity and customize the order of declarations, states and queries.
 - Check Sass selector variables and flag unused variables.
 
-**[Quick Start](https://morevm.github.io/bem-stylelint-plugin/guide/quick-start)** · Lint a card and fix the first two errors.
+For more details on installation, API and more, go to the **[documentation website][documentation]**.
+
+---
 
 ## Common BEM mistakes in a single stylesheet
 
-This example shows what all 13 rules catch in a single component.
+This example shows what [all 13 rules](#configuration) catch in a single component.
 
 ```scss
 // 📄 components/tile/tile.scss
@@ -153,9 +155,11 @@ This example shows what all 13 rules catch in a single component.
 
 </details>
 
-## Start with two rules
+## Configuration
 
-To check component boundaries and spacing in CSS, create `stylelint.config.mjs` in the project root.
+Use Stylelint's `overrides` to apply BEM rules to files that each define one block.
+
+**`stylelint.config.mjs`**
 
 ```js
 export default {
@@ -163,16 +167,45 @@ export default {
   rules: {},
   overrides: [
     {
-      files: ['components/**/*.css'],
+      files: ['components/**/*.{css,scss}'],
       rules: {
+        '@morev/bem/match-file-name': true,
         '@morev/bem/no-block-properties': true,
+        '@morev/bem/no-detached-entities': true,
+        '@morev/bem/no-grouped-entities': true,
+        '@morev/bem/no-misplaced-relational-styles': true,
+        '@morev/bem/no-selectors-in-at-rules': true,
         '@morev/bem/no-side-effects': true,
+        '@morev/bem/order': true,
+        '@morev/bem/selector-pattern': true,
+      },
+    },
+    {
+      files: ['components/**/*.scss'],
+      customSyntax: 'postcss-scss',
+      rules: {
+        '@morev/bem/block-variable': true,
+        '@morev/bem/no-chained-entities': true,
+        '@morev/bem/no-unused-variables': true,
+        '@morev/bem/selector-variable-pattern': true,
       },
     },
   ],
 };
 ```
 
-Requires Stylelint 16.7.0+ and a compatible Node.js version.
-[Installation and compatibility](https://morevm.github.io/bem-stylelint-plugin/guide/installation) ·
+[Usage](https://morevm.github.io/bem-stylelint-plugin/guide/usage) ·
 [Rule options](https://morevm.github.io/bem-stylelint-plugin/rules/)
+
+## Contributing
+
+If a rule flags valid code or misses a mistake, I'd love to hear about it. I'd also like to know
+when you have a BEM convention you can't express with the plugin. A small CSS or SCSS example
+and a note about what you expected are especially helpful.
+
+[Open an issue](https://github.com/MorevM/bem-stylelint-plugin/issues/new/choose) ·
+[Contribution guidelines](https://github.com/MorevM/bem-stylelint-plugin/blob/master/.github/CONTRIBUTING.md)
+
+**[Documentation website][documentation]**
+
+[documentation]: https://morevm.github.io/bem-stylelint-plugin/
