@@ -51,7 +51,7 @@ export default {
         element: /^[a-z][0-9a-z]*(?:-[0-9a-z]+)*$/,
         modifierName: 'KEBAB_CASE',
         modifierValue: 'KEBAB_CASE_NUMERIC',
-      }
+      },
       ignoreBlocks: ['swiper-*', 'u-*'],
       separators: {
         element: '__',
@@ -123,7 +123,6 @@ type BemPatternOptions = {
   /**
    * Object that defines BEM separators used to distinguish blocks, elements, modifiers, and modifier values. \
    * This allows the rule to work correctly with non-standard BEM naming conventions.
-   */
    */
   separators?: {
     /**
@@ -240,7 +239,7 @@ export default {
         element: 'KEBAB_CASE_NUMERIC', // [!code focus]
         modifierName: 'is-*', // [!code focus]
       },
-    },
+    }],
   },
 }
 ```
@@ -317,9 +316,9 @@ export default {
   rules: {
     '@morev/bem/selector-pattern': [true, {
       patterns: {
-        blockPattern: /^component-[a-z-]+/, // [!code focus]
+        block: /^component-[a-z-]+/, // [!code focus]
       },
-    },
+    }],
   },
 }
 ```
@@ -369,7 +368,7 @@ export default {
       patterns: {
         modifierName: ['is-*', /.*foo.*/], // [!code focus]
       }
-    },
+    }],
   },
 }
 ```
@@ -468,7 +467,7 @@ export default {
         modifier: '--',
         modifierValue: '_',
       },
-    },
+    }],
   },
 }
 ```
@@ -501,7 +500,7 @@ export default {
         modifier: '_',
         modifierValue: '_',
       },
-    },
+    }],
   },
 }
 ```
@@ -534,7 +533,7 @@ export default {
         modifier: '_',
         modifierValue: '_',
       },
-    },
+    }],
   },
 }
 ```
@@ -576,7 +575,7 @@ export default {
   rules: {
     '@morev/bem/selector-pattern': [true, {
       ignoreBlocks: ['legacy-component'] // [!code focus]
-    },
+    }],
   },
 }
 ```
@@ -600,7 +599,7 @@ export default {
   rules: {
     '@morev/bem/selector-pattern': [true, {
       ignoreBlocks: ['swiper-*'] // [!code focus]
-    },
+    }],
   },
 }
 ```
@@ -622,7 +621,7 @@ export default {
   rules: {
     '@morev/bem/selector-pattern': [true, {
       ignoreBlocks: [/.*foo.*/] // [!code focus]
-    },
+    }],
   },
 }
 ```

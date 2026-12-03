@@ -236,6 +236,8 @@ Use `[]` to allow any placement, or leave a key out to keep its defaults.
 
 The simplest form lists the allowed parents:
 
+<!-- eslint-skip -->
+
 ```js
 nesting: {
   elementModifier: ['block', 'element'],
@@ -278,6 +280,8 @@ When several parents are listed, any of them is allowed; their order does not ma
 #### Conditions
 
 You may want to require a wrapper only when it already exists or groups several related entities:
+
+<!-- eslint-skip -->
 
 ```js
 nesting: {
@@ -332,6 +336,8 @@ If `.card__title--theme` is already declared, even a single value must be nested
 
 You can also combine conditions with unconditional alternatives:
 
+<!-- eslint-skip -->
+
 ```js
 nesting: {
   elementModifier: [
@@ -375,6 +381,8 @@ If you omit those alternatives, an entity can be placed anywhere when no conditi
 Require each entity inside its immediate BEM parent: block → element → modifier name → value.
 Block modifiers belong directly inside their block.
 Every required parent must be declared, even if it has no styles of its own.
+
+<!-- eslint-skip -->
 
 ```js
 nesting: {
@@ -421,6 +429,8 @@ nesting: {
 Allow both forms, so authors can group values when it makes the styles easier to read.
 An existing group does not require moving other values inside it.
 
+<!-- eslint-skip -->
+
 ```js
 nesting: {
   blockModifierValue: ['block', 'blockModifier'],
@@ -459,6 +469,8 @@ nesting: {
 Keep an element's modifiers with its base styles when the element is declared.
 If it is absent, allow modifiers directly inside the block without requiring an empty element wrapper.
 This recipe changes `elementModifier`; modifier values keep their default nesting requirements.
+
+<!-- eslint-skip -->
 
 ```js
 nesting: {
@@ -502,6 +514,8 @@ Once the element is declared, it becomes the required parent for its modifiers:
 
 Allow a declaration to stand on its own until a parent is declared or several related entities need grouping.
 The first matching parent in each list is required; if none matches, there is no structural nesting requirement.
+
+<!-- eslint-skip -->
 
 ```js
 nesting: {
@@ -573,6 +587,8 @@ This applies the rule's **native CSS behavior** to SCSS.
 Setting all five categories to `[]` allows elements and modifiers anywhere.
 States, pseudo-elements, attributes, and other local extensions still belong inside their complete entity.
 
+<!-- eslint-skip -->
+
 ```js
 nesting: {
   element: [],
@@ -612,6 +628,8 @@ The map does not change native CSS behavior.
 
 Skip selected BEM entities when checking nesting.
 Use their full class selectors, including the leading dot:
+
+<!-- eslint-skip -->
 
 ```js
 ignore: ['.card__legacy'],

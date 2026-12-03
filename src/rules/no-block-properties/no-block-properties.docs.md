@@ -89,7 +89,7 @@ export default {
         element: '__',
         modifier: '--',
         modifierValue: '_',
-      }
+      },
       messages: {
         unexpected: (property, selector, context, presetName) =>
           `Custom message: "${property}" is forbidden in ${context} "${selector}"`,
@@ -452,6 +452,8 @@ This is useful for introducing project-specific restrictions without modifying o
 
 #### Example
 
+<!-- eslint-skip -->
+
 ```js
 {
   '@morev/bem/no-block-properties': [true, {
@@ -495,6 +497,8 @@ This gives you fine-grained control over exceptions to global restrictions.
 **If a property is listed in `allowProperties`, it will not be restricted**, regardless of presets or other options.
 
 #### Example
+
+<!-- eslint-skip -->
 
 ```js
 {
@@ -584,6 +588,8 @@ are often difficult to enforce consistently across all entity types in real-worl
 
 ##### 1. Extend global configuration with entity-specific adjustments
 
+<!-- eslint-skip -->
+
 ```js
 {
   '@morev/bem/no-block-properties': [true, {
@@ -607,6 +613,8 @@ In this example:
 ---
 
 ##### 2. Define restrictions only through `perEntity`
+
+<!-- eslint-skip -->
 
 ```js
 {

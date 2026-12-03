@@ -213,7 +213,6 @@ export default {
       messages: {
         unused: (name) =>
           `⛔ Unused variable "${name}" found.`,
-        },
       },
     }],
   },

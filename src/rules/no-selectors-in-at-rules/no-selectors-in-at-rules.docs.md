@@ -133,7 +133,7 @@ The rule has a second optional argument in the form of object.
 export default {
   plugins: ['@morev/bem-stylelint-plugin'],
   rules: {
-    '@morev/best-practices/no-selectors-in-at-rules': true,
+    '@morev/bem/no-selectors-in-at-rules': true,
   }
 }
 ```
@@ -144,7 +144,7 @@ export default {
 export default {
   plugins: ['@morev/bem-stylelint-plugin'],
   rules: {
-    '@morev/best-practices/no-selectors-in-at-rules': [true, {
+    '@morev/bem/no-selectors-in-at-rules': [true, {
       ignore: {
         media: ['print'],
         layer: '*',
@@ -243,7 +243,7 @@ All variations produce the same result - this example demonstrates the flexibili
 
 ```json{4,12,20}
 {
-  "@morev/best-practices/no-selectors-in-at-rules": [true, {
+  "@morev/bem/no-selectors-in-at-rules": [true, {
     "ignore": {
       "layer": "*" // String wildcard
     }
@@ -251,7 +251,7 @@ All variations produce the same result - this example demonstrates the flexibili
 }
 
 {
-  "@morev/best-practices/no-selectors-in-at-rules": [true, {
+  "@morev/bem/no-selectors-in-at-rules": [true, {
     "ignore": {
       "layer": "/.*/" // String representing RegExp
     }
@@ -259,7 +259,7 @@ All variations produce the same result - this example demonstrates the flexibili
 }
 
 {
-  "@morev/best-practices/no-selectors-in-at-rules": [true, {
+  "@morev/bem/no-selectors-in-at-rules": [true, {
     "ignore": {
       "layer": /.*/ // RegExp itself (only for `js` configuration)
     }
@@ -271,7 +271,7 @@ All variations produce the same result - this example demonstrates the flexibili
 
 ```json{4}
 {
-  "@morev/best-practices/no-selectors-in-at-rules": [true, {
+  "@morev/bem/no-selectors-in-at-rules": [true, {
     "ignore": {
       "media": ["print"]
     }
@@ -291,11 +291,10 @@ Message function receives the detected rule and at-rule names as an arguments.
 export default {
   plugins: ['@morev/bem-stylelint-plugin'],
   rules: {
-    '@morev/best-practices/no-selectors-in-at-rules': [true, {
+    '@morev/bem/no-selectors-in-at-rules': [true, {
       messages: {
         unexpected: (ruleName, atRuleName) =>
           `⛔ Unexpected "${ruleName}" within "${atRuleName}".`,
-        },
       },
     }],
   },
