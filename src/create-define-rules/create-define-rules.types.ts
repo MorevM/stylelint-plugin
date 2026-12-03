@@ -1,4 +1,4 @@
-import type { ReadonlyDeep, Simplify } from 'type-fest';
+import type { KeysOfUnion, ReadonlyDeep, Simplify } from 'type-fest';
 import type { PluginGlobals, RulesSchema } from '#modules/meta';
 import type { RuleWithSeparators } from './create-define-rules';
 
@@ -8,19 +8,43 @@ import type { RuleWithSeparators } from './create-define-rules';
 type EmptyInput = Record<never, never>;
 
 /**
- * Converts tuple-based rule settings to their readonly input form while keeping
- * secondary options deeply readonly for object literal inference.
+ * Reads separators from each possible configuration, including configurations that omit the option.
  */
-type ReadonlyRuleSetting<Rule> =
-	Rule extends readonly [infer Primary, infer Secondary] ? readonly [Primary, ReadonlyDeep<Secondary>]
+type ConfiguredSeparators<Options> = Options extends unknown
+	? 'separators' extends keyof Options ? Options['separators'] : undefined
+	: never;
+
+/**
+ * Rules whose naming convention can be supplied by this factory.
+ */
+type RulesWithGlobalSeparators<Globals> =
+	ConfiguredSeparators<Globals> extends undefined ? never : RuleWithSeparators;
+
+/**
+ * Preserves named rule options alongside Stylelint's open string index signature.
+ */
+type OmitRuleOptions<Options, Hidden extends PropertyKey> = {
+	[Key in keyof Options as Exclude<Key, Hidden>]: Options[Key];
+};
+
+/**
+ * Preserves readonly rule options and hides factory-owned options from editor completions.
+ */
+type ReadonlyRuleSetting<Rule, HiddenOption extends PropertyKey> =
+	Rule extends readonly [infer Primary, infer Secondary] ? readonly [
+		Primary, ReadonlyDeep<OmitRuleOptions<Secondary, HiddenOption>>,
+	]
 		: Rule extends readonly [infer Primary] ? readonly [Primary]
 			: Rule;
 
 /**
  * Type accepted by `defineRules`, keyed by all rule names known to the plugin.
  */
-type DefineRulesInput = {
-	readonly [RuleName in keyof RulesSchema]?: ReadonlyRuleSetting<RulesSchema[RuleName]>;
+type DefineRulesInput<Globals extends PluginGlobals = EmptyInput> = {
+	readonly [RuleName in keyof RulesSchema]?: ReadonlyRuleSetting<
+		RulesSchema[RuleName],
+		RuleName extends RulesWithGlobalSeparators<Globals> ? 'separators' : never
+	>;
 };
 
 /**
@@ -30,12 +54,19 @@ type ExactPluginGlobals<Globals extends PluginGlobals> =
 	Globals & PluginGlobals & Record<Exclude<keyof Globals, keyof PluginGlobals>, never>;
 
 /**
- * Rule map input that preserves the exact keys inferred from the user object
- * while rejecting keys that are not present in `RulesSchema`.
+ * Includes secondary option keys from every possible tuple in the supplied rule setting.
  */
-type ExactRulesInput<Rules extends object> =
-	DefineRulesInput & Rules & {
-		readonly [RuleName in keyof Rules]: RuleName extends keyof RulesSchema ? DefineRulesInput[RuleName] : never;
+type SecondaryOptionKeys<Rule> = Rule extends readonly [unknown, infer Secondary] ? KeysOfUnion<Secondary> : never;
+
+/**
+ * Rejects unknown rules and local separators supplied alongside a factory convention.
+ * Checking inferred keys also catches conflicts in options passed through variables.
+ */
+type ExactRulesInput<Rules extends object, Globals extends PluginGlobals> =
+	DefineRulesInput<Globals> & Rules & {
+		readonly [RuleName in keyof Rules]: RuleName extends RulesWithGlobalSeparators<Globals>
+			? 'separators' extends SecondaryOptionKeys<Rules[RuleName]> ? readonly [unknown, { separators: never }] : unknown
+			: RuleName extends keyof RulesSchema ? unknown : never;
 	};
 
 /**
@@ -54,23 +85,18 @@ type PluginConfig<Globals extends PluginGlobals, Rules extends DefineRulesInput>
 };
 
 /**
- * Separators inferred from the globals passed to `createDefineRules`.
- */
-type GlobalSeparators<Globals extends PluginGlobals> =
-	'separators' extends keyof Globals ? Globals['separators'] : undefined;
-
-/**
- * Secondary options after runtime normalization.
- *
- * Rules that consume BEM separators receive separators from plugin globals;
- * all other rules keep their inferred secondary options.
+ * Separator-aware rules retain their local convention unless the factory supplies one.
  */
 type NormalizedRuleOptions<
 	RuleName,
 	Secondary,
 	Globals extends PluginGlobals,
 > = RuleName extends RuleWithSeparators
-	? Simplify<Omit<Secondary, 'separators'> & { readonly separators: GlobalSeparators<Globals> }>
+	? Simplify<OmitRuleOptions<Secondary, 'separators'> & {
+		readonly separators: RuleName extends RulesWithGlobalSeparators<Globals>
+			? ConfiguredSeparators<Globals>
+			: ConfiguredSeparators<Secondary>;
+	}>
 	: Secondary;
 
 /**
@@ -110,7 +136,9 @@ type DefineRulesFunction<Globals extends PluginGlobals> =
 	 *
 	 * @returns         A normalized rules object ready for Stylelint configuration.
 	 */
-	<const Rules extends object = EmptyInput>(rules?: ExactRulesInput<Rules>) => DefineRulesResult<Rules, Globals>;
+	<const Rules extends object = EmptyInput>(
+		rules?: ExactRulesInput<Rules, Globals>,
+	) => DefineRulesResult<Rules, Globals>;
 
 /**
  * Public factory signature for `createDefineRules`.

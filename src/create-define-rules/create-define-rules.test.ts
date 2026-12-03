@@ -11,10 +11,10 @@ import type { SelectorVariablePatternContext } from '#rules/selector-variable-pa
 
 const autocompleteTestTimeoutMs = 10_000;
 
-const createSideEffectsSource = (options: string) => `
+const createSideEffectsSource = (options: string, globals = '') => `
 	import { createDefineRules } from './src/create-define-rules';
 
-	const defineRules = createDefineRules();
+	const defineRules = createDefineRules(${globals});
 	defineRules({ '@morev/bem/no-side-effects': [true, { ${options} }] });
 `;
 
@@ -165,6 +165,19 @@ describe(createDefineRules, () => {
 		]>();
 	});
 
+	it('Preserves local separators when the factory supplies none', () => {
+		const defineRules = createDefineRules();
+		const rules = defineRules({
+			'@morev/bem/no-side-effects': [true, { separators: { modifier: '_' } }],
+		});
+
+		const { separators } = rules['@morev/bem/no-side-effects'][1];
+
+		expect(separators).toStrictEqual({ modifier: '_' });
+
+		expectTypeOf(separators).toEqualTypeOf<{ readonly modifier: '_' }>();
+	});
+
 	it('Preserves contextual typing for callback options', () => {
 		const defineRules = createDefineRules();
 
@@ -262,6 +275,16 @@ describe(createDefineRules, () => {
 	});
 
 	describe('Diagnostics', () => {
+		it('Rejects local separators when the factory supplies a convention', () => {
+			const defineRules = createDefineRules({ separators: {} });
+			const options = { separators: { modifier: '_' } };
+
+			expect(() => defineRules({
+				// @ts-expect-error The factory already defines the separators for this rule.
+				'@morev/bem/no-side-effects': [true, options],
+			})).toThrow('Remove "separators" from "@morev/bem/no-side-effects"');
+		});
+
 		it('Rejects unknown rule names', () => {
 			const defineRules = createDefineRules({});
 
@@ -335,6 +358,14 @@ describe(createDefineRules, () => {
 			const completions = getTypeScriptCompletionNames(createSideEffectsSource(typeScriptCompletionMarker));
 
 			expect(completions).toStrictEqual(expect.arrayContaining(['ignore', 'separators', 'messages']));
+		}, autocompleteTestTimeoutMs);
+
+		it('Hides local separators when the factory supplies a convention', () => {
+			const source = createSideEffectsSource(typeScriptCompletionMarker, "{ separators: { modifier: '_' } }");
+			const completions = getTypeScriptCompletionNames(source);
+
+			expect(completions).toStrictEqual(expect.arrayContaining(['ignore', 'messages']));
+			expect(completions).not.toContain('separators');
 		}, autocompleteTestTimeoutMs);
 
 		it('Suggests schema-derived separator options', () => {

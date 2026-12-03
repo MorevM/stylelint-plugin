@@ -1,4 +1,4 @@
-import { toArray, tsObject } from '@morev/utils';
+import { isUndefined, toArray, tsObject } from '@morev/utils';
 import type { PluginGlobals, RulesSchema } from '#modules/meta';
 import type {
 	CreateDefineRules,
@@ -30,19 +30,23 @@ const defineRules = <
 	const Globals extends PluginGlobals = EmptyInput,
 	const Rules extends DefineRulesInput = EmptyInput,
 >(schema: PluginConfig<Globals, Rules>): DefineRulesResult<Rules, Globals> => {
-	return tsObject.fromEntries(
-		tsObject.entries(schema.rules ?? {}).map(([key, value_]) => {
-			const value = toArray(value_);
-			const primary = value[0];
-			const secondary = value[1] as Record<string, unknown> | undefined;
+	const rules: DefineRulesInput = schema.rules ?? {};
 
+	return tsObject.fromEntries(
+		tsObject.entries(rules).map(([ruleName, setting]) => {
+			const [primary, secondary] = toArray(setting) as [unknown, Record<string, unknown>?];
 			const options = { ...secondary };
 
-			if (rulesWithSeparators.includes(key)) {
-				options.separators = schema.globals?.separators;
+			if (rulesWithSeparators.includes(ruleName)) {
+				const globalSeparators = schema.globals?.separators;
+				if (!isUndefined(globalSeparators) && 'separators' in options) {
+					throw new TypeError(`Remove "separators" from "${ruleName}". It is already set in createDefineRules().`);
+				}
+
+				options.separators = globalSeparators ?? options.separators;
 			}
 
-			return [key, [primary, options]];
+			return [ruleName, [primary, options]];
 		}),
 	) as DefineRulesResult<Rules, Globals>;
 };
@@ -81,7 +85,7 @@ const createDefineRules = (<const Globals extends PluginGlobals = EmptyInput>(gl
 	 * @returns         A normalized rules object ready for Stylelint configuration.
 	 */
 	return (<const Rules extends DefineRulesInput = EmptyInput>(
-		rules?: ExactRulesInput<Rules>,
+		rules?: ExactRulesInput<Rules, Globals>,
 	): DefineRulesResult<Rules, Globals> => {
 		return defineRules<Globals, Rules>({ globals, rules });
 	}) as DefineRulesFunction<Globals>;
