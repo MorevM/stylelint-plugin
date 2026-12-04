@@ -1,5 +1,22 @@
 # Changelog
 
+## [1.1.0](https://github.com/MorevM/bem-stylelint-plugin/compare/v1.0.0...v1.1.0) (2026-12-04)
+
+### Features
+
+* Export `defineRules` and support per-rule separators ([#138](https://github.com/MorevM/bem-stylelint-plugin/issues/138)) ([59267bd](https://github.com/MorevM/bem-stylelint-plugin/commit/59267bd00eb4fb74c29657a94ea4d3fd07105a17))
+
+### Bug fixes
+
+* **bem:** Match ordinary property names case-insensitively in `no-block-properties` ([#143](https://github.com/MorevM/bem-stylelint-plugin/issues/143)) ([3424ce5](https://github.com/MorevM/bem-stylelint-plugin/commit/3424ce5e75bee8b8ba2053e1c35e96286dfb28ec))
+* Require Stylelint 16.7.0 and verify packed plugin compatibility ([#137](https://github.com/MorevM/bem-stylelint-plugin/issues/137)) ([1703359](https://github.com/MorevM/bem-stylelint-plugin/commit/170335903966445f987af391ab2f4d30fa12c9ea))
+
+### Documentation
+
+* Fix copyable BEM rule examples and mark partial snippets ([#139](https://github.com/MorevM/bem-stylelint-plugin/issues/139)) ([167cad7](https://github.com/MorevM/bem-stylelint-plugin/commit/167cad7b106fc737afe782a09ed97e04a6c929ea))
+* Group rules by category and show syntax and autofix support ([#142](https://github.com/MorevM/bem-stylelint-plugin/issues/142)) ([6625483](https://github.com/MorevM/bem-stylelint-plugin/commit/6625483caf46734fca66b9345c1b6f12ac1f8e02))
+* Show BEM component checks and enable documentation search ([#140](https://github.com/MorevM/bem-stylelint-plugin/issues/140)) ([911f654](https://github.com/MorevM/bem-stylelint-plugin/commit/911f654cc7f610a815ecaad707371231d87e9fa4)), closes [#134](https://github.com/MorevM/bem-stylelint-plugin/issues/134)
+
 ## [1.0.0](https://github.com/MorevM/bem-stylelint-plugin/compare/v0.7.0...v1.0.0) (2026-11-29)
 
 ### New rules
