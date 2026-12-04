@@ -92,6 +92,21 @@ testRule({
 	],
 	reject: [
 		{
+			description: 'Reports each case variant with its authored spelling and built-in preset',
+			code: `
+				.card {
+					margin: 16px;
+					MARGIN: 16px;
+					MaRgIn: 16px;
+				}
+			`,
+			warnings: [
+				{ message: messages.unexpected('margin', '.card', 'block', 'EXTERNAL_GEOMETRY'), line: 2, column: 2 },
+				{ message: messages.unexpected('MARGIN', '.card', 'block', 'EXTERNAL_GEOMETRY'), line: 3, column: 2 },
+				{ message: messages.unexpected('MaRgIn', '.card', 'block', 'EXTERNAL_GEOMETRY'), line: 4, column: 2 },
+			],
+		},
+		{
 			description: 'Block has a disallowed property',
 			code: `
 				.the-component { margin-block-start: 16px; }
@@ -350,7 +365,7 @@ testRule({
 	config: [true, {
 		presets: ['FOO', 'EXTERNAL_GEOMETRY'],
 		customPresets: {
-			FOO: ['color'],
+			FOO: ['COLOR'],
 		},
 		disallowProperties: ['width'],
 		messages: {
@@ -359,6 +374,13 @@ testRule({
 		},
 	}],
 	reject: [
+		{
+			description: 'Passes the original property name and the matching custom preset to the callback',
+			code: '.card { Color: red; }',
+			warnings: [
+				{ message: 'Color:.card:block:FOO (@morev/bem/no-block-properties)', line: 1, column: 9 },
+			],
+		},
 		{
 			description: 'Reports with user-defined message',
 			code: `
@@ -376,6 +398,25 @@ testRule({
 					line: 2, column: 28,
 					endLine: 2, endColumn: 33,
 				},
+			],
+		},
+	],
+});
+
+testRule({
+	description: 'Custom property names',
+	config: [true, { disallowProperties: ['--Gap'] }],
+	reject: [
+		{
+			description: 'Restricts only the exact spelling of the custom property',
+			code: `
+				.card {
+					--gap: 0;
+					--Gap: 0;
+				}
+			`,
+			warnings: [
+				{ message: messages.unexpected('--Gap', '.card', 'block', undefined), line: 3, column: 2 },
 			],
 		},
 	],
