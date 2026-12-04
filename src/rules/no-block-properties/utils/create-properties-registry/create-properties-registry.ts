@@ -1,4 +1,5 @@
-import { isEmpty, tsObject } from '@morev/utils';
+import { tsObject } from '@morev/utils';
+import { toAsciiLowerCase } from '#modules/shared';
 import type { SecondaryOption } from '../../no-block-properties.types';
 
 type PresetsMap = Record<string, Set<string>>;
@@ -33,6 +34,11 @@ const BUILTIN_PRESETS = {
 	]),
 };
 
+export const getPropertyKey = (property: string): string => {
+	if (property.startsWith('--') || property.startsWith('$') || property.includes('#{')) return property;
+	return toAsciiLowerCase(property);
+};
+
 export const createPropertiesRegistry = (
 	secondary: SecondaryOption,
 ) => {
@@ -41,7 +47,7 @@ export const createPropertiesRegistry = (
 	// Merge custom user presets into `allPresets`
 	if (secondary.customPresets) {
 		for (const [presetName, properties] of tsObject.entries(secondary.customPresets)) {
-			allPresets[presetName] = new Set(properties);
+			allPresets[presetName] = new Set(properties.map((property) => getPropertyKey(property)));
 		}
 	}
 
@@ -53,41 +59,28 @@ export const createPropertiesRegistry = (
 		}
 	}
 
-	// Global disallowed properties based on selected presets and options
-	// TODO[engine:node@>=22]: Use `Set.union` and `Set.difference`
-	const globalDisallowed = new Set<string>([
-		...secondary.disallowProperties ?? [],
-		...(secondary.presets ?? []).flatMap((presetName) => [...(allPresets[presetName] ?? [])]),
-	]);
-
-	// Explicitly allowed properties are removed
-	if (!isEmpty(secondary.allowProperties)) {
-		for (const allowed of secondary.allowProperties) {
-			globalDisallowed.delete(allowed);
-		}
-	}
-
-	const buildDisallowedSet = (entityConfig?: PerEntityItem) => {
+	const buildDisallowedSet = (options?: PerEntityItem, inherited: Iterable<string> = []) => {
 		// TODO[engine:node@>=22]: Use `Set.union` and `Set.difference`
 		const disallowedSet = new Set<string>([
-			...(entityConfig?.disallowProperties ?? []),
-			...(entityConfig?.presets ?? []).flatMap(
+			...(options?.disallowProperties ?? []).map((property) => getPropertyKey(property)),
+			...(options?.presets ?? []).flatMap(
 				(presetName) => [...(allPresets[presetName] ?? [])],
 			),
-			...globalDisallowed,
+			...inherited,
 		]);
 
-		for (const allowed of entityConfig?.allowProperties ?? []) {
-			disallowedSet.delete(allowed);
+		for (const allowed of options?.allowProperties ?? []) {
+			disallowedSet.delete(getPropertyKey(allowed));
 		}
 
 		return disallowedSet;
 	};
 
+	const globalDisallowed = buildDisallowedSet(secondary);
 	return {
 		disallowedProperties: {
-			block: buildDisallowedSet(secondary.perEntity?.block),
-			modifier: buildDisallowedSet(secondary.perEntity?.modifier),
+			block: buildDisallowedSet(secondary.perEntity?.block, globalDisallowed),
+			modifier: buildDisallowedSet(secondary.perEntity?.modifier, globalDisallowed),
 		},
 		propertyToPresetMap,
 	};

@@ -6,7 +6,7 @@ import { isSassDefinition } from '#modules/sass';
 import { parseSelectors, resolveNestedSelector } from '#modules/selectors';
 import { toRegExp } from '#modules/shared';
 import { schema } from './no-block-properties.schema';
-import { createPropertiesRegistry } from './utils';
+import { createPropertiesRegistry, getPropertyKey } from './utils';
 
 export default createRule({
 	name: 'no-block-properties',
@@ -82,25 +82,16 @@ export default createRule({
 
 				if (isEmpty(entitiesToReport)) return;
 
+				const declarations = getRuleDeclarations(rule, { mode: 'directWithPureAtRules', shape: 'withPath' });
 				entitiesToReport.forEach((bemEntity) => {
 					const context = bemEntity.modifierName ? 'modifier' : 'block';
 
-					const declarationsToReport = getRuleDeclarations(rule, {
-						mode: 'directWithPureAtRules',
-						shape: 'withPath',
-					})
-						.filter(({ declaration }) => {
-							return disallowedProperties[context].has(declaration.prop);
-						})
-						.filter(({ atRulePath }) => {
-							return !atRulePath.some((atRule) => {
-								return atRule.name === 'page' || isSassDefinition(atRule);
-							});
-						})
-						.map(({ declaration }) => declaration);
+					for (const { declaration, atRulePath } of declarations) {
+						const propertyKey = getPropertyKey(declaration.prop);
+						if (!disallowedProperties[context].has(propertyKey)) continue;
+						if (atRulePath.some((atRule) => atRule.name === 'page' || isSassDefinition(atRule))) continue;
 
-					declarationsToReport.forEach((declaration) => {
-						const presetName = propertyToPresetMap.get(declaration.prop);
+						const presetName = propertyToPresetMap.get(propertyKey);
 						report({
 							message: messages.unexpected(
 								declaration.prop,
@@ -118,7 +109,7 @@ export default createRule({
 							node: declaration,
 							word: declaration.prop,
 						});
-					});
+					}
 				});
 			});
 		}

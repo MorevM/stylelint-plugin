@@ -1,4 +1,5 @@
 import { isEmpty } from '@morev/utils';
+import { toAsciiLowerCase } from '#modules/shared';
 import type { AtRule, ChildNode, Container, Document, Node } from 'postcss';
 
 /**
@@ -13,8 +14,6 @@ type Options = {
 	 */
 	ignoreCase?: boolean;
 };
-
-const toAsciiLowerCase = (value: string) => value.replaceAll(/[A-Z]/gu, (letter) => letter.toLowerCase());
 
 /**
  * Checks whether a given PostCSS node is an `AtRule`,

@@ -48,19 +48,20 @@ describe(createPropertiesRegistry, () => {
 	it('Removes globally allowed properties from disallowed set', () => {
 		const registry = createPropertiesRegistry({
 			presets: ['EXTERNAL_GEOMETRY'],
-			allowProperties: ['margin'],
+			allowProperties: ['MARGIN'],
 		});
 
 		expect(registry.disallowedProperties.block.has('margin')).toBe(false);
 	});
 
-	it('Appends globally disallowed properties to disallowed set', () => {
+	it('Matches globally disallowed properties using ASCII case folding', () => {
 		const registry = createPropertiesRegistry({
 			presets: ['EXTERNAL_GEOMETRY'],
-			disallowProperties: ['color'],
+			disallowProperties: ['COLOR', 'bloc\u{212A}-size'],
 		});
 
 		expect(registry.disallowedProperties.block.has('color')).toBe(true);
+		expect(registry.disallowedProperties.block.has('block-size')).toBe(false);
 	});
 
 	it('Applies `perEntity` disallow and allow properties correctly', () => {
@@ -68,8 +69,8 @@ describe(createPropertiesRegistry, () => {
 			presets: ['EXTERNAL_GEOMETRY'],
 			perEntity: {
 				block: {
-					disallowProperties: ['foo', 'bar'],
-					allowProperties: ['foo'],
+					disallowProperties: ['foo', 'BAR'],
+					allowProperties: ['FOO'],
 				},
 			},
 		});
