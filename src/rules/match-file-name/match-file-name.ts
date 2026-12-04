@@ -7,6 +7,9 @@ import { schema } from './match-file-name.schema';
 export default createRule({
 	name: 'match-file-name',
 	meta: {
+		category: 'Naming',
+		categoryOrder: 2,
+		isScssOnly: false,
 		description: 'Requires the file name to begin with the name of the BEM block it represents.',
 		deprecated: false,
 		fixable: false,

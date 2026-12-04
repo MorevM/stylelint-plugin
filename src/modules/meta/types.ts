@@ -1,5 +1,6 @@
 import type { Severity } from 'stylelint';
 import type { Separators } from '#modules/shared';
+import type { RULE_CATEGORIES } from './rule-categories';
 
 /**
  * Types supported by every rule to ensure compatibility with Stylelint.
@@ -121,6 +122,21 @@ export type RuleMeta = {
 	 * @example 'Disallows selectors that apply styles outside the scope of the current BEM block.'
 	 */
 	description: string;
+
+	/**
+	 * Group under which the rule appears in the documentation.
+	 */
+	category: typeof RULE_CATEGORIES[number];
+
+	/**
+	 * Display position within the category.
+	 */
+	categoryOrder: number;
+
+	/**
+	 * Whether the rule applies exclusively to SCSS.
+	 */
+	isScssOnly: boolean;
 
 	/**
 	 * Indicates whether the rule supports auto-fixes.

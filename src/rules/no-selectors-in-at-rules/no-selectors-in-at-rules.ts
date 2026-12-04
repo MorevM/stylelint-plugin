@@ -8,6 +8,9 @@ import { schema } from './no-selectors-in-at-rules.schema';
 export default createRule({
 	name: 'no-selectors-in-at-rules',
 	meta: {
+		category: 'General CSS / SCSS',
+		categoryOrder: 3,
+		isScssOnly: false,
 		description: 'Disallows placing rules (selectors) inside at-rules.',
 		deprecated: false,
 		fixable: false,

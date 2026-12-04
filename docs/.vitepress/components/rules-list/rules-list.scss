@@ -1,9 +1,96 @@
 .rules-list {
 	$b: #{&};
 
-	&__column {
-		&--name {
-			white-space: nowrap;
+	&__legend {
+		color: var(--vp-c-text-2);
+	}
+
+	&__description {
+		display: block flow;
+		margin-block-start: 3px;
+		color: var(--vp-c-text-2);
+	}
+
+	&__link {
+		font-family: var(--vp-font-family-mono);
+		overflow-wrap: anywhere;
+	}
+
+	&__syntax-heading {
+		inline-size: 19%;
+
+		@media (width <= 640px) {
+			inline-size: 100px;
+		}
+	}
+
+	&__autofix {
+		inline-size: 12%;
+
+		@media (width <= 640px) {
+			inline-size: 64px;
+		}
+
+		#{$b} & {
+			text-align: center;
+		}
+	}
+
+	&__syntax-badge {
+		padding-block: 2px;
+		padding-inline: 4px;
+		white-space: nowrap;
+		background-color: var(--vp-c-bg-soft);
+		border-radius: 3px;
+	}
+
+	&__wrench {
+		display: inline flow-root;
+		vertical-align: -2px;
+		inline-size: 16px;
+		block-size: 16px;
+		background-color: currentColor;
+		mask: url('./wrench.svg') center / contain no-repeat;
+	}
+
+	.vp-doc & {
+		table {
+			display: block table;
+			inline-size: 100%;
+			table-layout: fixed;
+		}
+
+		tr {
+			background: transparent;
+			border: 0;
+		}
+
+		th,
+		td {
+			vertical-align: top;
+			padding-block: 10px;
+			padding-inline: 8px;
+			background: transparent;
+			border: 0;
+			border-block-end: 1px solid var(--vp-c-divider);
+
+			@media (width <= 480px) {
+				padding-inline: 4px;
+			}
+		}
+
+		th {
+			color: var(--vp-c-text-1);
+
+			&[scope='rowgroup'] {
+				padding-block-start: 20px;
+				font-size: 20px;
+				line-height: 28px;
+			}
+
+			&[scope='row'] {
+				font-weight: 400;
+			}
 		}
 	}
 }

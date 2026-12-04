@@ -138,7 +138,10 @@ const getViolationsFromGroups = (groups: RepeatingGroup[]): Violation[] => {
 export default createRule({
 	name: 'no-chained-entities',
 	meta: {
-		description: 'Disallows splitting BEM entities across multiple chained `&` selectors in SCSS.',
+		category: 'Entity structure',
+		categoryOrder: 1,
+		isScssOnly: true,
+		description: 'Disallows splitting one BEM entity across chained parent selectors in SCSS.',
 		deprecated: false,
 		fixable: false,
 	},

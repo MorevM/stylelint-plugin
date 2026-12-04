@@ -9,6 +9,9 @@ import type { ProcessedPattern } from './selector-pattern.types';
 export default createRule({
 	name: 'selector-pattern',
 	meta: {
+		category: 'Naming',
+		categoryOrder: 1,
+		isScssOnly: false,
 		description: 'Enforces naming patterns for BEM entities.',
 		deprecated: false,
 		fixable: false,
