@@ -71,6 +71,9 @@ const getDeclarationClass = (branches: Array<{ resolved: ResolvedNode[] }>) => {
 export default createRule({
 	name: 'no-misplaced-relational-styles',
 	meta: {
+		category: 'Entity structure',
+		categoryOrder: 4,
+		isScssOnly: false,
 		description: 'Requires relational styles for a BEM entity to be declared within that entity.',
 		deprecated: false,
 		fixable: false,

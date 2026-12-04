@@ -98,6 +98,9 @@ const prependBlockVariable = (rule: Rule, declaration: Declaration) => {
 export default createRule({
 	name: 'block-variable',
 	meta: {
+		category: 'General CSS / SCSS',
+		categoryOrder: 1,
+		isScssOnly: true,
 		description: 'Requires the component\'s root selector to define a variable referencing the block name.',
 		deprecated: false,
 		fixable: true,

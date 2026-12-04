@@ -6,6 +6,7 @@ import { DOCUMENTATION_URL, NAMESPACE } from '#modules/shared';
 import type { Root } from 'postcss';
 import type { PostcssResult, Problem, Rule } from 'stylelint';
 import type { GenericSchema, InferOutput } from 'valibot';
+import type { RuleMeta } from '#modules/meta';
 
 const { utils: { report, ruleMessages } } = stylelint;
 
@@ -20,10 +21,8 @@ type Options<
 > = {
 	name: string;
 	messages: Messages;
-	meta: {
-		description: string;
+	meta: Pick<RuleMeta, 'description' | 'category' | 'categoryOrder' | 'isScssOnly' | 'fixable'> & {
 		deprecated: boolean;
-		fixable: boolean;
 	};
 	schema: {
 		primary: PrimaryOptionSchema;

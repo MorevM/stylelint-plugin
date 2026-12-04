@@ -48,6 +48,9 @@ const formatOwner = (owner: Owner) => {
 export default createRule({
 	name: 'no-detached-entities',
 	meta: {
+		category: 'Entity structure',
+		categoryOrder: 2,
+		isScssOnly: false,
 		description: 'Requires BEM entities and their local extensions to be declared within their lexical owners.',
 		deprecated: false,
 		fixable: false,

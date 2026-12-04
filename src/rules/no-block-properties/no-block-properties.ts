@@ -11,6 +11,9 @@ import { createPropertiesRegistry } from './utils';
 export default createRule({
 	name: 'no-block-properties',
 	meta: {
+		category: 'Encapsulation',
+		categoryOrder: 2,
+		isScssOnly: false,
 		description: 'Prevents layout-affecting CSS properties within BEM block selectors.',
 		deprecated: false,
 		fixable: false,

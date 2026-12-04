@@ -12,6 +12,9 @@ import type { SelectorVariablePatternContext, SelectorVariablePatternOwner } fro
 export default createRule({
 	name: 'selector-variable-pattern',
 	meta: {
+		category: 'Naming',
+		categoryOrder: 3,
+		isScssOnly: true,
 		description: 'Enforces naming patterns for SASS variables containing BEM selectors.',
 		deprecated: false,
 		fixable: true,

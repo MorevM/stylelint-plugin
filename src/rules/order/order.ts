@@ -20,6 +20,9 @@ class OrderSpacingError extends Error {}
 export default createRule({
 	name: 'order',
 	meta: {
+		category: 'Organization',
+		categoryOrder: 1,
+		isScssOnly: false,
 		description: 'Orders CSS and SCSS content while keeping BEM families together.',
 		deprecated: false,
 		fixable: true,

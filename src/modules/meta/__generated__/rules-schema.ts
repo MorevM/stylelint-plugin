@@ -40,7 +40,7 @@ export type RulesSchema = {
 	'@morev/bem/no-block-properties': RuleSetting<noBlockProperties.PrimaryOption, noBlockProperties.SecondaryOption>;
 
 	/**
-	 * Disallows splitting BEM entities across multiple chained `&` selectors in SCSS.
+	 * Disallows splitting one BEM entity across chained parent selectors in SCSS.
 	 *
 	 * @see https://morevm.github.io/bem-stylelint-plugin/rules/no-chained-entities.html
 	 */

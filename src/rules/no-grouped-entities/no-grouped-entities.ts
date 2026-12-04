@@ -183,6 +183,9 @@ const analyzeSelectorList = (
 export default createRule({
 	name: 'no-grouped-entities',
 	meta: {
+		category: 'Entity structure',
+		categoryOrder: 3,
+		isScssOnly: false,
 		description: 'Prevents BEM entities from having both grouped and separate declarations.',
 		deprecated: false,
 		fixable: false,

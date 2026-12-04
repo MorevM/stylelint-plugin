@@ -10,6 +10,9 @@ import { createViolationsRegistry, trimBoundaryNodes } from './utils';
 export default createRule({
 	name: 'no-side-effects',
 	meta: {
+		category: 'Encapsulation',
+		categoryOrder: 1,
+		isScssOnly: false,
 		description: 'Disallows selectors that apply styles outside the scope of the current BEM block.',
 		deprecated: false,
 		fixable: false,

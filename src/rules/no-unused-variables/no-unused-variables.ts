@@ -9,6 +9,9 @@ import type { Scope } from './no-unused-variables.types';
 export default createRule({
 	name: 'no-unused-variables',
 	meta: {
+		category: 'General CSS / SCSS',
+		categoryOrder: 2,
+		isScssOnly: true,
 		description: 'Reports SASS variables that are declared but not used.',
 		deprecated: false,
 		fixable: false,
